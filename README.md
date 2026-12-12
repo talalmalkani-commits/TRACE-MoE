@@ -2,7 +2,7 @@
 
 Code, result tables and figures for the manuscript:
 
-**TRACE-MoE: Region-arbitrated mixture-of-experts with counterfactual gate supervision and Mondrian conformal triage for multi-label chest X-ray classification**
+**TRACE-MoE: Counterfactually faithful anatomical experts with conformal triage for chest X-ray diagnosis**
 Talal, Shams ur Rehman (HITEC University). Submitted to *Artificial Intelligence in Medicine*.
 
 TRACE-MoE puts a ConvNeXt-Tiny encoder in front of four region experts: global, right lung, left lung and cardiomediastinal. A per-finding gate chooses between the experts using a soft anatomical partition. Counterfactual necessity and invariance losses make the gate depend on the regions it selects. Label-conditional (Mondrian) conformal prediction then decides which findings are predicted automatically and which are deferred to a radiologist.
