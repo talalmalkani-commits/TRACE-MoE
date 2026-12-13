@@ -4,6 +4,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Ellipse, Rectangle, FancyArrowPatch, Polygon, Arc
 import numpy as np
+import sys; sys.path.insert(0,"analysis")
+import realimg as RI
+X = RI.load()
+MASK, XCF = RI.counterfactual(X, 0)
+PART = RI.partition_rgb(X)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "mathtext.fontset": "dejavusans",
                      "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none"})
 OUT = "figures/"
@@ -84,6 +89,12 @@ def chest(ax, cx, cy, s=1.0, tint=None, blur=None, show_mask=None):
             ax.add_patch(Ellipse(e["xy"], e["width"] * f, e["height"] * f, angle=e["angle"], fc="#7A7A7A", ec="none", alpha=a * 0.5, zorder=3.9))
     ax.text(cx - W / 2 + 0.6 * s, cy + H / 2 - 0.7 * s, "R", color="white", fontsize=5.5 * s, weight="bold", va="top", zorder=4)
 
+
+def img(ax, arr, cx, cy, size, cmap="gray", border="#333333"):
+    ext = (cx - size / 2, cx + size / 2, cy - size / 2, cy + size / 2)
+    ax.imshow(arr, cmap=cmap, vmin=0, vmax=1, extent=ext, zorder=3, interpolation="lanczos", aspect="auto")
+    ax.add_patch(Rectangle((ext[0], ext[2]), size, size, fc="none", ec=border, lw=0.6, zorder=4))
+
 def save(fig, name):
     for ext in ("pdf", "svg"):
         fig.savefig(OUT + name + "." + ext, bbox_inches="tight", pad_inches=0.04)
@@ -94,8 +105,8 @@ def save(fig, name):
 def fig1():
     fig, ax = plt.subplots(figsize=(7.48, 4.25)); ax.set_xlim(0, 176); ax.set_ylim(0, 100); ax.axis("off"); fig.subplots_adjust(0, 0, 1, 1)
     # input
-    chest(ax, 10.5, 70, s=1.05, tint={"RL": C["RL"], "LL": C["LL"], "CM": C["CM"]})
-    ax.text(10.5, 58.5, "Frontal CXR  $x$\n(+ metadata $m$)", ha="center", va="top", fontsize=7, color=C["ink"])
+    img(ax, PART, 10.5, 70.5, 16)
+    ax.text(10.5, 61.2, "Frontal CXR  $x$\n(+ metadata $m$)", ha="center", va="top", fontsize=7, color=C["ink"])
     # encoder (trapezoid)
     ax.add_patch(Polygon([[22, 81], [37, 76], [37, 64], [22, 59]], closed=True, fc=C["encL"], ec=C["enc"], lw=1.2, zorder=2))
     ax.text(29.5, 72.6, "Shared\nencoder", ha="center", va="center", fontsize=7.4, weight="bold", color=C["enc"], zorder=3)
@@ -172,7 +183,7 @@ def fig1():
     badge(ax, 3.5, 42, 5, C["cf"])
     ax.text(19, 40.3, "Counterfactual evidence\nconsistency", ha="center", va="top", fontsize=7.4, weight="bold", color="#B35F00")
     ax.text(19, 30.2, "training only", ha="center", va="center", fontsize=6.4, style="italic", color="#B35F00")
-    chest(ax, 10.5, 17.5, s=0.62, blur="RL")
+    img(ax, XCF, 10.5, 17.5, 11)
     ax.text(26.5, 17.5, "blur region $r$\n→ logit drop $\\Delta$\n\nnecessity +\ninvariance", ha="center", va="center", fontsize=6.3, color=C["ink"], linespacing=1.35)
     # connectors
     poly(ax, [(57, 51), (57, 42)], color=C["enc"])          # decomposition -> stability
@@ -189,12 +200,12 @@ def fig1():
 def fig3():
     fig, ax = plt.subplots(figsize=(7.48, 3.0)); ax.set_xlim(0, 176); ax.set_ylim(0, 70); ax.axis("off"); fig.subplots_adjust(0, 0, 1, 1)
     cy = 54
-    chest(ax, 12, cy, s=1.05)
-    ax.text(12, 63.8, "Input $x$", ha="center", va="bottom", fontsize=7.6, weight="bold")
-    chest(ax, 42, cy, s=1.05, show_mask="RL")
-    ax.text(42, 63.8, "Region mask $M_{RL}$", ha="center", va="bottom", fontsize=7.6, weight="bold")
-    chest(ax, 72, cy, s=1.05, blur="RL", tint=None)
-    ax.text(72, 63.8, "Counterfactual $x^{(-RL)}$", ha="center", va="bottom", fontsize=7.6, weight="bold")
+    img(ax, X, 12, cy, 17)
+    ax.text(12, 63.4, "Input $x$", ha="center", va="bottom", fontsize=7.6, weight="bold")
+    img(ax, MASK, 42, cy, 17)
+    ax.text(42, 63.4, "Region mask $M_{RL}$", ha="center", va="bottom", fontsize=7.6, weight="bold")
+    img(ax, XCF, 72, cy, 17)
+    ax.text(72, 63.4, "Counterfactual $x^{(-RL)}$", ha="center", va="bottom", fontsize=7.6, weight="bold")
     arrow(ax, (20, cy), (34, cy)); arrow(ax, (50, cy), (64, cy))
     ax.text(42, 41.0, "$x^{(-r)}=(1-M_r)\\odot x+M_r\\odot\\mathcal{B}(x)$", ha="center", va="center", fontsize=7.4)
     box(ax, 88, 45, 34, 18, C["encL"], C["enc"], "Same network", "$z(x)$  and  $z(x^{(-r)})$", va_title=60.2)
