@@ -8,18 +8,18 @@ import sys; sys.path.insert(0,"analysis")
 import realimg as RI
 X = RI.load()
 MASK, XCF = RI.counterfactual(X, 0)
-PART = RI.partition_rgb(X)
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "mathtext.fontset": "dejavusans",
+PART = RI.partition_contour(X)
+plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 8.2, "mathtext.fontset": "stix",
                      "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none"})
 OUT = "figures/"
 # palette (one hue per role)
-C = dict(enc="#2F5D9E", encL="#DCE6F4", G="#6C757D", GL="#ECEEF0", RL="#0F8B8D", RLL="#D7F0F0",
-         LL="#3A9D5D", LLL="#DDF1E3", CM="#C8553D", CML="#F8E0DA", gate="#6A4C93", gateL="#E9E2F3",
-         cf="#E07A10", cfL="#FDEBD7", unc="#B8860B", uncL="#FBF1D2", cp="#1F6F8B", cpL="#D9ECF2",
-         pred="#2E8B57", rev="#D4A017", abst="#C0392B", ink="#1E1E1E", mute="#5A5A5A")
+C = dict(enc="#000000", encL="#FFFFFF", G="#000000", GL="#FFFFFF", RL="#000000", RLL="#FFFFFF",
+         LL="#000000", LLL="#FFFFFF", CM="#000000", CML="#FFFFFF", gate="#000000", gateL="#F2F2F2",
+         cf="#000000", cfL="#FFFFFF", unc="#000000", uncL="#FFFFFF", cp="#000000", cpL="#FFFFFF",
+         pred="#FFFFFF", rev="#FFFFFF", abst="#FFFFFF", ink="#000000", mute="#333333")
 
-def box(ax, x, y, w, h, fc, ec, title=None, body=None, tsize=7.6, bsize=7.0, lw=1.1, ls="-", r=0.6, tcolor=None, va_title=None):
-    p = FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=fc, ec=ec, lw=lw, ls=ls, zorder=2)
+def box(ax, x, y, w, h, fc, ec, title=None, body=None, tsize=8.2, bsize=7.8, lw=0.8, ls="-", r=0.0, tcolor=None, va_title=None):
+    p = FancyBboxPatch((x, y), w, h, boxstyle="square,pad=0", fc=fc, ec=ec, lw=lw, ls=ls, zorder=2)
     ax.add_patch(p)
     if title and body:
         ty = va_title if va_title is not None else y + h - 1.6
@@ -29,18 +29,19 @@ def box(ax, x, y, w, h, fc, ec, title=None, body=None, tsize=7.6, bsize=7.0, lw=
         ax.text(x + w / 2, y + h / 2, title, ha="center", va="center", fontsize=tsize, weight="bold", color=tcolor or ec, zorder=3, linespacing=1.3)
     return p
 
-def arrow(ax, p0, p1, color=C["ink"], lw=1.1, ls="-", cs="arc3", ms=8):
+def arrow(ax, p0, p1, color=C["ink"], lw=0.8, ls="-", cs="arc3", ms=8):
     a = FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=ms, color=color, lw=lw, ls=ls, connectionstyle=cs, zorder=1.5,
                         shrinkA=0, shrinkB=0)
     ax.add_patch(a)
 
-def poly(ax, pts, color=C["ink"], lw=1.1, ls="-", head=True):
+def poly(ax, pts, color=C["ink"], lw=0.8, ls="-", head=True):
     xs, ys = zip(*pts)
     ax.plot(xs[:-1] if head else xs, ys[:-1] if head else ys, color=color, lw=lw, ls=ls, zorder=1.5, solid_capstyle="butt")
     if head:
         arrow(ax, pts[-2], pts[-1], color=color, lw=lw)
 
 def badge(ax, x, y, n, color):
+    return
     ax.add_patch(Ellipse((x, y), 3.0, 3.0*ax.get_data_ratio()*0+3.0, fc=color, ec="white", lw=0.8, zorder=4))
     ax.text(x, y - 0.05, str(n), ha="center", va="center", color="white", fontsize=6.8, weight="bold", zorder=5)
 
@@ -106,6 +107,12 @@ def fig1():
     fig, ax = plt.subplots(figsize=(7.48, 4.25)); ax.set_xlim(0, 176); ax.set_ylim(0, 100); ax.axis("off"); fig.subplots_adjust(0, 0, 1, 1)
     # input
     img(ax, PART, 10.5, 70.5, 16)
+    Pr = np.stack([RI.upsample(p) for p in RI.prior()])
+    ext = (10.5 - 8, 10.5 + 8, 70.5 - 8, 70.5 + 8)
+    for r, lab in zip(range(3), ("RL", "LL", "CM")):
+        ax.contour(Pr[r], levels=[0.5], colors="white", linewidths=0.7, linestyles="--", extent=ext, origin="upper", zorder=4)
+    for (u, v), lab in zip(((0.30, 0.30), (0.70, 0.30), (0.52, 0.72)), ("RL", "LL", "CM")):
+        ax.text(ext[0] + 16 * u, ext[3] - 16 * v, lab, color="white", fontsize=5.5, weight="bold", ha="center", va="center", zorder=5)
     ax.text(10.5, 61.2, "Frontal CXR  $x$\n(+ metadata $m$)", ha="center", va="top", fontsize=7, color=C["ink"])
     # encoder (trapezoid)
     ax.add_patch(Polygon([[22, 81], [37, 76], [37, 64], [22, 59]], closed=True, fc=C["encL"], ec=C["enc"], lw=1.2, zorder=2))
@@ -113,7 +120,7 @@ def fig1():
     ax.text(29.5, 66.0, "ConvNeXt-T\n$F$: 768×8×8", ha="center", va="center", fontsize=6.4, color=C["ink"], zorder=3)
     arrow(ax, (19.5, 70), (22, 70))
     # (1) decomposition panel
-    box(ax, 40, 51, 34, 41, "#F7F8FA", "#9AA3AE", lw=0.9)
+    box(ax, 40, 51, 34, 41, "#FFFFFF", "#000000", lw=0.9)
     ax.text(57, 90.3, "Anatomy-conditioned\nevidence decomposition", ha="center", va="top", fontsize=7.4, weight="bold", color=C["ink"])
     badge(ax, 41.5, 92, 1, C["enc"])
     rows = [("Global  $f_G$ (GeM)", C["G"], C["GL"]), ("Right lung  $f_{RL}$", C["RL"], C["RLL"]),
@@ -123,7 +130,7 @@ def fig1():
         box(ax, 42.5, y + 1.0, 29, 5.6, fc, ec, t, tsize=6.9, tcolor=ec, r=0.5, lw=1.0)
     arrow(ax, (37, 70), (40, 70))
     # experts panel
-    box(ax, 77, 51, 26, 41, "#F7F8FA", "#9AA3AE", lw=0.9)
+    box(ax, 77, 51, 26, 41, "#FFFFFF", "#000000", lw=0.9)
     ax.text(90, 90.3, "Region experts", ha="center", va="top", fontsize=7.4, weight="bold", color=C["ink"])
     ax.text(90, 85.6, "+ asymmetry token $a$", ha="center", va="top", fontsize=6.5, style="italic", color=C["mute"])
     ex = [("$\\mathcal{E}_G$", C["G"], C["GL"]), ("$\\mathcal{E}_L$ (shared)", C["RL"], C["RLL"]),
@@ -143,7 +150,7 @@ def fig1():
     # (6) calibration & uncertainty
     box(ax, 149, 59, 25, 33, C["uncL"], C["unc"], lw=1.2)
     badge(ax, 150.5, 92, 6, C["unc"])
-    ax.text(162.5, 90.3, "Calibration &\nuncertainty", ha="center", va="top", fontsize=7.4, weight="bold", color="#8A6508")
+    ax.text(162.5, 90.3, "Calibration &\nuncertainty", ha="center", va="top", fontsize=7.4, weight="bold", color="#000000")
     ax.text(162.5, 72.0, "per-class $T_c$\nMC dropout (20)\n\naleatoric\nepistemic\nexpert conflict", ha="center", va="center", fontsize=6.6, color=C["ink"], linespacing=1.35)
     arrow(ax, (145, 75.5), (149, 75.5))
     # (7) conformal triage
@@ -152,24 +159,24 @@ def fig1():
     ax.text(148, 44.3, "Conformal triage (per finding)", ha="center", va="top", fontsize=7.4, weight="bold", color=C["cp"])
     ax.text(148, 36.6, "$\\mathcal{C}_c(x)=\\{v: s_c(x,v)\\leq\\hat{q}_{c,v}\\}$", ha="center", va="center", fontsize=7.2, color=C["ink"])
     ax.text(148, 31.0, "$\\Pr(1\\in\\mathcal{C}_c\\mid y_c=1)\\geq 1-\\alpha=0.90$", ha="center", va="center", fontsize=7.0, color=C["ink"])
-    for i, (t, sub, col) in enumerate((("Predict", "{0} or {1}", C["pred"]), ("Review", "{0, 1}", C["rev"]), ("Abstain", "∅ or high\nconflict", C["abst"]))):
+    for i, (t, sub, col) in enumerate((("Predict", "{0} or {1}", C["pred"]), ("Review", "{0, 1}", C["rev"]), ("Abstain", "$\\emptyset$ or high\nconflict", C["abst"]))):
         x0 = 124.5 + i * 16.5
-        box(ax, x0, 7, 15, 18, col, col, r=0.6, lw=1.0)
-        ax.text(x0 + 7.5, 20.5, t, ha="center", va="center", fontsize=7.4, weight="bold", color="white", zorder=4)
-        ax.text(x0 + 7.5, 12.5, sub, ha="center", va="center", fontsize=6.4, color="white", zorder=4, linespacing=1.25)
+        box(ax, x0, 7, 15, 18, "#FFFFFF", "#000000", lw=0.8)
+        ax.text(x0 + 7.5, 20.5, t, ha="center", va="center", fontsize=7.4, weight="bold", color="black", zorder=4)
+        ax.text(x0 + 7.5, 12.5, sub, ha="center", va="center", fontsize=6.4, color="black", zorder=4, linespacing=1.25)
     poly(ax, [(161.5, 59), (161.5, 46)], color=C["ink"])
     # (2) stability, (3) prior, (5) counterfactual
-    box(ax, 40, 4, 34, 38, "#F2F7FC", C["enc"], lw=1.0)
+    box(ax, 40, 4, 34, 38, "#FFFFFF", C["enc"], lw=1.0)
     badge(ax, 41.5, 42, 2, C["enc"])
     ax.text(57, 40.3, "Evidence stability", ha="center", va="top", fontsize=7.4, weight="bold", color=C["enc"])
     ax.text(57, 21.5, "two augmented views\n→ cosine target $s_k$\n\namortised head $\\hat{s}_k$\n(one pass at test time)", ha="center", va="center", fontsize=6.6, color=C["ink"], linespacing=1.4)
-    box(ax, 77, 4, 40, 38, "#F6F2FA", C["gate"], lw=1.0)
+    box(ax, 77, 4, 40, 38, "#FFFFFF", C["gate"], lw=1.0)
     badge(ax, 78.5, 42, 3, C["gate"])
     ax.text(97, 40.3, "Clinical relevance prior", ha="center", va="top", fontsize=7.4, weight="bold", color=C["gate"])
     # mini heat-map of R0 groups
     R0 = np.array([[.20, .05, .05, .70], [.20, .35, .35, .10], [.25, .32, .32, .11], [.40, .25, .25, .10], [.70, .10, .10, .10]])
     gl = ["Cardio-med.", "Pleural", "Focal", "Diffuse", "Global"]
-    cm = matplotlib.colormaps["Purples"]
+    cm = matplotlib.colormaps["Greys"]
     for i in range(5):
         ax.text(91.2, 31.3 - i * 4.2, gl[i], ha="right", va="center", fontsize=5.8, color=C["ink"])
         for j in range(4):
@@ -177,12 +184,12 @@ def fig1():
             ax.add_patch(Rectangle((92 + j * 5.2, 29.3 - i * 4.2), 5.0, 4.0, fc=cm(0.12 + 0.85 * v / 0.7), ec="white", lw=0.5, zorder=3))
             ax.text(94.5 + j * 5.2, 31.3 - i * 4.2, f"{v:.2f}", ha="center", va="center", fontsize=4.9, color="white" if v > 0.45 else C["ink"], zorder=4)
     for j, t in enumerate(("G", "RL", "LL", "CM")):
-        ax.text(94.5 + j * 5.2, 34.6, t, ha="center", va="center", fontsize=5.8, weight="bold", color=(C["G"], C["RL"], C["LL"], C["CM"])[j])
+        ax.text(94.5 + j * 5.2, 34.6, t, ha="center", va="center", fontsize=5.8, weight="bold", color="black")
     ax.text(97, 6.6, "$R^0$ (11×4) → learned $R$, KL-anchored", ha="center", va="center", fontsize=6.3, color=C["ink"])
     box(ax, 2, 4, 34, 38, C["cfL"], C["cf"], lw=1.2, ls=(0, (4, 2)))
     badge(ax, 3.5, 42, 5, C["cf"])
-    ax.text(19, 40.3, "Counterfactual evidence\nconsistency", ha="center", va="top", fontsize=7.4, weight="bold", color="#B35F00")
-    ax.text(19, 30.2, "training only", ha="center", va="center", fontsize=6.4, style="italic", color="#B35F00")
+    ax.text(19, 40.3, "Counterfactual evidence\nconsistency", ha="center", va="top", fontsize=7.4, weight="bold", color="#000000")
+    ax.text(19, 30.2, "training only", ha="center", va="center", fontsize=6.4, style="italic", color="#000000")
     img(ax, XCF, 10.5, 17.5, 11)
     ax.text(26.5, 17.5, "blur region $r$\n→ logit drop $\\Delta$\n\nnecessity +\ninvariance", ha="center", va="center", fontsize=6.3, color=C["ink"], linespacing=1.35)
     # connectors
@@ -192,7 +199,7 @@ def fig1():
     poly(ax, [(117, 23), (119, 23), (119, 54), (127, 54), (127, 59)], color=C["gate"], lw=1.0)  # prior -> gate
     ax.text(121.5, 55.6, "$R$", fontsize=6.8, color=C["gate"], ha="center")
     poly(ax, [(19, 42), (19, 47.5), (138, 47.5), (138, 59)], color=C["cf"], lw=1.1, ls=(0, (4, 2)))
-    ax.text(60, 49.0, "aligns gate weights with region effects", fontsize=6.3, style="italic", color="#B35F00", ha="left")
+    ax.text(60, 49.0, "aligns gate weights with region effects", fontsize=6.3, style="italic", color="#000000", ha="left")
     # legend strip
     save(fig, "Fig1_architecture")
 
@@ -214,7 +221,7 @@ def fig3():
     # bottom row
     box(ax, 2, 3, 60, 24, C["cfL"], C["cf"], "Necessity (positive findings)",
         "$\\mathcal{L}_{nec}=\\mathrm{mean}\\;\\max(0,\\;\\delta\\, g_{c,r}-\\Delta_c^{(r)})$\nhigh gate weight → large drop", va_title=24.5)
-    box(ax, 68, 3, 40, 24, "#F2F2F2", C["mute"], "Gate weight $g_{c,r}$", "frozen (stop-gradient)", va_title=24.5)
+    box(ax, 68, 3, 40, 24, "#FFFFFF", C["mute"], "Gate weight $g_{c,r}$", "frozen (stop-gradient)", va_title=24.5)
     box(ax, 114, 3, 60, 24, C["RLL"], C["RL"], "Invariance  ($g_{c,r}<0.1$)",
         "$\\mathcal{L}_{inv}=\\mathrm{mean}\\;\\mathrm{SmoothL1}(\\Delta_c^{(r)})$\nlow gate weight → no drop", va_title=24.5)
     arrow(ax, (68, 15), (62, 15), color=C["mute"]); arrow(ax, (108, 15), (114, 15), color=C["mute"])
@@ -226,26 +233,26 @@ def fig3():
 # ---------------- Fig. 4: conformal triage ----------------
 def fig4():
     fig, ax = plt.subplots(figsize=(7.48, 3.4)); ax.set_xlim(0, 176); ax.set_ylim(0, 80); ax.axis("off"); fig.subplots_adjust(0, 0, 1, 1)
-    box(ax, 2, 52, 40, 22, C["uncL"], C["unc"], "Calibrated output", "$\\bar{p}_c$  ($T_c$, 20 MC samples)", va_title=70.8, tcolor="#8A6508")
-    box(ax, 2, 26, 40, 20, C["uncL"], C["unc"], "Uncertainty", "$U_c^{epi}$,  $U_c^{conf}$", va_title=42.8, tcolor="#8A6508")
+    box(ax, 2, 52, 40, 22, C["uncL"], C["unc"], "Calibrated output", "$\\bar{p}_c$  ($T_c$, 20 MC samples)", va_title=70.8, tcolor="#000000")
+    box(ax, 2, 26, 40, 20, C["uncL"], C["unc"], "Uncertainty", "$U_c^{epi}$,  $U_c^{conf}$", va_title=42.8, tcolor="#000000")
     box(ax, 50, 26, 40, 20, C["gateL"], C["gate"], "Evidence scale", "$\\sigma_c=\\exp(\\lambda\\,\\bar{u}/2)$\n$\\lambda$ chosen on validation\n(selected $\\lambda=0$ in all seeds)", va_title=42.8, bsize=6.5)
     ax.text(70, 21.0, "$\\bar{u}=U^{epi}/\\mu_{epi}+U^{conf}/\\mu_{conf}$", ha="center", va="center", fontsize=7.0)
     box(ax, 98, 52, 36, 22, C["cpL"], C["cp"], "Scores", "$s_c(x,1)=(1-\\bar{p}_c)/\\sigma_c$\n$s_c(x,0)=\\bar{p}_c/\\sigma_c$", va_title=70.8)
-    box(ax, 98, 26, 36, 20, "#EEF4E8", "#5B7F2B", "Calibration set (463)", "$\\hat{q}_{c,1}$ from positives only\n$\\hat{q}_{c,0}$ from negatives only", va_title=42.8)
+    box(ax, 98, 26, 36, 20, "#FFFFFF", "#000000", "Calibration set (463)", "$\\hat{q}_{c,1}$ from positives only\n$\\hat{q}_{c,0}$ from negatives only", va_title=42.8)
     box(ax, 140, 47, 34, 32, C["cpL"], C["cp"], "Prediction set", "$\\mathcal{C}_c(x)=\\{v: s_c(x,v)\\leq\\hat{q}_{c,v}\\}$\n\n$\\Pr(1\\in\\mathcal{C}_c\\mid y_c=1)\\geq 0.90$", va_title=75.8, bsize=6.6)
     arrow(ax, (42, 63), (98, 63)); arrow(ax, (42, 36), (50, 36), color=C["unc"])
     poly(ax, [(90, 36), (94, 36), (94, 58), (98, 58)], color=C["gate"])
-    arrow(ax, (134, 63), (140, 63), color=C["cp"]); poly(ax, [(134, 36), (137, 36), (137, 55), (140, 55)], color="#5B7F2B")
-    for i, (t, sub, col) in enumerate((("Predict", "{0} or {1}", C["pred"]), ("Review", "{0, 1}", C["rev"]), ("Abstain", "∅, or high\nconflict", C["abst"]))):
+    arrow(ax, (134, 63), (140, 63), color=C["cp"]); poly(ax, [(134, 36), (137, 36), (137, 55), (140, 55)], color="#000000")
+    for i, (t, sub, col) in enumerate((("Predict", "{0} or {1}", C["pred"]), ("Review", "{0, 1}", C["rev"]), ("Abstain", "$\\emptyset$, or high\nconflict", C["abst"]))):
         x0 = 140.5 + i * 11.4
-        box(ax, x0, 2, 10.6, 17, col, col, r=0.5)
-        ax.text(x0 + 5.3, 14.6, t, ha="center", va="center", fontsize=6.6, weight="bold", color="white", zorder=4)
-        ax.text(x0 + 5.3, 7.4, sub, ha="center", va="center", fontsize=5.4, color="white", zorder=4, linespacing=1.2)
+        box(ax, x0, 2, 10.6, 17, "#FFFFFF", "#000000", lw=0.8)
+        ax.text(x0 + 5.3, 14.6, t, ha="center", va="center", fontsize=6.6, weight="bold", color="black", zorder=4)
+        ax.text(x0 + 5.3, 7.4, sub, ha="center", va="center", fontsize=5.4, color="black", zorder=4, linespacing=1.2)
     ax.plot([145.8, 168.6], [23.5, 23.5], color=C["ink"], lw=1.0, zorder=1)
     ax.plot([157, 157], [47, 23.5], color=C["ink"], lw=1.0, zorder=1)
     for i in range(3):
         arrow(ax, (145.8 + i * 11.4, 23.5), (145.8 + i * 11.4, 19), lw=1.0)
-    ax.text(70, 8.0, "Abstain is also forced when expert conflict exceeds\nthe 98th percentile of the calibration set.", ha="center", va="center", fontsize=6.8, style="italic", color=C["abst"])
+    ax.text(70, 8.0, "Abstain is also forced when expert conflict exceeds\nthe 98th percentile of the calibration set.", ha="center", va="center", fontsize=6.8, style="italic", color="black")
     save(fig, "Fig4_conformal_triage")
 
 fig1(); fig3(); fig4()

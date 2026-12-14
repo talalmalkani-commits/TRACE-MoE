@@ -24,3 +24,6 @@ def partition_rgb(x,S=256,alpha=0.75):
     ov=(P[...,None]*cols[:,None,None,:]).sum(0)
     w=alpha*(1-P[3])[...,None]
     return np.clip(rgb*(1-w)+ov*w*1.6,0,1)
+def partition_contour(x,S=256):
+    """grey radiograph; region outlines are drawn by the figure script"""
+    return x
