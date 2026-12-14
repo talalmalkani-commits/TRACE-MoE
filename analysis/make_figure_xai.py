@@ -22,4 +22,4 @@ for ax, met, lab in [(axs[0], "spearman", "(a) Spearman ρ, explanation vs logit
     else:
         ax.axhline(0, color="#999999", lw=0.8)
 h, l = axs[0].get_legend_handles_labels(); fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.legend(h, l, fontsize=7.5, loc="lower center", ncol=3)
-fig.savefig("figures/fig-r12.png", dpi=300); plt.close(fig); print("ok")
+fig.savefig("figures/fig-r12.png", dpi=600); plt.close(fig); print("ok")

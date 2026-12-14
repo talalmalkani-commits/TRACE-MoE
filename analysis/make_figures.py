@@ -22,7 +22,7 @@ for ax, met, lab in zip(axs, ["AUROC", "F1", "Sens@Spec90"], ["Macro AUROC", "Ma
         ax.plot([i - .25, i + .25], [v.mean()] * 2, color="#191919", lw=2, zorder=4)
     ax.set_xticks(range(len(ORDER)), ["DenseNet-121", "Plain MoE", "ViT-S/16", "ConvNeXt-T", "TRACE w/o CF", "TRACE-MoE"], rotation=30, ha="right")
     ax.set_title(lab, fontsize=9, loc="left"); ax.grid(axis="x", visible=False)
-fig.tight_layout(); fig.savefig(O + "fig-r1.png", dpi=300); plt.close(fig)
+fig.tight_layout(); fig.savefig(O + "fig-r1.png", dpi=600); plt.close(fig)
 
 # Fig B: per-finding AUROC dumbbell baseline vs TRACE
 pf = pd.read_csv(f"{A}/per_finding_mean.csv")
@@ -34,7 +34,7 @@ for i, l in enumerate(order):
 ax.scatter(b[order], range(len(order)), s=40, marker="s", color=COL["ConvNeXt-T baseline"], label="ConvNeXt-T baseline", zorder=3, edgecolor="white")
 ax.scatter(t[order], range(len(order)), s=44, marker="o", color=COL["TRACE-MoE"], label="TRACE-MoE", zorder=3, edgecolor="white")
 ax.set_yticks(range(len(order)), order); ax.set_xlabel("AUROC (mean of 5 seeds)"); ax.grid(axis="y", visible=False)
-ax.legend(loc="lower right", fontsize=8); fig.tight_layout(); fig.savefig(O + "fig-r2.png", dpi=300); plt.close(fig)
+ax.legend(loc="lower right", fontsize=8); fig.tight_layout(); fig.savefig(O + "fig-r2.png", dpi=600); plt.close(fig)
 
 # Fig C: conformal coverage + triage shares (TRACE)
 cp = pd.concat([pd.read_csv(f) for f in glob.glob(f"{R}/pair_seed*/trace/conformal_evidence_adaptive_CP.csv")])
@@ -52,7 +52,7 @@ for col, c, lab, hatch in [("predict_rate", "#257de0", "Predict", ""), ("review_
 axs[1].set_xticks(x, sh.index, rotation=45, ha="right"); axs[1].set_ylabel("Share of decisions"); axs[1].set_ylim(0, 1)
 axs[1].legend(ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=8); axs[1].grid(axis="x", visible=False)
 axs[1].set_title("(b) Triage actions", fontsize=9, loc="left", pad=18)
-fig.tight_layout(); fig.savefig(O + "fig-r3.png", dpi=300); plt.close(fig)
+fig.tight_layout(); fig.savefig(O + "fig-r3.png", dpi=600); plt.close(fig)
 
 # Fig D: mean gate heatmap
 G = np.mean([np.load(f)["gate"].mean(0) for f in glob.glob(f"{R}/pair_seed*/trace/test_predictions.npz")], 0)
@@ -62,7 +62,7 @@ for i in range(G.shape[0]):
     for j in range(4):
         ax.text(j, i, f"{G[i, j]:.2f}", ha="center", va="center", fontsize=8, color="white" if G[i, j] > 0.4 else "#191919")
 ax.set_xticks(range(4), ["Global", "Right lung", "Left lung", "Cardio-\nmediastinal"]); ax.set_yticks(range(len(LABS)), LABS)
-fig.tight_layout(); fig.savefig(O + "fig-r4.png", dpi=300); plt.close(fig)
+fig.tight_layout(); fig.savefig(O + "fig-r4.png", dpi=600); plt.close(fig)
 
 # Fig E: faithfulness
 fc = pd.read_csv(f"{A}/faithfulness_controls_all.csv")
@@ -80,7 +80,7 @@ for k, (m, off) in enumerate([("TRACE-MoE w/o CF losses", -w / 2), ("TRACE-MoE",
 axs[1].axhline(0, color="#999999", lw=0.8)
 axs[1].set_xticks(range(3), ["Top-gated region", "Same mask,\nrandom location", "Background (sham)"]); axs[1].set_ylabel("Mean logit drop")
 axs[1].legend(fontsize=8); axs[1].set_title("(b) Region blurring and controls (mean ± SD, 5 seeds)", fontsize=9, loc="left"); axs[1].grid(axis="x", visible=False)
-fig.tight_layout(); fig.savefig(O + "fig-r5.png", dpi=300); plt.close(fig)
+fig.tight_layout(); fig.savefig(O + "fig-r5.png", dpi=600); plt.close(fig)
 
 # Fig F: ablation delta AUROC
 ab = pd.read_csv(f"{A}/ablations_all.csv"); ab = ab[ab.method == "TRACE-MoE"]
@@ -93,7 +93,7 @@ nice = {"no_anat": "Fixed prior partition", "no_asym": "No asymmetry token", "no
 fig, ax = plt.subplots(figsize=(5.4, 3.8))
 ax.barh(range(len(s)), s["mean"], xerr=s["std"], color=["#257de0" if v < -0.002 else "#b6d5f8" for v in s["mean"]], edgecolor="white", capsize=3, error_kw={"ecolor": "#666666"})
 ax.axvline(0, color="#666666", lw=0.8); ax.set_yticks(range(len(s)), [nice[v] for v in s.index]); ax.set_xlabel("ΔAUROC vs full model (mean ± SD, 5 seeds)")
-ax.grid(axis="y", visible=False); fig.tight_layout(); fig.savefig(O + "fig-r6.png", dpi=300); plt.close(fig)
+ax.grid(axis="y", visible=False); fig.tight_layout(); fig.savefig(O + "fig-r6.png", dpi=600); plt.close(fig)
 
 # Fig G: NIH per finding + subgroups
 nih = pd.read_csv(f"{A}/nih_all.csv"); sub = pd.read_csv(f"{A}/nih_subgroups_all.csv")
@@ -111,7 +111,7 @@ for k, m in enumerate(meths):
     axs[1].bar(np.arange(len(grp)) + (k - 2) * w, v.values, width=w, color=COL[m], edgecolor="white", linewidth=1)
 axs[1].set_xticks(range(len(grp)), ["Male", "Female", "<40 y", "40–59 y", "≥60 y", "PA", "AP"]); axs[1].set_ylim(0.5, 0.76)
 axs[1].set_ylabel("Macro AUROC on NIH"); axs[1].set_title("(b) External AUROC by subgroup", fontsize=9, loc="left"); axs[1].grid(axis="x", visible=False)
-fig.tight_layout(); fig.savefig(O + "fig-r7.png", dpi=300); plt.close(fig)
+fig.tight_layout(); fig.savefig(O + "fig-r7.png", dpi=600); plt.close(fig)
 
 # Fig H: decision curve + corruptions
 dc = pd.read_csv(f"{A}/decision_curve.csv"); co = pd.read_csv(f"{A}/corruptions_all.csv")
@@ -128,5 +128,5 @@ for k, m in enumerate(meths):
     axs[1].bar(np.arange(len(kinds)) + (k - 2) * w, v.values, width=w, color=COL[m], edgecolor="white", linewidth=1, label=m)
 axs[1].set_xticks(range(len(kinds)), kn); axs[1].set_ylim(0.55, 0.82); axs[1].set_ylabel("Macro AUROC (IU test)")
 axs[1].set_title("(b) Robustness to image corruptions", fontsize=9, loc="left"); axs[1].grid(axis="x", visible=False); axs[1].legend(fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2)); axs[1].set_ylim(0.55, 0.82)
-fig.tight_layout(); fig.savefig(O + "fig-r8.png", dpi=300); plt.close(fig)
+fig.tight_layout(); fig.savefig(O + "fig-r8.png", dpi=600); plt.close(fig)
 print("ok")

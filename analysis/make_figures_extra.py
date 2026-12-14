@@ -28,7 +28,7 @@ for c,l in enumerate(L):
     if c%4==0: ax.set_ylabel('Sensitivity')
     if c>=7: ax.set_xlabel('1 − specificity')
 axs[-1].axis('off')
-fig.tight_layout(); fig.savefig(O+'fig-r9.png',dpi=300); plt.close(fig)
+fig.tight_layout(); fig.savefig(O+'fig-r9.png',dpi=600); plt.close(fig)
 # ---- r10 reliability + risk-coverage
 def rel(k,raw=False):
     ps=[];ys=[]
@@ -60,7 +60,7 @@ for k,col,nm in [('baseline',CB,'ConvNeXt-T baseline'),('trace',CT,'TRACE-MoE')]
     g,cv=rc(k); ax.plot(g,cv.mean(0),color=col,lw=2,label=nm); ax.fill_between(g,cv.min(0),cv.max(0),color=col,alpha=0.12,lw=0)
 ax.set_xlabel('Coverage (share of decisions kept)'); ax.set_ylabel('Selective error rate (macro)'); ax.legend(fontsize=8)
 ax.set_title('(b) Risk–coverage, confidence = max(p̄, 1 − p̄)',fontsize=9,loc='left')
-fig.tight_layout(); fig.savefig(O+'fig-r10.png',dpi=300); plt.close(fig)
+fig.tight_layout(); fig.savefig(O+'fig-r10.png',dpi=600); plt.close(fig)
 # ---- r11 few-shot recalibration
 df=pd.read_csv('results/recal_rows.csv')
 m=df.groupby(['model','npat','seed','rep']).agg(ece=('ece','mean'),cov=('cov','mean'),pred=('pred','mean'),acc=('acc','mean')).reset_index()
@@ -77,5 +77,5 @@ axs[0].set_ylabel('Coverage of positive cases (macro)'); axs[1].set_ylabel('ECE 
 for ax,t in zip(axs,['(a) Sensitivity guarantee','(b) Calibration','(c) Automated accuracy']):
     ax.set_xlabel('NIH patients used for recalibration'); ax.set_title(t,fontsize=9,loc='left'); ax.set_xscale('log'); ax.minorticks_off(); ax.set_xticks([50,100,200,400],['50','100','200','400'])
 axs[2].legend(fontsize=7,loc='lower right'); axs[1].text(0.98,0.02,'dotted lines: IU parameters, no recalibration',transform=axs[1].transAxes,ha='right',va='bottom',fontsize=7,color='#666666')
-fig.tight_layout(); fig.savefig(O+'fig-r11.png',dpi=300); plt.close(fig)
+fig.tight_layout(); fig.savefig(O+'fig-r11.png',dpi=600); plt.close(fig)
 print('ok')
