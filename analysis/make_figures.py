@@ -7,9 +7,9 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.
                      "axes.edgecolor": "#666666", "axes.labelcolor": "#191919", "xtick.color": "#666666", "ytick.color": "#666666",
                      "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6, "axes.axisbelow": True, "legend.frameon": False})
 COL = {"TRACE-MoE": "#257de0", "ConvNeXt-T baseline": "#f47230", "TRACE-MoE w/o CF losses": "#00b894",
-       "DenseNet-121": "#f2a600", "Plain MoE": "#ee7fac"}
-MK = {"TRACE-MoE": "o", "ConvNeXt-T baseline": "s", "TRACE-MoE w/o CF losses": "D", "DenseNet-121": "^", "Plain MoE": "v"}
-ORDER = ["DenseNet-121", "Plain MoE", "ConvNeXt-T baseline", "TRACE-MoE w/o CF losses", "TRACE-MoE"]
+       "DenseNet-121": "#f2a600", "Plain MoE": "#ee7fac", "ViT-S/16": "#7f6bd6"}
+MK = {"TRACE-MoE": "o", "ConvNeXt-T baseline": "s", "TRACE-MoE w/o CF losses": "D", "DenseNet-121": "^", "Plain MoE": "v", "ViT-S/16": "P"}
+ORDER = ["DenseNet-121", "Plain MoE", "ViT-S/16", "ConvNeXt-T baseline", "TRACE-MoE w/o CF losses", "TRACE-MoE"]
 LABS = json.load(open(f"{R}/data_info.json"))["labels"]
 runs = pd.read_csv(f"{A}/runs_all.csv")
 
@@ -20,7 +20,7 @@ for ax, met, lab in zip(axs, ["AUROC", "F1", "Sens@Spec90"], ["Macro AUROC", "Ma
         v = runs[runs.method == m][met].values
         ax.scatter(np.full(len(v), i) + np.linspace(-.12, .12, len(v)), v, s=36, marker=MK[m], color=COL[m], edgecolor="white", linewidth=0.8, zorder=3)
         ax.plot([i - .25, i + .25], [v.mean()] * 2, color="#191919", lw=2, zorder=4)
-    ax.set_xticks(range(len(ORDER)), ["DenseNet-121", "Plain MoE", "ConvNeXt-T", "TRACE w/o CF", "TRACE-MoE"], rotation=30, ha="right")
+    ax.set_xticks(range(len(ORDER)), ["DenseNet-121", "Plain MoE", "ViT-S/16", "ConvNeXt-T", "TRACE w/o CF", "TRACE-MoE"], rotation=30, ha="right")
     ax.set_title(lab, fontsize=9, loc="left"); ax.grid(axis="x", visible=False)
 fig.tight_layout(); fig.savefig(O + "fig-r1.png", dpi=300); plt.close(fig)
 
@@ -99,16 +99,16 @@ ax.grid(axis="y", visible=False); fig.tight_layout(); fig.savefig(O + "fig-r6.pn
 nih = pd.read_csv(f"{A}/nih_all.csv"); sub = pd.read_csv(f"{A}/nih_subgroups_all.csv")
 fig, axs = plt.subplots(1, 2, figsize=(10, 3.4))
 fl = [c for c in nih.columns if c.startswith("AUROC_")]
-meths = ["DenseNet-121", "Plain MoE", "ConvNeXt-T baseline", "TRACE-MoE"]; w = 0.2
+meths = ["DenseNet-121", "Plain MoE", "ViT-S/16", "ConvNeXt-T baseline", "TRACE-MoE"]; w = 0.16
 for k, m in enumerate(meths):
     v = nih[nih.method == m][fl].mean()
-    axs[0].bar(np.arange(len(fl)) + (k - 1.5) * w, v.values, width=w, color=COL[m], edgecolor="white", linewidth=1, label=m)
+    axs[0].bar(np.arange(len(fl)) + (k - 2) * w, v.values, width=w, color=COL[m], edgecolor="white", linewidth=1, label=m)
 axs[0].set_xticks(range(len(fl)), [c[6:] for c in fl], rotation=30, ha="right"); axs[0].set_ylim(0.5, 0.86); axs[0].set_ylabel("AUROC on NIH (seed mean)")
 axs[0].legend(fontsize=7, ncol=2, loc="upper left"); axs[0].set_title("(a) External AUROC per finding", fontsize=9, loc="left"); axs[0].grid(axis="x", visible=False)
 grp = ["Male", "Female", "Age<40", "Age40-59", "Age>=60", "PA", "AP"]
 for k, m in enumerate(meths):
     v = sub[sub.method == m].groupby("group").AUROC.mean()[grp]
-    axs[1].bar(np.arange(len(grp)) + (k - 1.5) * w, v.values, width=w, color=COL[m], edgecolor="white", linewidth=1)
+    axs[1].bar(np.arange(len(grp)) + (k - 2) * w, v.values, width=w, color=COL[m], edgecolor="white", linewidth=1)
 axs[1].set_xticks(range(len(grp)), ["Male", "Female", "<40 y", "40–59 y", "≥60 y", "PA", "AP"]); axs[1].set_ylim(0.5, 0.76)
 axs[1].set_ylabel("Macro AUROC on NIH"); axs[1].set_title("(b) External AUROC by subgroup", fontsize=9, loc="left"); axs[1].grid(axis="x", visible=False)
 fig.tight_layout(); fig.savefig(O + "fig-r7.png", dpi=300); plt.close(fig)
@@ -116,7 +116,7 @@ fig.tight_layout(); fig.savefig(O + "fig-r7.png", dpi=300); plt.close(fig)
 # Fig H: decision curve + corruptions
 dc = pd.read_csv(f"{A}/decision_curve.csv"); co = pd.read_csv(f"{A}/corruptions_all.csv")
 fig, axs = plt.subplots(1, 2, figsize=(10, 3.3))
-for m in ["DenseNet-121", "Plain MoE", "ConvNeXt-T baseline", "TRACE-MoE"]:
+for m in meths:
     d = dc[dc.method == m]; axs[0].plot(d.thr, d.NB, marker=MK[m], color=COL[m], lw=2, ms=5, label=m)
 d = dc[dc.method == "TRACE-MoE"]; axs[0].plot(d.thr, d.NB_all, color="#999999", ls="--", lw=1, label="Treat all")
 axs[0].axhline(0, color="#999999", lw=0.8, label="Treat none"); axs[0].set_ylim(-0.01, 0.04)
@@ -125,8 +125,8 @@ axs[0].set_title("(a) Decision curves (seed mean)", fontsize=9, loc="left")
 kinds = ["clean", "gauss_noise", "blur", "low_contrast", "gamma", "downsample", "rotation"]; kn = ["Clean", "Noise", "Blur", "Low\ncontrast", "Gamma", "Down-\nsample", "Rotation"]
 for k, m in enumerate(meths):
     v = co[co.method == m][kinds].mean()
-    axs[1].bar(np.arange(len(kinds)) + (k - 1.5) * w, v.values, width=w, color=COL[m], edgecolor="white", linewidth=1, label=m)
+    axs[1].bar(np.arange(len(kinds)) + (k - 2) * w, v.values, width=w, color=COL[m], edgecolor="white", linewidth=1, label=m)
 axs[1].set_xticks(range(len(kinds)), kn); axs[1].set_ylim(0.55, 0.82); axs[1].set_ylabel("Macro AUROC (IU test)")
-axs[1].set_title("(b) Robustness to image corruptions", fontsize=9, loc="left"); axs[1].grid(axis="x", visible=False); axs[1].legend(fontsize=7, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.0)); axs[1].set_ylim(0.55, 0.86)
+axs[1].set_title("(b) Robustness to image corruptions", fontsize=9, loc="left"); axs[1].grid(axis="x", visible=False); axs[1].legend(fontsize=7, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2)); axs[1].set_ylim(0.55, 0.82)
 fig.tight_layout(); fig.savefig(O + "fig-r8.png", dpi=300); plt.close(fig)
 print("ok")

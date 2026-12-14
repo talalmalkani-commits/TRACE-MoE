@@ -20,7 +20,7 @@ def runs():
 def name(tag, kind):
     return {("pair", "baseline"): "ConvNeXt-T baseline", ("pair", "trace"): "TRACE-MoE",
             ("trace_nocf", "trace"): "TRACE-MoE w/o CF losses", ("densenet", "baseline"): "DenseNet-121",
-            ("plain_moe", "plain_moe"): "Plain MoE"}.get((tag, kind), f"{tag}/{kind}")
+            ("plain_moe", "plain_moe"): "Plain MoE", ("vit", "baseline"): "ViT-S/16"}.get((tag, kind), f"{tag}/{kind}")
 
 
 def msd(x):
