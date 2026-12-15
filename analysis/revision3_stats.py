@@ -174,3 +174,30 @@ if "nihmacro" not in SKIP:
             assert (r["pid"].astype(str) == pids).all()
     mt = macro_table(runs, pids, [LABELS.index(l) for l in NIH7], 300, 4, "TRACE-MoE (null metadata)")
     mt.to_csv(OUT / "nih_macro_all_models_ci.csv", index=False); print(mt.round(4).to_string())
+
+# ---------- NIH subgroups, same runs as the NIH macro table (TRACE-MoE and w/o CF: retrained, null metadata) ----------
+if "nihsub" not in SKIP:
+    from sklearn.metrics import roc_auc_score
+    ext = "external_nih_chestxray14_test{}_predictions.npz"
+    MODELS = {"DenseNet-121": ("densenet", "baseline", ""), "Plain MoE": ("plain_moe", "plain_moe", ""),
+              "ViT-S/16": ("vit", "baseline", ""), "ConvNeXt-T baseline": ("pair", "baseline", ""),
+              "TRACE-MoE w/o CF": ("r3_nocf", "trace", NIH_SUFFIX), "TRACE-MoE": (NIH_TAG, "trace", NIH_SUFFIX)}
+    cols = [LABELS.index(l) for l in NIH7]; rows = []
+    for m, (t, k, x) in MODELS.items():
+        for s in SEEDS:
+            z = np.load(ROOT / f"{t}_seed{s}/{k}" / ext.format(x), allow_pickle=True)
+            Y, P, M, meta, dec = z["Y"], z["p"], z["M"], z["meta"], z["dec"]
+            age = meta[:, 0]
+            groups = {"Male": meta[:, 1] == 1, "Female": meta[:, 2] == 1, "Age<40": age < .4,
+                      "Age40-59": (age >= .4) & (age < .6), "Age>=60": age >= .6, "PA": meta[:, 3] == 1, "AP": meta[:, 4] == 1}
+            for g, kk in groups.items():
+                au = np.mean([roc_auc_score(Y[kk & (M[:, c] > 0), c], P[kk & (M[:, c] > 0), c]) for c in cols
+                              if 0 < Y[kk & (M[:, c] > 0), c].sum() < (kk & (M[:, c] > 0)).sum()])
+                rows.append({"model": m, "seed": s, "group": g, "n": int(kk.sum()), "AUROC": au,
+                             "defer": float((dec[kk][:, cols] > 0).mean())})
+    sub = pd.DataFrame(rows)
+    out = sub.groupby(["model", "group"], sort=False).agg(n=("n", "first"), AUROC=("AUROC", "mean"),
+                                                          AUROC_SD=("AUROC", "std"), defer=("defer", "mean")).reset_index()
+    out.to_csv(OUT / "nih_subgroups_same_runs.csv", index=False)
+    print(out.pivot(index="group", columns="model", values="AUROC").round(3).to_string())
+    print(out[out.model == "TRACE-MoE"][["group", "defer"]].round(3).to_string())
