@@ -60,7 +60,7 @@ The TRACE-MoE vs. baseline IU difference (+0.015) is positive in all seeds (seed
 
 ## Exact version used in the paper
 
-The article corresponds to the git tag **`v1.0-aiim`** of this repository. At that tag, `outputs/trace_moe/` holds every run used in the paper and `configs/run_provenance.csv` maps each run to the script commit and Kaggle notebook version that produced it:
+The article cites the full hash of the commit it corresponds to in its Code availability statement (release tag `v1.0-aiim`). At that commit, `outputs/trace_moe/` holds every run used in the paper and `configs/run_provenance.csv` maps each run to the script commit and Kaggle notebook version that produced it:
 
 | Runs | Script | Commit | Kaggle notebook |
 |---|---|---|---|
