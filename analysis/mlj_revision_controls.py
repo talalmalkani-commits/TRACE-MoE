@@ -11,7 +11,7 @@ Controls:
       structure; what remains is image-specific agreement.
   (3) cross-image shuffle: gates of one image paired with drops of another image of the same label (200 permutations).
   (4) region-shuffle null: region order permuted independently inside each (image, label) gate vector (200 permutations)."""
-import sys, json, numpy as np, pandas as pd
+import os, sys, json, numpy as np, pandas as pd
 from pathlib import Path
 from scipy import stats
 from sklearn.metrics import roc_auc_score
@@ -50,11 +50,11 @@ def controls(z):
     r["n_labels_used"] = len(per)
     return r
 
-import os
 SKIP = os.environ.get("SKIP_EARLY") == "1"
 rows = []
 for ds, root, seeds, runs in [("IU-CXR", IU, [42, 7, 123, 2024, 31337], {"TRACE-MoE": "pair", "TRACE-MoE w/o CF": "trace_nocf"}),
-                              ("CelebA", CB, [42, 7, 123], {"TRACE-MoE": "celeba_pair", "TRACE-MoE w/o CF": "celeba_nocf"})]:
+                              ("CelebA", CB, [42, 7, 123, 2024, 31337], {"TRACE-MoE": "celeba_pair", "TRACE-MoE w/o CF": "celeba_nocf"}),
+                              ("VinDr-CXR", Path(os.environ.get("VINDR_DIR", "/nonexistent")), [42, 7, 123], {"TRACE-MoE": "vindr_pair", "TRACE-MoE w/o CF": "vindr_nocf"})]:
     for m, tag in runs.items():
         for s in seeds:
             f = root / f"{tag}_seed{s}" / "trace" / "test_predictions.npz"
