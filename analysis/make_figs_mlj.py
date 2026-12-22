@@ -78,7 +78,7 @@ for name, (root, tp, tn, seeds) in DOM.items():
     print(name.replace("\n", " "), {k: [s for s, *_ in v] for k, v in R[name].items()})
 
 # ------------------------------------------------------------------ Fig 2
-fig, (a, b) = plt.subplots(1, 2, figsize=(6.6, 2.35), gridspec_kw={"width_ratios": [1, 1.25], "wspace": 0.32})
+fig, (a, b, c3) = plt.subplots(1, 3, figsize=(7.2, 2.45), gridspec_kw={"width_ratios": [1, 1.25, 0.95], "wspace": 0.42})
 rows = []
 for j, name in enumerate(DOM):
     for k, (key, col, lab) in enumerate([("trace", C_TR, "TRACE-MoE"), ("nocf", C_NO, "w/o counterfactual losses")]):
@@ -97,7 +97,7 @@ a.axhline(0, color=MUTE, lw=0.6, ls=(0, (2, 2)))
 a.set_xticks(range(len(DOM))); a.set_xticklabels(list(DOM), fontsize=7)
 a.set_xlim(-0.6, len(DOM) - 0.4); a.set_ylim(-0.45, 1.05)
 a.set_ylabel(r"Spearman $\rho$ (gate weight vs. logit drop)")
-a.set_title("(a) Gate weights rank the regions that matter", fontsize=8, loc="left", color=INK)
+a.set_title("(a) Gate–effect correlation per seed", fontsize=8, loc="left", color=INK)
 a.legend(frameon=False, fontsize=6.6, loc="lower left", handletextpad=0.2, borderaxespad=0.1)
 style(a)
 
@@ -118,10 +118,30 @@ for j, name in enumerate(DOM):
                      "sd": v.std(ddof=1) if len(v) > 1 else np.nan})
 b.set_xticks(range(len(DOM))); b.set_xticklabels(list(DOM), fontsize=7)
 b.set_ylabel("Mean logit drop")
-b.set_title("(b) Perturbing the top-gated region", fontsize=8, loc="left", color=INK)
-b.set_ylim(0, 3.75)
-b.legend(frameon=False, fontsize=6.6, loc="upper center", ncol=3, handlelength=1.0, handletextpad=0.3, columnspacing=0.8)
+b.set_title("(b) Logit drop by perturbation", fontsize=8, loc="left", color=INK)
+b.set_ylim(0, 4.3)
+b.legend(frameon=False, fontsize=6.4, loc="upper center", ncol=1, handlelength=1.0, handletextpad=0.3)
 style(b)
+# (c) per-label rho with vs without counterfactual losses
+iu_labels = json.load(open(IU / "data_info.json"))["labels"]
+iu_r = {k: np.nanmean([pd.read_csv(IU / f"{t}_seed{s}/trace/faithfulness_per_class.csv").set_index("label").spearman.reindex(iu_labels).values
+                    for s in IU_SEEDS], 0) for k, t in [("cf", "pair"), ("no", "trace_nocf")]}
+c3.plot([-0.5, 1], [-0.5, 1], color=MUTE, lw=0.6, ls=(0, (2, 2)))
+cbp = None
+for f in [Path(sys.argv[2]).parent / "results/celeba/faithfulness_per_attribute.csv",
+          Path(__file__).resolve().parent.parent / "results/celeba/faithfulness_per_attribute.csv"]:
+    if f.exists():
+        cbp = pd.read_csv(f).set_index("attribute"); break
+if cbp is not None:
+    c3.scatter(cbp["TRACE-MoE w/o CF"], cbp["TRACE-MoE"], s=11, color="#2E9152", edgecolor="white", lw=0.4,
+               label=f"CelebA attributes ({len(cbp)})", zorder=3)
+c3.scatter(iu_r["no"], iu_r["cf"], s=15, marker="s", color=C_TR, edgecolor="white", lw=0.4,
+           label=f"IU-CXR findings ({len(iu_labels)})", zorder=3)
+c3.set_xlim(-0.5, 1); c3.set_ylim(-0.5, 1)
+c3.set_xlabel(r"$\rho$ without CF losses"); c3.set_ylabel(r"$\rho$ with CF losses")
+c3.set_title("(c) Per label", fontsize=8, loc="left", color=INK)
+c3.legend(frameon=False, fontsize=6.0, loc="lower right", handletextpad=0.2, borderaxespad=0.1)
+style(c3); c3.xaxis.grid(True, color=GRID, lw=0.5)
 save(fig, "Fig2")
 pd.DataFrame(rows).to_csv(OUT / "Fig2_data.csv", index=False)
 
