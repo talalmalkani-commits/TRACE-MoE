@@ -90,7 +90,7 @@ for j, name in enumerate(DOM):
         a.scatter(x + jit, v, s=14, color=col, edgecolor="white", linewidth=0.5, zorder=3,
                   label=lab if j == 0 else None)
         a.plot([x - 0.11, x + 0.11], [v.mean()] * 2, color=INK, lw=1.2, zorder=4)
-        a.text(x, v.max() + 0.07, f"{v.mean():.2f}", ha="center", va="bottom", fontsize=6.6, color=INK)
+        a.text(x, v.max() + 0.07, f"{v.mean():.2f}".replace("-", "\u2212"), ha="center", va="bottom", fontsize=6.6, color=INK)
         rows.append({"domain": name.split("\n")[1].strip("()"), "model": lab, "seeds": len(v), "rho_mean": v.mean(),
                      "rho_sd": v.std(ddof=1) if len(v) > 1 else np.nan})
 a.axhline(0, color=MUTE, lw=0.6, ls=(0, (2, 2)))
@@ -106,8 +106,8 @@ for j, name in enumerate(DOM):
     F = [faith(r) for _, r, _, _ in R[name]["trace"]]
     if not F:
         continue
-    for k, (key, col, lab) in enumerate([("top", C_TOP, "top-gated region"), ("rand", C_RND, "same mask, random shift"),
-                                         ("sham", C_SHAM, "sham: background region blurred")]):
+    for k, (key, col, lab) in enumerate([("top", C_TOP, "top-gated region"), ("rand", C_RND, "same mask, shifted"),
+                                         ("sham", C_SHAM, "sham (background)")]):
         v = np.array([f[key] for f in F]); x = j + (k - 1) * (w + 0.03)
         b.bar(x, v.mean(), w, color=col, label=lab if j == 0 else None, zorder=2)
         if len(v) > 1:
@@ -119,7 +119,8 @@ for j, name in enumerate(DOM):
 b.set_xticks(range(len(DOM))); b.set_xticklabels(list(DOM), fontsize=7)
 b.set_ylabel("Mean logit drop")
 b.set_title("(b) Perturbing the top-gated region", fontsize=8, loc="left", color=INK)
-b.legend(frameon=False, fontsize=6.6, loc="upper right", handlelength=1.0, handletextpad=0.3)
+b.set_ylim(0, 3.75)
+b.legend(frameon=False, fontsize=6.6, loc="upper center", ncol=3, handlelength=1.0, handletextpad=0.3, columnspacing=0.8)
 style(b)
 save(fig, "Fig2")
 pd.DataFrame(rows).to_csv(OUT / "Fig2_data.csv", index=False)
@@ -140,7 +141,7 @@ if cb_trace:
 
     panels = [("TRACE-MoE", cb_trace)] + ([("w/o counterfactual losses", cb_nocf)] if cb_nocf else []) \
         + ([(r"w/o relevance prior $R^0$", cb_norel)] if cb_norel else [])
-    fig, axs = plt.subplots(1, len(panels), figsize=(1.75 * len(panels) + 1.2, 4.6), squeeze=False,
+    fig, axs = plt.subplots(1, len(panels), figsize=(1.6 * len(panels) + 1.1, 3.6), squeeze=False,
                             gridspec_kw={"wspace": 0.08})
     data = []
     for ax, (ttl, runs) in zip(axs[0], panels):
@@ -149,13 +150,13 @@ if cb_trace:
         for i, l in enumerate(order):
             ax.add_patch(plt.Rectangle((region[l] - 0.5, i - 0.5), 1, 1, fill=False, ec="#D9732E", lw=1.0))
             for e in range(4):
-                ax.text(e, i, f"{Mx[i, e]:.2f}", ha="center", va="center", fontsize=5.2,
+                ax.text(e, i, f"{Mx[i, e]:.2f}", ha="center", va="center", fontsize=4.6,
                         color="white" if Mx[i, e] > 0.42 else INK)
                 data.append({"panel": ttl, "attribute": l, "expert": ["global", "EYE", "MTH", "TOP"][e], "mean_gate": Mx[i, e]})
         ax.set_xticks(range(4)); ax.set_xticklabels(["global", "eyes", "mouth-\nchin", "top of\nhead"], fontsize=6.5)
         ax.xaxis.tick_top(); ax.tick_params(length=0, pad=2)
         ax.set_yticks(range(len(order)))
-        ax.set_yticklabels([l.replace("_", " ").replace("5 o Clock", "5 o'clock") for l in order] if ax is axs[0][0] else [], fontsize=6.3)
+        ax.set_yticklabels([l.replace("_", " ").replace("5 o Clock", "5 o'clock") for l in order] if ax is axs[0][0] else [], fontsize=5.8)
         for y in [len(GROUPS["EYE"]) - 0.5, len(GROUPS["EYE"]) + len(GROUPS["MTH"]) - 0.5]:
             ax.axhline(y, color="white", lw=2.0)
         ax.set_title(ttl, fontsize=7.4, color=INK, pad=22)
