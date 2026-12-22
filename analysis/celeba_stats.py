@@ -1,4 +1,5 @@
 """CelebA statistics for the Machine Learning journal version.
+Set CELEBA_IDENTITY_FILE=<identity_CelebA.txt> for an identity-level cluster bootstrap (resamples test identities).
 
 Usage: python analysis/celeba_stats.py <runs_root> <out_dir> [seeds, e.g. 42,7,123]
 Expects <runs_root>/celeba_pair_seed<s>/{baseline,trace}, celeba_nocf_seed<s>/trace and celeba_norel_seed<s>/trace.
@@ -80,6 +81,12 @@ A = {m: np.array([macro_auc(Y, r["p"]) for r in runs[m]]) for m in runs}
 F1 = {m: np.array([macro_f1(Y, r["p"], r["th"]) for r in runs[m]]) for m in runs}
 # bootstrap resamples as count weights: identical to indexing with `boots`, but vectorised over resamples
 W = np.stack([np.bincount(b, minlength=N) for b in boots]).astype(np.float32)          # B x N
+IDF = __import__("os").environ.get("CELEBA_IDENTITY_FILE")
+if IDF:  # identity-level cluster bootstrap: resample identities, each image weighted by its identity's draw count
+    ident = pd.read_csv(IDF, sep=" ", header=None, names=["image_id", "identity"]).set_index("image_id").identity
+    _, inv = np.unique(ident.loc[runs["TRACE-MoE"][0]["image_id"]].values, return_inverse=True); NI = inv.max() + 1
+    W = np.stack([np.bincount(rng.integers(0, NI, NI), minlength=NI)[inv] for _ in range(B)]).astype(np.float32)
+    print("identity-level bootstrap over", NI, "test identities")
 
 
 def boot_macro_auc(P):

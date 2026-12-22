@@ -1,0 +1,27 @@
+{
+ "per_seed": [
+  {
+   "seed": 7,
+   "outside_bb_range": 13,
+   "holm_sig": 6,
+   "bh_sig": 8,
+   "holm_sig_low": 4
+  },
+  {
+   "seed": 42,
+   "outside_bb_range": 14,
+   "holm_sig": 8,
+   "bh_sig": 9,
+   "holm_sig_low": 5
+  },
+  {
+   "seed": 123,
+   "outside_bb_range": 14,
+   "holm_sig": 8,
+   "bh_sig": 11,
+   "holm_sig_low": 5
+  }
+ ],
+ "holm_sig_all_seeds": 6,
+ "bh_sig_all_seeds": 8
+}

@@ -1,0 +1,22 @@
+{
+ "identity_overlap": {
+  "train&val": 0,
+  "calib&train": 0,
+  "calib&val": 923,
+  "calib&test": 0,
+  "test&train": 0,
+  "test&val": 0,
+  "n_identities_train": 7710,
+  "n_identities_val": 937,
+  "n_identities_calib": 969,
+  "n_identities_test": 1000
+ },
+ "n_test_identities": 1000,
+ "auroc_diff": -4.292756404411513e-05,
+ "rho_diff": 0.431137231944829,
+ "rho_diff_ci": [
+  0.4238897873913839,
+  0.43809584448418265
+ ],
+ "rho_boot_B": 1000
+}
