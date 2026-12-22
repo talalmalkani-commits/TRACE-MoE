@@ -73,7 +73,8 @@ DOM = {"Chest radiographs\n(IU-CXR)": (IU, "pair", "trace_nocf", IU_SEEDS),
        "Face attributes\n(CelebA)": (CB, "celeba_pair", "celeba_nocf", CB_SEEDS)}
 R = {}
 for name, (root, tp, tn, seeds) in DOM.items():
-    R[name] = {"trace": load(root, tp, "trace", seeds), "nocf": load(root, tn, "trace", seeds)}
+    R[name] = {"trace": load(root, tp, "trace", seeds), "nocf": load(root, tn, "trace", seeds),
+               "norel": load(root, "celeba_norel", "trace", seeds) if root == CB else []}
     print(name.replace("\n", " "), {k: [s for s, *_ in v] for k, v in R[name].items()})
 
 # ------------------------------------------------------------------ Fig 2
@@ -106,7 +107,7 @@ for j, name in enumerate(DOM):
     if not F:
         continue
     for k, (key, col, lab) in enumerate([("top", C_TOP, "top-gated region"), ("rand", C_RND, "same mask, random shift"),
-                                         ("sham", C_SHAM, "sham (blur outside image)")]):
+                                         ("sham", C_SHAM, "sham: background region blurred")]):
         v = np.array([f[key] for f in F]); x = j + (k - 1) * (w + 0.03)
         b.bar(x, v.mean(), w, color=col, label=lab if j == 0 else None, zorder=2)
         if len(v) > 1:
@@ -124,7 +125,7 @@ save(fig, "Fig2")
 pd.DataFrame(rows).to_csv(OUT / "Fig2_data.csv", index=False)
 
 # ------------------------------------------------------------------ Fig 3 (CelebA gate map)
-cb_trace, cb_nocf = R["Face attributes\n(CelebA)"]["trace"], R["Face attributes\n(CelebA)"]["nocf"]
+cb_trace, cb_nocf, cb_norel = (R["Face attributes\n(CelebA)"][k] for k in ["trace", "nocf", "norel"])
 if cb_trace:
     labels = json.load(open(CB / "data_info.json"))["labels"]
     order = [l for g in ["EYE", "MTH", "TOP"] for l in GROUPS[g]]
@@ -137,8 +138,9 @@ if cb_trace:
             M.append([gate[P[:, labels.index(l)] >= th[labels.index(l)], labels.index(l)].mean(0) for l in order])
         return np.nanmean(np.array(M), 0)
 
-    panels = [("TRACE-MoE", cb_trace)] + ([("w/o counterfactual losses", cb_nocf)] if cb_nocf else [])
-    fig, axs = plt.subplots(1, len(panels), figsize=(2.0 * len(panels) + 0.9, 4.6), squeeze=False,
+    panels = [("TRACE-MoE", cb_trace)] + ([("w/o counterfactual losses", cb_nocf)] if cb_nocf else []) \
+        + ([(r"w/o relevance prior $R^0$", cb_norel)] if cb_norel else [])
+    fig, axs = plt.subplots(1, len(panels), figsize=(1.75 * len(panels) + 1.2, 4.6), squeeze=False,
                             gridspec_kw={"wspace": 0.08})
     data = []
     for ax, (ttl, runs) in zip(axs[0], panels):
@@ -156,7 +158,7 @@ if cb_trace:
         ax.set_yticklabels([l.replace("_", " ").replace("5 o Clock", "5 o'clock") for l in order] if ax is axs[0][0] else [], fontsize=6.3)
         for y in [len(GROUPS["EYE"]) - 0.5, len(GROUPS["EYE"]) + len(GROUPS["MTH"]) - 0.5]:
             ax.axhline(y, color="white", lw=2.0)
-        ax.set_title(f"{ttl} ({len(runs)} seeds)", fontsize=7.4, color=INK, pad=22)
+        ax.set_title(ttl, fontsize=7.4, color=INK, pad=22)
         for s in ax.spines.values():
             s.set_visible(False)
     cb = fig.colorbar(im, ax=axs[0].tolist(), fraction=0.04, pad=0.02, shrink=0.6)

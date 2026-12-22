@@ -78,8 +78,27 @@ rng = np.random.default_rng(0)
 boots = [rng.integers(0, N, N) for _ in range(B)]
 A = {m: np.array([macro_auc(Y, r["p"]) for r in runs[m]]) for m in runs}
 F1 = {m: np.array([macro_f1(Y, r["p"], r["th"]) for r in runs[m]]) for m in runs}
-BA = {m: np.array([np.mean([macro_auc(Y[b], r["p"][b]) for r in runs[m]]) for b in boots]) for m in runs}
-BF = {m: np.array([np.mean([macro_f1(Y[b], r["p"][b], r["th"]) for r in runs[m]]) for b in boots]) for m in runs}
+# bootstrap resamples as count weights: identical to indexing with `boots`, but vectorised over resamples
+W = np.stack([np.bincount(b, minlength=N) for b in boots]).astype(np.float32)          # B x N
+
+
+def boot_macro_auc(P):
+    out = np.zeros(len(W))
+    for c in range(C):
+        o = np.argsort(P[:, c], kind="mergesort"); y = Y[o, c] == 1; Wo = W[:, o]
+        Wp, Wn = Wo * y, Wo * ~y
+        out += (Wp * np.cumsum(Wn, 1)).sum(1) / (Wp.sum(1) * Wn.sum(1))
+    return out / C
+
+
+def boot_macro_f1(P, th):
+    yh = P >= th[None]; yy = Y == 1
+    tp, pr, po = W @ (yh & yy).astype(np.float32), W @ yh.astype(np.float32), W @ yy.astype(np.float32)
+    return (2 * tp / np.maximum(pr + po, 1)).mean(1)
+
+
+BA = {m: np.mean([boot_macro_auc(r["p"]) for r in runs[m]], 0) for m in runs}
+BF = {m: np.mean([boot_macro_f1(r["p"], r["th"]) for r in runs[m]], 0) for m in runs}
 rows = []
 for m in runs:
     s = summ[m]

@@ -1,0 +1,525 @@
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[CelebA] {'train': 40000, 'test': 19962, 'calib': 10000, 'val': 5000} | face geometry {'eye_u': 0.497, 'eye_v': 0.512, 'mouth_u': 0.497, 'mouth_v': 0.743, 'nose_v': 0.647}
+baseline {"epoch": 0, "val_macro_auroc": 0.9351, "sec": 225.453, "cls": 0.2882}
+baseline {"epoch": 1, "val_macro_auroc": 0.9421, "sec": 210.6919, "cls": 0.2032}
+baseline {"epoch": 2, "val_macro_auroc": 0.9448, "sec": 211.0039, "cls": 0.1888}
+baseline {"epoch": 3, "val_macro_auroc": 0.9459, "sec": 211.0485, "cls": 0.1759}
+baseline {"epoch": 4, "val_macro_auroc": 0.9461, "sec": 210.9477, "cls": 0.1636}
+baseline {"epoch": 5, "val_macro_auroc": 0.9462, "sec": 211.0634, "cls": 0.1557}
+corruptions {'clean': 0.9435379034782395, 'gauss_noise': 0.9318250918601609, 'blur': 0.93337358135743, 'low_contrast': 0.9422519976174307, 'gamma': 0.9425853022791081, 'downsample': 0.9406109513782059, 'rotation': 0.9431626917426985}
+{
+ "kind": "baseline",
+ "macro_AUROC": 0.9433839635205985,
+ "macro_AUROC_CI": [
+  0.9427748385173657,
+  0.943969638074713
+ ],
+ "macro_AUPRC": 0.7989773445565345,
+ "macro_F1": 0.7298536485387952,
+ "calibration_raw": {
+  "ECE": 0.01959813109671329,
+  "aECE": 0.019334345437686785,
+  "Brier": 0.06042072921991348,
+  "NLL": 0.19262883067131042
+ },
+ "calibration_scaled": {
+  "ECE": 0.020730851488901258,
+  "aECE": 0.020422195563396684,
+  "Brier": 0.060651989768113056,
+  "NLL": 0.1946605634790433
+ },
+ "ECE_CI": [
+  0.020914247862703263,
+  0.021817336019416603
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.8942294895406899,
+  "min_class_coverage_pos": 0.6923854447439353,
+  "predict_rate": 0.892352970644224,
+  "review_rate": 0.07988302775273018,
+  "abstain_rate": 0.027764001603045783,
+  "auto_accuracy": 0.9137211032118209,
+  "study_level": {
+   "ABSTAIN": 0.6181244364292156,
+   "REVIEW": 0.3761647129546138,
+   "PREDICT": 0.005710850616170725
+  }
+ },
+ "AURC_MSP": 0.06404496761008592,
+ "EAURC_MSP": 0.0538335979056838,
+ "AURC_evidence": 0.06404496761008592,
+ "EAURC_evidence": 0.0538335979056838,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+trace {"epoch": 0, "val_macro_auroc": 0.9349, "sec": 404.4005, "cls": 0.2657, "exp": 0.3149, "stab": 0.0194, "sh": 0.034, "prior": 0.0, "part": 0.0183}
+trace {"epoch": 1, "val_macro_auroc": 0.9399, "sec": 594.7414, "cls": 0.2028, "exp": 0.2261, "stab": 0.011, "sh": 0.0014, "prior": 0.0004, "part": 0.0123, "nec": 0.0166, "inv": 0.0851}
+trace {"epoch": 2, "val_macro_auroc": 0.9425, "sec": 595.5547, "cls": 0.1899, "exp": 0.2067, "stab": 0.0097, "sh": 0.0007, "prior": 0.0005, "part": 0.0098, "nec": 0.0127, "inv": 0.0727}
+trace {"epoch": 3, "val_macro_auroc": 0.945, "sec": 594.9652, "cls": 0.1784, "exp": 0.1932, "stab": 0.0096, "sh": 0.0005, "prior": 0.0005, "part": 0.0085, "nec": 0.0125, "inv": 0.0711}
+trace {"epoch": 4, "val_macro_auroc": 0.9453, "sec": 595.5687, "cls": 0.1667, "exp": 0.1809, "stab": 0.0101, "sh": 0.0005, "prior": 0.0005, "part": 0.008, "nec": 0.0128, "inv": 0.0714}
+trace {"epoch": 5, "val_macro_auroc": 0.9457, "sec": 595.2725, "cls": 0.1589, "exp": 0.1733, "stab": 0.0105, "sh": 0.0005, "prior": 0.0005, "part": 0.0085, "nec": 0.0129, "inv": 0.0732}
+           variant  macro_AUROC  macro_F1
+0             full     0.943166  0.732329
+1          no_anat     0.943179  0.731312
+2           no_rel     0.941687  0.729276
+3          no_stab     0.943165  0.732372
+4   no_rel+no_stab     0.941683  0.729369
+5     uniform_gate     0.941628  0.726464
+6    single_expert     0.939790  0.725165
+7           drop_G     0.942462  0.728311
+8         drop_EYE     0.941758  0.727414
+9         drop_MTH     0.942535  0.732282
+10        drop_TOP     0.942109  0.725803
+corruptions {'clean': 0.9431655499281367, 'gauss_noise': 0.9339052721754844, 'blur': 0.9354614579051901, 'low_contrast': 0.942464698288622, 'gamma': 0.9426550938394185, 'downsample': 0.9411751813007303, 'rotation': 0.9432189673194941}
+{
+ "kind": "trace",
+ "macro_AUROC": 0.9431156906077295,
+ "macro_AUROC_CI": [
+  0.9424848274509262,
+  0.9437527552709594
+ ],
+ "macro_AUPRC": 0.7989975381890013,
+ "macro_F1": 0.7320658854171229,
+ "calibration_raw": {
+  "ECE": 0.01906161631991839,
+  "aECE": 0.018867590678813533,
+  "Brier": 0.06007053330540657,
+  "NLL": 0.1921340376138687
+ },
+ "calibration_scaled": {
+  "ECE": 0.021121929041941278,
+  "aECE": 0.020741842306450632,
+  "Brier": 0.06054914394936317,
+  "NLL": 0.1948385095027228
+ },
+ "ECE_CI": [
+  0.021299857353852522,
+  0.02229675072147498
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.8922240052454524,
+  "min_class_coverage_pos": 0.6650943396226415,
+  "predict_rate": 0.8774847209698426,
+  "review_rate": 0.07715158801723274,
+  "abstain_rate": 0.045363691012924555,
+  "auto_accuracy": 0.918563876428325,
+  "study_level": {
+   "ABSTAIN": 0.7525298066326019,
+   "REVIEW": 0.2448151487826871,
+   "PREDICT": 0.0026550445847109507
+  }
+ },
+ "evidence_adaptive_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.8922240052454524,
+  "min_class_coverage_pos": 0.6650943396226415,
+  "predict_rate": 0.8774847209698426,
+  "review_rate": 0.07715158801723274,
+  "abstain_rate": 0.045363691012924555,
+  "auto_accuracy": 0.918563876428325,
+  "study_level": {
+   "ABSTAIN": 0.7525298066326019,
+   "REVIEW": 0.2448151487826871,
+   "PREDICT": 0.0026550445847109507
+  }
+ },
+ "AURC_MSP": 0.06737933304367771,
+ "EAURC_MSP": 0.05687611943302899,
+ "AURC_evidence": 0.06737933304367771,
+ "EAURC_evidence": 0.05687611943302899,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0,
+ "macro_AUROC_gain_vs_baseline": -0.00026827291286901644,
+ "macro_AUROC_gain_CI": [
+  -0.0005132519197270785,
+  -1.765653684843173e-05
+ ],
+ "n_classes_sig_holm": 6,
+ "faithfulness": {
+  "spearman_gate_vs_logit_drop": 0.9098989585195618,
+  "spearman_p": 0.0,
+  "n_pairs": 26586,
+  "top_region_agreement": 0.8495824870232453,
+  "chance": 0.3333333333333333,
+  "binomial_p": 0.0
+ }
+}
+DONE celeba_pair 42 109.6 min
+[CelebA] {'train': 40000, 'test': 19962, 'calib': 10000, 'val': 5000} | face geometry {'eye_u': 0.497, 'eye_v': 0.512, 'mouth_u': 0.497, 'mouth_v': 0.743, 'nose_v': 0.647}
+trace {"epoch": 0, "val_macro_auroc": 0.9346, "sec": 404.0184, "cls": 0.2668, "exp": 0.317, "stab": 0.0196, "sh": 0.0457, "prior": 0.0, "part": 0.0184}
+trace {"epoch": 1, "val_macro_auroc": 0.9408, "sec": 404.0133, "cls": 0.1992, "exp": 0.2235, "stab": 0.013, "sh": 0.0018, "prior": 0.0002, "part": 0.0141}
+trace {"epoch": 2, "val_macro_auroc": 0.9437, "sec": 404.1634, "cls": 0.1853, "exp": 0.2036, "stab": 0.0121, "sh": 0.0011, "prior": 0.0002, "part": 0.0111}
+trace {"epoch": 3, "val_macro_auroc": 0.9455, "sec": 403.7064, "cls": 0.1721, "exp": 0.1888, "stab": 0.0125, "sh": 0.0009, "prior": 0.0002, "part": 0.0099}
+trace {"epoch": 4, "val_macro_auroc": 0.9454, "sec": 404.5863, "cls": 0.1575, "exp": 0.1746, "stab": 0.0136, "sh": 0.001, "prior": 0.0002, "part": 0.0095}
+trace {"epoch": 5, "val_macro_auroc": 0.9451, "sec": 404.423, "cls": 0.1473, "exp": 0.1654, "stab": 0.0146, "sh": 0.001, "prior": 0.0002, "part": 0.0106}
+early stop
+           variant  macro_AUROC  macro_F1
+0             full     0.942618  0.729935
+1          no_anat     0.942587  0.729333
+2           no_rel     0.941360  0.723865
+3          no_stab     0.942619  0.730065
+4   no_rel+no_stab     0.941358  0.723911
+5     uniform_gate     0.940990  0.720881
+6    single_expert     0.938841  0.717524
+7           drop_G     0.941815  0.727768
+8         drop_EYE     0.941241  0.724397
+9         drop_MTH     0.941351  0.725032
+10        drop_TOP     0.941623  0.726900
+corruptions {'clean': 0.9426183427534788, 'gauss_noise': 0.9320923159741119, 'blur': 0.9332972300102828, 'low_contrast': 0.9420213939867932, 'gamma': 0.9420801562590612, 'downsample': 0.9396758637289683, 'rotation': 0.9421986222776125}
+{
+ "kind": "trace",
+ "macro_AUROC": 0.9425758270241671,
+ "macro_AUROC_CI": [
+  0.9419469155139513,
+  0.9432016336036974
+ ],
+ "macro_AUPRC": 0.7974861818157614,
+ "macro_F1": 0.7292873730647794,
+ "calibration_raw": {
+  "ECE": 0.019361453905814428,
+  "aECE": 0.018986626337345165,
+  "Brier": 0.0607769712805748,
+  "NLL": 0.19306647777557373
+ },
+ "calibration_scaled": {
+  "ECE": 0.02127495607208027,
+  "aECE": 0.020964833753919075,
+  "Brier": 0.06110161168598127,
+  "NLL": 0.19540173903841218
+ },
+ "ECE_CI": [
+  0.021489000822848457,
+  0.022414752854924256
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.892634231205308,
+  "min_class_coverage_pos": 0.6829514824797843,
+  "predict_rate": 0.8778241158200583,
+  "review_rate": 0.07664687907023346,
+  "abstain_rate": 0.04552900510970844,
+  "auto_accuracy": 0.9173338292116956,
+  "study_level": {
+   "ABSTAIN": 0.7698126440236449,
+   "REVIEW": 0.22853421500851617,
+   "PREDICT": 0.0016531409678388939
+  }
+ },
+ "evidence_adaptive_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.892634231205308,
+  "min_class_coverage_pos": 0.6829514824797843,
+  "predict_rate": 0.8778241158200583,
+  "review_rate": 0.07664687907023346,
+  "abstain_rate": 0.04552900510970844,
+  "auto_accuracy": 0.9173338292116956,
+  "study_level": {
+   "ABSTAIN": 0.7698126440236449,
+   "REVIEW": 0.22853421500851617,
+   "PREDICT": 0.0016531409678388939
+  }
+ },
+ "AURC_MSP": 0.059427241734030266,
+ "EAURC_MSP": 0.04916233345964961,
+ "AURC_evidence": 0.059427241734030266,
+ "EAURC_evidence": 0.04916233345964961,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0,
+ "faithfulness": {
+  "spearman_gate_vs_logit_drop": 0.4720933739974263,
+  "spearman_p": 0.0,
+  "n_pairs": 27549,
+  "top_region_agreement": 0.6165015064067662,
+  "chance": 0.3333333333333333,
+  "binomial_p": 0.0
+ }
+}
+DONE celeba_nocf 7 58.0 min
+[CelebA] {'train': 40000, 'test': 19962, 'calib': 10000, 'val': 5000} | face geometry {'eye_u': 0.497, 'eye_v': 0.512, 'mouth_u': 0.497, 'mouth_v': 0.743, 'nose_v': 0.647}
+trace {"epoch": 0, "val_macro_auroc": 0.9345, "sec": 404.6701, "cls": 0.2669, "exp": 0.3152, "stab": 0.0197, "sh": 0.0287, "prior": 0.0, "part": 0.019}
+trace {"epoch": 1, "val_macro_auroc": 0.9412, "sec": 404.3175, "cls": 0.1993, "exp": 0.2235, "stab": 0.013, "sh": 0.0016, "prior": 0.0002, "part": 0.0139}
+trace {"epoch": 2, "val_macro_auroc": 0.944, "sec": 404.2017, "cls": 0.1856, "exp": 0.2041, "stab": 0.0121, "sh": 0.001, "prior": 0.0002, "part": 0.011}
+trace {"epoch": 3, "val_macro_auroc": 0.9452, "sec": 404.5768, "cls": 0.1722, "exp": 0.1891, "stab": 0.0125, "sh": 0.0008, "prior": 0.0002, "part": 0.0098}
+trace {"epoch": 4, "val_macro_auroc": 0.9455, "sec": 404.3364, "cls": 0.1578, "exp": 0.1752, "stab": 0.0135, "sh": 0.0009, "prior": 0.0002, "part": 0.0102}
+trace {"epoch": 5, "val_macro_auroc": 0.9454, "sec": 403.6841, "cls": 0.1475, "exp": 0.1659, "stab": 0.0146, "sh": 0.001, "prior": 0.0002, "part": 0.011}
+           variant  macro_AUROC  macro_F1
+0             full     0.943053  0.734121
+1          no_anat     0.943064  0.733599
+2           no_rel     0.941920  0.728397
+3          no_stab     0.943053  0.734133
+4   no_rel+no_stab     0.941914  0.728341
+5     uniform_gate     0.941722  0.725936
+6    single_expert     0.938972  0.722364
+7           drop_G     0.942040  0.730522
+8         drop_EYE     0.941712  0.730068
+9         drop_MTH     0.942137  0.730893
+10        drop_TOP     0.942076  0.729658
+corruptions {'clean': 0.9430532490252226, 'gauss_noise': 0.9308232365054201, 'blur': 0.9334042301479256, 'low_contrast': 0.9423163372050233, 'gamma': 0.9425287769305, 'downsample': 0.9404018513695741, 'rotation': 0.9431004423591884}
+{
+ "kind": "trace",
+ "macro_AUROC": 0.9430005837909745,
+ "macro_AUROC_CI": [
+  0.9423559602770117,
+  0.9436329974671013
+ ],
+ "macro_AUPRC": 0.7978855793678293,
+ "macro_F1": 0.733830554259672,
+ "calibration_raw": {
+  "ECE": 0.02049179716557114,
+  "aECE": 0.019978275910191214,
+  "Brier": 0.06059007719159126,
+  "NLL": 0.19327813386917114
+ },
+ "calibration_scaled": {
+  "ECE": 0.02108170138544587,
+  "aECE": 0.020877156129979934,
+  "Brier": 0.060698608544541635,
+  "NLL": 0.19450047869346604
+ },
+ "ECE_CI": [
+  0.021238244549796247,
+  0.02215678530165182
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.8931770323966305,
+  "min_class_coverage_pos": 0.6607142857142857,
+  "predict_rate": 0.8765404268109409,
+  "review_rate": 0.077725177837892,
+  "abstain_rate": 0.04573439535116722,
+  "auto_accuracy": 0.9185687849598827,
+  "study_level": {
+   "ABSTAIN": 0.762999699428915,
+   "REVIEW": 0.23349363791203287,
+   "PREDICT": 0.0035066626590521993
+  }
+ },
+ "evidence_adaptive_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.8931770323966305,
+  "min_class_coverage_pos": 0.6607142857142857,
+  "predict_rate": 0.8765404268109409,
+  "review_rate": 0.077725177837892,
+  "abstain_rate": 0.04573439535116722,
+  "auto_accuracy": 0.9185687849598827,
+  "study_level": {
+   "ABSTAIN": 0.762999699428915,
+   "REVIEW": 0.23349363791203287,
+   "PREDICT": 0.0035066626590521993
+  }
+ },
+ "AURC_MSP": 0.05969976046908596,
+ "EAURC_MSP": 0.04965514468671684,
+ "AURC_evidence": 0.05969976046908596,
+ "EAURC_evidence": 0.04965514468671684,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0,
+ "faithfulness": {
+  "spearman_gate_vs_logit_drop": 0.43207033075004225,
+  "spearman_p": 0.0,
+  "n_pairs": 27453,
+  "top_region_agreement": 0.6047062251848614,
+  "chance": 0.3333333333333333,
+  "binomial_p": 0.0
+ }
+}
+DONE celeba_nocf 123 57.7 min
+[CelebA] {'train': 40000, 'test': 19962, 'calib': 10000, 'val': 5000} | face geometry {'eye_u': 0.497, 'eye_v': 0.512, 'mouth_u': 0.497, 'mouth_v': 0.743, 'nose_v': 0.647}
+trace {"epoch": 0, "val_macro_auroc": 0.9343, "sec": 404.0086, "cls": 0.2702, "exp": 0.3113, "stab": 0.0187, "sh": 0.0341, "prior": -0.0, "part": 0.0178}
+trace {"epoch": 1, "val_macro_auroc": 0.9395, "sec": 593.6482, "cls": 0.2037, "exp": 0.2254, "stab": 0.0113, "sh": 0.0015, "prior": -0.0, "part": 0.0133, "nec": 0.0168, "inv": 0.0856}
+trace {"epoch": 2, "val_macro_auroc": 0.9423, "sec": 594.8532, "cls": 0.1903, "exp": 0.2059, "stab": 0.0099, "sh": 0.0008, "prior": -0.0, "part": 0.0098, "nec": 0.0128, "inv": 0.072}
+trace {"epoch": 3, "val_macro_auroc": 0.9447, "sec": 594.6908, "cls": 0.1786, "exp": 0.1924, "stab": 0.0098, "sh": 0.0006, "prior": -0.0, "part": 0.0085, "nec": 0.0122, "inv": 0.067}
+trace {"epoch": 4, "val_macro_auroc": 0.945, "sec": 595.2257, "cls": 0.1668, "exp": 0.18, "stab": 0.0103, "sh": 0.0005, "prior": -0.0, "part": 0.0074, "nec": 0.0121, "inv": 0.065}
+trace {"epoch": 5, "val_macro_auroc": 0.9453, "sec": 593.9298, "cls": 0.159, "exp": 0.1723, "stab": 0.0108, "sh": 0.0006, "prior": -0.0, "part": 0.0075, "nec": 0.0122, "inv": 0.0665}
+           variant  macro_AUROC  macro_F1
+0             full     0.942883  0.732492
+1          no_anat     0.942876  0.731385
+2           no_rel     0.942883  0.732492
+3          no_stab     0.942883  0.732424
+4   no_rel+no_stab     0.942883  0.732424
+5     uniform_gate     0.941725  0.728358
+6    single_expert     0.940030  0.724571
+7           drop_G     0.942504  0.731418
+8         drop_EYE     0.941983  0.729475
+9         drop_MTH     0.942149  0.731049
+10        drop_TOP     0.941918  0.725170
+corruptions {'clean': 0.9428831024844001, 'gauss_noise': 0.9336692800454853, 'blur': 0.9351217943992897, 'low_contrast': 0.9422048171685358, 'gamma': 0.9423653317891658, 'downsample': 0.9408003068237498, 'rotation': 0.9429311543283392}
+{
+ "kind": "trace",
+ "macro_AUROC": 0.9428344554081693,
+ "macro_AUROC_CI": [
+  0.9422144022115546,
+  0.9434988809963202
+ ],
+ "macro_AUPRC": 0.7971404970344913,
+ "macro_F1": 0.7320988844776289,
+ "calibration_raw": {
+  "ECE": 0.01888582880036957,
+  "aECE": 0.018797398119082646,
+  "Brier": 0.060157496482133865,
+  "NLL": 0.19247636198997498
+ },
+ "calibration_scaled": {
+  "ECE": 0.021043344109204574,
+  "aECE": 0.02057902118592875,
+  "Brier": 0.06059318446389378,
+  "NLL": 0.19502626127086375
+ },
+ "ECE_CI": [
+  0.021290647417616763,
+  0.022162740551978134
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.8930253272998769,
+  "min_class_coverage_pos": 0.6752021563342318,
+  "predict_rate": 0.8775135256988278,
+  "review_rate": 0.07707268810740406,
+  "abstain_rate": 0.04541378619376816,
+  "auto_accuracy": 0.9187387100147448,
+  "study_level": {
+   "ABSTAIN": 0.7560364692916541,
+   "REVIEW": 0.2410580102194169,
+   "PREDICT": 0.002905520488928965
+  }
+ },
+ "evidence_adaptive_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.8930253272998769,
+  "min_class_coverage_pos": 0.6752021563342318,
+  "predict_rate": 0.8775135256988278,
+  "review_rate": 0.07707268810740406,
+  "abstain_rate": 0.04541378619376816,
+  "auto_accuracy": 0.9187387100147448,
+  "study_level": {
+   "ABSTAIN": 0.7560364692916541,
+   "REVIEW": 0.2410580102194169,
+   "PREDICT": 0.002905520488928965
+  }
+ },
+ "AURC_MSP": 0.06625344432901625,
+ "EAURC_MSP": 0.05564335471404236,
+ "AURC_evidence": 0.06625344432901625,
+ "EAURC_evidence": 0.05564335471404236,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0,
+ "faithfulness": {
+  "spearman_gate_vs_logit_drop": 0.8818591959364495,
+  "spearman_p": 0.0,
+  "n_pairs": 26392,
+  "top_region_agreement": 0.7973249469536223,
+  "chance": 0.3333333333333333,
+  "binomial_p": 0.0
+ }
+}
+DONE celeba_norel 42 73.5 min
+[CelebA] {'train': 40000, 'test': 19962, 'calib': 10000, 'val': 5000} | face geometry {'eye_u': 0.497, 'eye_v': 0.512, 'mouth_u': 0.497, 'mouth_v': 0.743, 'nose_v': 0.647}
+trace {"epoch": 0, "val_macro_auroc": 0.9341, "sec": 404.7695, "cls": 0.2721, "exp": 0.3112, "stab": 0.0188, "sh": 0.0293, "prior": -0.0, "part": 0.0127}
+trace {"epoch": 1, "val_macro_auroc": 0.9399, "sec": 593.1028, "cls": 0.2041, "exp": 0.2256, "stab": 0.0116, "sh": 0.0017, "prior": -0.0, "part": 0.0111, "nec": 0.0164, "inv": 0.0842}
+trace {"epoch": 2, "val_macro_auroc": 0.943, "sec": 593.515, "cls": 0.1903, "exp": 0.2057, "stab": 0.0101, "sh": 0.0009, "prior": -0.0, "part": 0.0086, "nec": 0.0123, "inv": 0.0704}
+trace {"epoch": 3, "val_macro_auroc": 0.9444, "sec": 593.6231, "cls": 0.1788, "exp": 0.1921, "stab": 0.01, "sh": 0.0007, "prior": -0.0, "part": 0.0079, "nec": 0.012, "inv": 0.0665}
+trace {"epoch": 4, "val_macro_auroc": 0.9455, "sec": 594.0107, "cls": 0.1674, "exp": 0.1803, "stab": 0.0104, "sh": 0.0006, "prior": -0.0, "part": 0.0077, "nec": 0.0125, "inv": 0.068}
+trace {"epoch": 5, "val_macro_auroc": 0.9455, "sec": 592.4393, "cls": 0.1596, "exp": 0.1726, "stab": 0.0109, "sh": 0.0007, "prior": -0.0, "part": 0.0082, "nec": 0.0123, "inv": 0.0692}
+           variant  macro_AUROC  macro_F1
+0             full     0.942923  0.731515
+1          no_anat     0.942915  0.730516
+2           no_rel     0.942923  0.731515
+3          no_stab     0.942923  0.731577
+4   no_rel+no_stab     0.942923  0.731577
+5     uniform_gate     0.941776  0.725793
+6    single_expert     0.940284  0.723991
+7           drop_G     0.942515  0.729816
+8         drop_EYE     0.942127  0.727315
+9         drop_MTH     0.942181  0.729180
+10        drop_TOP     0.942017  0.728090
+corruptions {'clean': 0.942922727799524, 'gauss_noise': 0.9331718878459825, 'blur': 0.9346092265934971, 'low_contrast': 0.9422545823603657, 'gamma': 0.9423366922635725, 'downsample': 0.9406133530672992, 'rotation': 0.9428804426786662}
+{
+ "kind": "trace",
+ "macro_AUROC": 0.9428842561399918,
+ "macro_AUROC_CI": [
+  0.9422377321290081,
+  0.9435270092984405
+ ],
+ "macro_AUPRC": 0.7978154936945497,
+ "macro_F1": 0.7309061712966896,
+ "calibration_raw": {
+  "ECE": 0.01898927780234424,
+  "aECE": 0.018586093242143355,
+  "Brier": 0.0601024404168129,
+  "NLL": 0.19227907061576843
+ },
+ "calibration_scaled": {
+  "ECE": 0.020778218188690422,
+  "aECE": 0.020439320882612893,
+  "Brier": 0.06056669627675195,
+  "NLL": 0.19493290845820313
+ },
+ "ECE_CI": [
+  0.021059059741627712,
+  0.02198296044221236
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.8928225467229709,
+  "min_class_coverage_pos": 0.681266846361186,
+  "predict_rate": 0.8766957218715561,
+  "review_rate": 0.07708771666165715,
+  "abstain_rate": 0.04621656146678689,
+  "auto_accuracy": 0.9189477927698417,
+  "study_level": {
+   "ABSTAIN": 0.7560865644724978,
+   "REVIEW": 0.2412082957619477,
+   "PREDICT": 0.002705139765554554
+  }
+ },
+ "evidence_adaptive_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.8928225467229709,
+  "min_class_coverage_pos": 0.681266846361186,
+  "predict_rate": 0.8766957218715561,
+  "review_rate": 0.07708771666165715,
+  "abstain_rate": 0.04621656146678689,
+  "auto_accuracy": 0.9189477927698417,
+  "study_level": {
+   "ABSTAIN": 0.7560865644724978,
+   "REVIEW": 0.2412082957619477,
+   "PREDICT": 0.002705139765554554
+  }
+ },
+ "AURC_MSP": 0.06625955291715017,
+ "EAURC_MSP": 0.055877995211120655,
+ "AURC_evidence": 0.06625955291715017,
+ "EAURC_evidence": 0.055877995211120655,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0,
+ "faithfulness": {
+  "spearman_gate_vs_logit_drop": 0.8686176325112954,
+  "spearman_p": 0.0,
+  "n_pairs": 26575,
+  "top_region_agreement": 0.7523612417685795,
+  "chance": 0.3333333333333333,
+  "binomial_p": 0.0
+ }
+}
+DONE celeba_norel 123 73.5 min
