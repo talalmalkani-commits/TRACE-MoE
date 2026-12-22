@@ -1,0 +1,12 @@
+{
+ "device": "Tesla T4",
+ "params_M": 29.823887,
+ "train_peak_mem_MB": 6283.6220703125,
+ "train_sec_per_epoch": 550.0300388336182,
+ "latency_ms_batch1": 13.107101122538248,
+ "latency_ms_per_image_batch1": 13.107101122538248,
+ "infer_peak_mem_MB_batch1": 346.80322265625,
+ "latency_ms_batch64": 98.50335121154785,
+ "latency_ms_per_image_batch64": 1.5391148626804352,
+ "infer_peak_mem_MB_batch64": 837.08740234375
+}

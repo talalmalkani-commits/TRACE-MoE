@@ -51,6 +51,7 @@ def controls(z):
     return r
 
 SKIP = os.environ.get("SKIP_EARLY") == "1"
+CB_SEEDS = [int(v) for v in os.environ.get("CELEBA_SEEDS", "42,7,123").split(",")]
 rows = []
 for ds, root, seeds, runs in [("IU-CXR", IU, [42, 7, 123, 2024, 31337], {"TRACE-MoE": "pair", "TRACE-MoE w/o CF": "trace_nocf"}),
                               ("CelebA", CB, [42, 7, 123, 2024, 31337], {"TRACE-MoE": "celeba_pair", "TRACE-MoE w/o CF": "celeba_nocf"}),
@@ -84,7 +85,7 @@ def bh(p):
     return adj
 
 cov_rows = []
-for s in [42, 7, 123]:
+for s in CB_SEEDS:
     d = CB / f"celeba_pair_seed{s}" / "trace"
     z = np.load(d / "test_predictions.npz", allow_pickle=True)
     cp = pd.read_csv(d / ("conformal_evidence_adaptive_CP.csv" if (d / "conformal_evidence_adaptive_CP.csv").exists() else "conformal_standard_mondrian_CP.csv"))
@@ -112,7 +113,7 @@ A = CV.groupby("attribute").agg(n_cal_pos=("n_cal_pos", "first"), n_test_pos=("n
 A.to_csv(OUT / "celeba_coverage_tests.csv"); json.dump({"per_seed": summ.reset_index().to_dict("records"),
     "holm_sig_all_seeds": int(A.holm_sig_all_seeds.sum()), "bh_sig_all_seeds": int(A.bh_sig_all_seeds.sum())},
     open(OUT / "celeba_coverage_tests_summary.json", "w"), indent=1, default=int)
-print("Holm-significant in all 3 seeds:", int(A.holm_sig_all_seeds.sum()), "| BH:", int(A.bh_sig_all_seeds.sum()))
+print(f"Holm-significant in all {len(CB_SEEDS)} seeds:", int(A.holm_sig_all_seeds.sum()), "| BH:", int(A.bh_sig_all_seeds.sum()))
 
 # ---------------- CelebA identity overlap and identity-level bootstrap ----------------
 ident = pd.read_csv(IDF, sep=" ", header=None, names=["image_id", "identity"]).set_index("image_id").identity
@@ -122,9 +123,9 @@ overlap = {f"{a}&{b}": len(sets[a] & sets[b]) for a in sets for b in sets if a <
 overlap.update({f"n_identities_{s}": len(v) for s, v in sets.items()}); print("identity overlap", overlap)
 B = 1000; boot = {}
 L = lambda f: {k: v for k, v in np.load(f, allow_pickle=True).items() if k in ("p", "Y", "M", "image_id", "faith_G", "faith_D", "faith_P", "faith_idx", "th")}
-zb = {s: L(CB / f"celeba_pair_seed{s}" / "baseline" / "test_predictions.npz") for s in [42, 7, 123]}
-zt = {s: L(CB / f"celeba_pair_seed{s}" / "trace" / "test_predictions.npz") for s in [42, 7, 123]}
-zn = {s: L(CB / f"celeba_nocf_seed{s}" / "trace" / "test_predictions.npz") for s in [42, 7, 123]}
+zb = {s: L(CB / f"celeba_pair_seed{s}" / "baseline" / "test_predictions.npz") for s in CB_SEEDS}
+zt = {s: L(CB / f"celeba_pair_seed{s}" / "trace" / "test_predictions.npz") for s in CB_SEEDS}
+zn = {s: L(CB / f"celeba_nocf_seed{s}" / "trace" / "test_predictions.npz") for s in CB_SEEDS}
 tid = pd.Series(zt[42]["image_id"]).map(ident).values; ui, inv = np.unique(tid, return_inverse=True)
 groups = [np.where(inv == i)[0] for i in range(len(ui))]
 def mauc(z, ii):

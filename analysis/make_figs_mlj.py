@@ -1,6 +1,7 @@
 """Result figures for the Machine Learning journal version (real run outputs only).
 
-Usage: python analysis/make_figs_mlj.py <iu_runs_root> <celeba_runs_root> <out_dir>
+Usage: python analysis/make_figs_mlj.py <iu_runs_root> <celeba_runs_root> <out_dir> [<vindr_runs_root>]
+CELEBA_SEEDS (env, default 42,7,123,2024,31337) selects the CelebA seeds.
 
 Fig2  faithfulness in both domains: (a) Spearman rho between gate weight and logit drop per seed, with and without
       the counterfactual losses; (b) mean logit drop when the top-gated region is perturbed, the same mask at a
@@ -20,7 +21,11 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker
 
 IU, CB, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]); OUT.mkdir(parents=True, exist_ok=True)
-IU_SEEDS, CB_SEEDS, ALPHA = [42, 7, 123, 2024, 31337], [42, 7, 123], 0.1
+import os
+VIN = Path(sys.argv[4]) if len(sys.argv) > 4 else None
+IU_SEEDS, ALPHA = [42, 7, 123, 2024, 31337], 0.1
+CB_SEEDS = [int(v) for v in os.environ.get("CELEBA_SEEDS", "42,7,123,2024,31337").split(",")]
+VIN_SEEDS = [42, 7, 123]
 plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 8, "axes.linewidth": 0.6, "axes.edgecolor": "#444444",
                      "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.color": "#333333", "ytick.color": "#333333",
                      "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none", "mathtext.fontset": "stix"})
@@ -69,8 +74,10 @@ def faith(r):
             "sham": r["faith_Dsham"][pos].mean()}
 
 
-DOM = {"Chest radiographs\n(IU-CXR)": (IU, "pair", "trace_nocf", IU_SEEDS),
-       "Face attributes\n(CelebA)": (CB, "celeba_pair", "celeba_nocf", CB_SEEDS)}
+DOM = {"Chest radiographs\n(IU-CXR)": (IU, "pair", "trace_nocf", IU_SEEDS)}
+if VIN is not None:
+    DOM["Chest radiographs\n(VinDr-CXR)"] = (VIN, "vindr_pair", "vindr_nocf", VIN_SEEDS)
+DOM["Face attributes\n(CelebA)"] = (CB, "celeba_pair", "celeba_nocf", CB_SEEDS)
 R = {}
 for name, (root, tp, tn, seeds) in DOM.items():
     R[name] = {"trace": load(root, tp, "trace", seeds), "nocf": load(root, tn, "trace", seeds),
@@ -78,7 +85,7 @@ for name, (root, tp, tn, seeds) in DOM.items():
     print(name.replace("\n", " "), {k: [s for s, *_ in v] for k, v in R[name].items()})
 
 # ------------------------------------------------------------------ Fig 2
-fig, (a, b, c3) = plt.subplots(1, 3, figsize=(7.2, 2.45), gridspec_kw={"width_ratios": [1, 1.25, 0.95], "wspace": 0.42})
+fig, (a, b, c3) = plt.subplots(1, 3, figsize=(7.4, 2.6), gridspec_kw={"width_ratios": [1.15, 1.35, 0.95], "wspace": 0.42})
 rows = []
 for j, name in enumerate(DOM):
     for k, (key, col, lab) in enumerate([("trace", C_TR, "TRACE-MoE"), ("nocf", C_NO, "w/o counterfactual losses")]):
@@ -94,7 +101,7 @@ for j, name in enumerate(DOM):
         rows.append({"domain": name.split("\n")[1].strip("()"), "model": lab, "seeds": len(v), "rho_mean": v.mean(),
                      "rho_sd": v.std(ddof=1) if len(v) > 1 else np.nan})
 a.axhline(0, color=MUTE, lw=0.6, ls=(0, (2, 2)))
-a.set_xticks(range(len(DOM))); a.set_xticklabels(list(DOM), fontsize=7)
+a.set_xticks(range(len(DOM))); a.set_xticklabels([n.split("\n")[1].strip("()") for n in DOM], fontsize=7)
 a.set_xlim(-0.6, len(DOM) - 0.4); a.set_ylim(-0.45, 1.05)
 a.set_ylabel(r"Spearman $\rho$ (gate weight vs. logit drop)")
 a.set_title("(a) Gate–effect correlation per seed", fontsize=8, loc="left", color=INK)
@@ -116,7 +123,7 @@ for j, name in enumerate(DOM):
                fontsize=6.4, color=INK)
         rows.append({"domain": name.split("\n")[1].strip("()"), "model": "TRACE-MoE", "drop": key, "mean": v.mean(),
                      "sd": v.std(ddof=1) if len(v) > 1 else np.nan})
-b.set_xticks(range(len(DOM))); b.set_xticklabels(list(DOM), fontsize=7)
+b.set_xticks(range(len(DOM))); b.set_xticklabels([n.split("\n")[1].strip("()") for n in DOM], fontsize=7)
 b.set_ylabel("Mean logit drop")
 b.set_title("(b) Logit drop by perturbation", fontsize=8, loc="left", color=INK)
 b.set_ylim(0, 4.3)
@@ -137,6 +144,12 @@ if cbp is not None:
                label=f"CelebA attributes ({len(cbp)})", zorder=3)
 c3.scatter(iu_r["no"], iu_r["cf"], s=15, marker="s", color=C_TR, edgecolor="white", lw=0.4,
            label=f"IU-CXR findings ({len(iu_labels)})", zorder=3)
+if VIN is not None:
+    vl = json.load(open(VIN / "data_info.json"))["labels"]
+    vr = {k: np.nanmean([pd.read_csv(VIN / f"{t}_seed{s}/trace/faithfulness_per_class.csv").set_index("label").spearman.reindex(vl).values
+                         for s in VIN_SEEDS], 0) for k, t in [("cf", "vindr_pair"), ("no", "vindr_nocf")]}
+    c3.scatter(vr["no"], vr["cf"], s=15, marker="^", color="#7A4FA3", edgecolor="white", lw=0.4,
+               label=f"VinDr-CXR findings ({len(vl)})", zorder=3)
 c3.set_xlim(-0.5, 1); c3.set_ylim(-0.5, 1)
 c3.set_xlabel(r"$\rho$ without CF losses"); c3.set_ylabel(r"$\rho$ with CF losses")
 c3.set_title("(c) Per label", fontsize=8, loc="left", color=INK)
@@ -189,39 +202,52 @@ if cb_trace:
     pd.DataFrame(data).to_csv(OUT / "Fig3_data.csv", index=False)
 
 # ------------------------------------------------------------------ Fig 4 (conformal coverage)
-fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.4), gridspec_kw={"wspace": 0.25})
-rows = []
+def holm(p):
+    o = np.argsort(p); m = len(p); adj = np.empty(m); run = 0
+    for i, j in enumerate(o):
+        run = max(run, (m - i) * p[j]); adj[j] = min(1, run)
+    return adj
+
+fig, axs = plt.subplots(1, len(DOM), figsize=(2.45 * len(DOM), 2.5), gridspec_kw={"wspace": 0.25}, squeeze=False)
+axs = axs[0]; rows = []
 for ax, name in zip(axs, DOM):
     runs = R[name]["trace"]
     if not runs:
         continue
-    n_cal = ((runs[0][1]["Y_cal"] == 1) & (runs[0][1]["M_cal"] == 1)).sum(0).astype(int)
+    z0 = runs[0][1]
+    n_cal = ((z0["Y_cal"] == 1) & (z0["M_cal"] == 1)).sum(0).astype(int); n_t = ((z0["Y"] == 1) & (z0["M"] == 1)).sum(0).astype(int)
     cov = np.array([cp["coverage_pos(sens_guarantee)"].values for _, _, _, cp in runs])  # seeds x labels
     labs = runs[0][3]["label"].values
-    nn = np.unique(np.round(np.geomspace(max(9, n_cal[n_cal >= 9].min() if (n_cal >= 9).any() else 9), max(n_cal.max(), 20), 200)).astype(int))
-    kk = np.ceil((nn + 1) * (1 - ALPHA)).astype(int)
-    lo, hi = stats.beta.ppf(0.025, kk, nn + 1 - kk), stats.beta.ppf(0.975, kk, nn + 1 - kk)
-    ax.fill_between(nn, lo, hi, color="#D6E4F3", lw=0, label="2.5–97.5% range of realised coverage")
-    ax.axhline(1 - ALPHA, color=C_TR, lw=0.8, ls=(0, (3, 2)), label=r"target $1-\alpha=0.9$")
-    ok = n_cal >= 9
+    kk = np.ceil((n_cal + 1) * (1 - ALPHA)).astype(int); ok = kk <= n_cal
+    lo = np.where(ok, stats.betabinom.ppf(0.025, n_t, kk, np.maximum(n_cal + 1 - kk, 1)) / n_t, np.nan)
+    hi = np.where(ok, stats.betabinom.ppf(0.975, n_t, kk, np.maximum(n_cal + 1 - kk, 1)) / n_t, np.nan)
+    P = np.ones_like(cov)
+    for si in range(len(cov)):
+        for c in np.where(ok)[0]:
+            x = int(round(cov[si, c] * n_t[c])); pmf = stats.betabinom.pmf(np.arange(n_t[c] + 1), n_t[c], kk[c], n_cal[c] + 1 - kk[c])
+            P[si, c] = min(1, pmf[pmf <= pmf[x] * (1 + 1e-9)].sum())
+        P[si, ok] = holm(P[si, ok])
+    sig = (P < 0.05).all(0) & ok
     m = np.nanmean(cov, 0)
-    ax.errorbar(n_cal[ok], m[ok], yerr=[m[ok] - np.nanmin(cov, 0)[ok], np.nanmax(cov, 0)[ok] - m[ok]], fmt="o", ms=3.2,
-                color=INK, mfc=INK, mec="white", mew=0.4, elinewidth=0.5, capsize=0, label=f"label (mean, range over {len(runs)} seeds)", zorder=3)
+    ax.vlines(n_cal[ok], lo[ok], hi[ok], color="#C9DBEF", lw=3.2, zorder=1, label="95% range under exchangeability")
+    ax.axhline(1 - ALPHA, color=C_TR, lw=0.8, ls=(0, (3, 2)), label=r"target $1-\alpha=0.9$")
+    for msk, col, lab in [(ok & ~sig, INK, "label (mean, range over seeds)"), (sig, "#D9732E", "deviates in every seed (Holm)")]:
+        if msk.any():
+            ax.errorbar(n_cal[msk], m[msk], yerr=[m[msk] - np.nanmin(cov, 0)[msk], np.nanmax(cov, 0)[msk] - m[msk]], fmt="o", ms=3.2,
+                        color=col, mfc=col, mec="white", mew=0.4, elinewidth=0.5, capsize=0, label=lab, zorder=3)
     ax.set_xscale("log")
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
     ax.xaxis.set_minor_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}" if str(int(v))[0] in "25" else ""))
     ax.set_xlabel("calibration positives $n$ for the label")
     ax.set_ylim(0.55, 1.02)
-    ax.set_title(f"({'ab'[list(DOM).index(name)]}) {name.replace(chr(10), ' ')}", fontsize=8, loc="left", color=INK)
+    ax.set_title(f"({'abc'[list(DOM).index(name)]}) {name.split(chr(10))[1].strip('()')}", fontsize=8, loc="left", color=INK)
     style(ax)
-    for l, n, mm, a0, a1 in zip(labs, n_cal, m, np.nanmin(cov, 0), np.nanmax(cov, 0)):
-        rows.append({"domain": name.split("\n")[1].strip("()"), "label": l, "n_cal_pos": n, "coverage_mean": mm,
-                     "coverage_min": a0, "coverage_max": a1, "excluded_n_lt_9": n < 9})
-    if (~ok).any():
-        ax.text(0.98, 0.04, f"{(~ok).sum()} label(s) with n < 9 always deferred (not shown)", transform=ax.transAxes,
-                ha="right", va="bottom", fontsize=6, color=MUTE)
+    for l, n, nt, mm, a0, a1, l_, h_, sg in zip(labs, n_cal, n_t, m, np.nanmin(cov, 0), np.nanmax(cov, 0), lo, hi, sig):
+        rows.append({"domain": name.split("\n")[1].strip("()"), "label": l, "n_cal_pos": n, "n_test_pos": nt, "coverage_mean": mm,
+                     "coverage_min": a0, "coverage_max": a1, "range_lo": l_, "range_hi": h_, "holm_all_seeds": bool(sg), "always_deferred_n_lt_9": n < 9})
 axs[0].set_ylabel("positive-case coverage")
-axs[0].legend(frameon=False, fontsize=6.2, loc="lower right", bbox_to_anchor=(1.0, 0.1))
+h, l = axs[-1].get_legend_handles_labels()
+fig.legend(h, l, frameon=False, fontsize=6.6, loc="upper center", ncol=4, bbox_to_anchor=(0.5, -0.02), handletextpad=0.4, columnspacing=1.6)
 save(fig, "Fig4")
 pd.DataFrame(rows).to_csv(OUT / "Fig4_data.csv", index=False)
 print("written", sorted(p.name for p in OUT.iterdir()))

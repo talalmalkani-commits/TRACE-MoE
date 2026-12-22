@@ -19,7 +19,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 IU, CB, RES, OUT = (Path(a) for a in sys.argv[1:5]); OUT.mkdir(parents=True, exist_ok=True)
-IU_SEEDS, CB_SEEDS = [42, 7, 123, 2024, 31337], [42, 7, 123]
+import os
+IU_SEEDS = [42, 7, 123, 2024, 31337]
+CB_SEEDS = [int(v) for v in os.environ.get("CELEBA_SEEDS", "42,7,123,2024,31337").split(",")]
 plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 8, "axes.linewidth": 0.6, "axes.edgecolor": "#444444",
                      "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.color": "#333333", "ytick.color": "#333333",
                      "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none", "mathtext.fontset": "stix"})
@@ -170,30 +172,36 @@ title(b, "(b) By patient subgroup"); style(b)
 save(fig, "FigNIH")
 
 # ------------------------------------------------------------------ FigXAI
-X = pd.concat([pd.read_csv(IU / f"analysis_xai/xai_summary_{m}.csv") for m in ["trace", "nocf", "baseline"]])
-PERT = ["blur17", "blur33", "blur65", "mean", "zero", "inpaint", "rand", "mismatch"]
-PN = {"blur17": "blur 17", "blur33": "blur 33\n(training)", "blur65": "blur 65", "mean": "mean", "zero": "zero",
-      "inpaint": "inpaint", "rand": "random\nloc.", "mismatch": "mis-\nmatched"}
+X = pd.read_csv(RES / "mlj_revision" / "iu_xai_allseeds.csv")   # retrained checkpoints, five seeds
+X["explanation"] = X.explanation.map({"Gate": "gate", "Grad-CAM": "gradcam", "Integrated Gradients": "ig"})
+PERT = ["blur17", "blur33", "blur65", "mean", "zero", "inpaint", "rand", "mismatch", "donor", "prior"]
+PN = {"blur17": "blur\n17", "blur33": "blur 33\n(train)", "blur65": "blur\n65", "mean": "mean", "zero": "zero",
+      "inpaint": "in-\npaint", "rand": "random\nshift", "mismatch": "other\nimage", "donor": "matched\ndonor", "prior": "prior\nmask"}
 SER = [("trace", "gate", C_TR, "-", "o", "TRACE-MoE gate"), ("trace", "gradcam", C_TR, (0, (3, 1.5)), "s", "TRACE-MoE Grad-CAM"),
        ("trace", "ig", C_TR, (0, (1, 1.2)), "^", "TRACE-MoE Integrated Gradients"),
-       ("nocf", "gate", C_NO, "-", "o", "w/o CF gate"),
-       ("baseline", "gradcam", C_BASE, (0, (3, 1.5)), "s", "baseline Grad-CAM"),
-       ("baseline", "ig", C_BASE, (0, (1, 1.2)), "^", "baseline Integrated Gradients")]
-fig, axs = plt.subplots(1, 2, figsize=(6.9, 2.5), gridspec_kw={"wspace": 0.22})
-pmap = {p: p for p in PERT}
-for col_, ax, ttl, yl in [("spearman", axs[0], r"(a) Spearman $\rho$, explanation vs. logit drop", r"$\rho$"),
-                          ("top_region_agreement", axs[1], "(b) Top-region agreement", "agreement")]:
+       ("nocf", "gate", C_NO, "-", "o", "w/o CF gate"), ("nocf", "gradcam", C_NO, (0, (3, 1.5)), "s", "w/o CF Grad-CAM"),
+       ("nocf", "ig", C_NO, (0, (1, 1.2)), "^", "w/o CF Integrated Gradients")]
+fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.6), gridspec_kw={"wspace": 0.22})
+for col_, sd_, ax, ttl, yl in [("rho", "rho_sd", axs[0], r"(a) Spearman $\rho$, explanation vs. logit drop", r"$\rho$"),
+                               ("top", None, axs[1], "(b) Top-region agreement", "agreement")]:
     for mdl, ex, c, ls, mk, lab in SER:
         d = X[(X.model == mdl) & (X.explanation == ex)].set_index("perturbation")
-        keys = [k for k in PERT if k in d.index] or [k for k in d.index]
-        ax.plot(range(len(keys)), d.loc[keys, col_].values, ls=ls, marker=mk, ms=3, lw=0.9, color=c, label=lab)
-    ax.set_xticks(range(len(PERT))); ax.set_xticklabels([PN[p] for p in PERT], fontsize=6.2)
-    if col_ == "top_region_agreement":
-        ax.axhline(1 / 3, color=MUTE, lw=0.6, ls=(0, (2, 2))); ax.text(7.3, 1 / 3, "chance", fontsize=6, color=MUTE, va="center")
+        keys = [k for k in PERT if k in d.index]
+        xs = [PERT.index(k) for k in keys]
+        yv = d.loc[keys, col_].values; first = True
+        for seg in [[i for i, x in enumerate(xs) if x < 6], [i for i, x in enumerate(xs) if x >= 6]]:
+            if seg:
+                ax.plot([xs[i] for i in seg], yv[seg], ls=ls, marker=mk, ms=3, lw=0.9, color=c, label=lab if first else None); first = False
+        if sd_:
+            ax.errorbar(xs, d.loc[keys, col_].values, d.loc[keys, sd_].values, fmt="none", ecolor=c, elinewidth=0.5, capsize=0)
+    ax.set_xticks(range(len(PERT))); ax.set_xticklabels([PN[p] for p in PERT], fontsize=6.0)
+    ax.axvline(5.5, color=MUTE, lw=0.6, ls=(0, (1, 2)))
+    if col_ == "top":
+        ax.axhline(1 / 3, color=MUTE, lw=0.6, ls=(0, (2, 2))); ax.text(9.4, 1 / 3 + 0.004, "chance", fontsize=6, color=MUTE, ha="right", va="bottom")
     else:
         ax.axhline(0, color=MUTE, lw=0.6)
     ax.set_ylabel(yl); title(ax, ttl); style(ax)
-axs[0].legend(frameon=False, fontsize=5.8, ncol=2, loc="upper center", bbox_to_anchor=(1.1, -0.2))
+axs[0].legend(frameon=False, fontsize=6.2, ncol=3, loc="upper center", bbox_to_anchor=(1.1, -0.24))
 save(fig, "FigXAI")
 
 # ------------------------------------------------------------------ FigIUgate
@@ -262,13 +270,15 @@ cal_name = "calib" if "calib" in splits_cb else [s for s in splits_cb if "cal" i
 pc, pt = mc[mc.split == cal_name][cb_labels].mean(), mc[mc.split == "test"][cb_labels].mean()
 d = (pt - pc).sort_values()
 xx = np.arange(len(d))
-out = [(cov.loc[l, "coverage_mean"] < cov.loc[l, "beta_low"]) or (cov.loc[l, "coverage_mean"] > cov.loc[l, "beta_high"]) for l in d.index]
+ctest = pd.read_csv(RES / "mlj_revision" / "celeba_coverage_tests.csv").set_index("attribute")
+out = [bool(ctest.loc[l, "holm_sig_all_seeds"]) for l in d.index]
 b.bar(xx, d.values, 0.7, color=[C_BASE if o else "#BDBDBD" for o in out], zorder=2)
 b.axhline(0, color=INK, lw=0.6)
-b.set_xticks(xx); b.set_xticklabels([nm(l) for l in d.index], rotation=70, ha="right", fontsize=5.4)
+b.set_xticks(xx); b.set_xticklabels([nm(l) for l in d.index], rotation=70, ha="right", fontsize=6.0)
 b.set_ylabel("prevalence: test − calibration")
 from matplotlib.patches import Patch
-b.legend(handles=[Patch(color=C_BASE, label="coverage outside its Beta range (15)"), Patch(color="#BDBDBD", label="inside (25)")],
+b.legend(handles=[Patch(color=C_BASE, label=f"coverage deviates after Holm correction in every seed ({sum(out)})"),
+                  Patch(color="#BDBDBD", label=f"no consistent deviation ({len(out) - sum(out)})")],
          frameon=False, fontsize=6, loc="upper left")
 title(b, "(b) CelebA: prevalence shift between official partitions"); style(b)
 save(fig, "FigData")

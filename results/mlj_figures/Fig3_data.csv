@@ -1,289 +1,289 @@
 panel,attribute,expert,mean_gate
-TRACE-MoE,Arched_Eyebrows,global,0.15539171
-TRACE-MoE,Arched_Eyebrows,EYE,0.69849235
-TRACE-MoE,Arched_Eyebrows,MTH,0.068538874
-TRACE-MoE,Arched_Eyebrows,TOP,0.077576764
-TRACE-MoE,Bags_Under_Eyes,global,0.16401152
-TRACE-MoE,Bags_Under_Eyes,EYE,0.59269667
-TRACE-MoE,Bags_Under_Eyes,MTH,0.10813079
-TRACE-MoE,Bags_Under_Eyes,TOP,0.13516158
-TRACE-MoE,Bushy_Eyebrows,global,0.1408601
-TRACE-MoE,Bushy_Eyebrows,EYE,0.7084926
-TRACE-MoE,Bushy_Eyebrows,MTH,0.06929772
-TRACE-MoE,Bushy_Eyebrows,TOP,0.081349246
-TRACE-MoE,Eyeglasses,global,0.09130924
-TRACE-MoE,Eyeglasses,EYE,0.81297636
-TRACE-MoE,Eyeglasses,MTH,0.044721585
-TRACE-MoE,Eyeglasses,TOP,0.050992947
-TRACE-MoE,Narrow_Eyes,global,0.14664668
-TRACE-MoE,Narrow_Eyes,EYE,0.72806406
-TRACE-MoE,Narrow_Eyes,MTH,0.064225584
-TRACE-MoE,Narrow_Eyes,TOP,0.0610636
-TRACE-MoE,5_o_Clock_Shadow,global,0.1680213
-TRACE-MoE,5_o_Clock_Shadow,EYE,0.09798347
-TRACE-MoE,5_o_Clock_Shadow,MTH,0.65630794
-TRACE-MoE,5_o_Clock_Shadow,TOP,0.077687405
-TRACE-MoE,Big_Lips,global,0.2808018
-TRACE-MoE,Big_Lips,EYE,0.18434356
-TRACE-MoE,Big_Lips,MTH,0.37143862
-TRACE-MoE,Big_Lips,TOP,0.16341583
-TRACE-MoE,Double_Chin,global,0.29151416
-TRACE-MoE,Double_Chin,EYE,0.22549939
-TRACE-MoE,Double_Chin,MTH,0.40705845
-TRACE-MoE,Double_Chin,TOP,0.07592798
-TRACE-MoE,Goatee,global,0.2286303
-TRACE-MoE,Goatee,EYE,0.1346132
-TRACE-MoE,Goatee,MTH,0.57962084
-TRACE-MoE,Goatee,TOP,0.057136122
-TRACE-MoE,Mouth_Slightly_Open,global,0.1022555
-TRACE-MoE,Mouth_Slightly_Open,EYE,0.059422243
-TRACE-MoE,Mouth_Slightly_Open,MTH,0.7790683
-TRACE-MoE,Mouth_Slightly_Open,TOP,0.059254277
-TRACE-MoE,Mustache,global,0.13683422
-TRACE-MoE,Mustache,EYE,0.08623594
-TRACE-MoE,Mustache,MTH,0.6358096
-TRACE-MoE,Mustache,TOP,0.14112031
-TRACE-MoE,No_Beard,global,0.21773559
-TRACE-MoE,No_Beard,EYE,0.18090977
-TRACE-MoE,No_Beard,MTH,0.3632606
-TRACE-MoE,No_Beard,TOP,0.23809402
-TRACE-MoE,Smiling,global,0.12354973
-TRACE-MoE,Smiling,EYE,0.06333904
-TRACE-MoE,Smiling,MTH,0.7545832
-TRACE-MoE,Smiling,TOP,0.058527917
-TRACE-MoE,Wearing_Lipstick,global,0.23491691
-TRACE-MoE,Wearing_Lipstick,EYE,0.22008826
-TRACE-MoE,Wearing_Lipstick,MTH,0.47059202
-TRACE-MoE,Wearing_Lipstick,TOP,0.07440209
-TRACE-MoE,Bald,global,0.07231701
-TRACE-MoE,Bald,EYE,0.05793995
-TRACE-MoE,Bald,MTH,0.039315913
-TRACE-MoE,Bald,TOP,0.83042735
-TRACE-MoE,Bangs,global,0.1003901
-TRACE-MoE,Bangs,EYE,0.10014526
-TRACE-MoE,Bangs,MTH,0.059510183
-TRACE-MoE,Bangs,TOP,0.7399542
-TRACE-MoE,Black_Hair,global,0.15057296
-TRACE-MoE,Black_Hair,EYE,0.1608222
-TRACE-MoE,Black_Hair,MTH,0.09564153
-TRACE-MoE,Black_Hair,TOP,0.5929632
-TRACE-MoE,Blond_Hair,global,0.13132732
-TRACE-MoE,Blond_Hair,EYE,0.18655841
-TRACE-MoE,Blond_Hair,MTH,0.11247525
-TRACE-MoE,Blond_Hair,TOP,0.569639
-TRACE-MoE,Brown_Hair,global,0.18259871
-TRACE-MoE,Brown_Hair,EYE,0.17531137
-TRACE-MoE,Brown_Hair,MTH,0.11151475
-TRACE-MoE,Brown_Hair,TOP,0.5305753
-TRACE-MoE,Gray_Hair,global,0.13380982
-TRACE-MoE,Gray_Hair,EYE,0.096981905
-TRACE-MoE,Gray_Hair,MTH,0.102359734
-TRACE-MoE,Gray_Hair,TOP,0.6668485
-TRACE-MoE,Receding_Hairline,global,0.07511055
-TRACE-MoE,Receding_Hairline,EYE,0.055960596
-TRACE-MoE,Receding_Hairline,MTH,0.050506104
-TRACE-MoE,Receding_Hairline,TOP,0.8184225
-TRACE-MoE,Straight_Hair,global,0.18712907
-TRACE-MoE,Straight_Hair,EYE,0.198013
-TRACE-MoE,Straight_Hair,MTH,0.12279758
-TRACE-MoE,Straight_Hair,TOP,0.49206018
-TRACE-MoE,Wavy_Hair,global,0.25177443
-TRACE-MoE,Wavy_Hair,EYE,0.2219243
-TRACE-MoE,Wavy_Hair,MTH,0.17423613
-TRACE-MoE,Wavy_Hair,TOP,0.35206544
-TRACE-MoE,Wearing_Hat,global,0.04282925
-TRACE-MoE,Wearing_Hat,EYE,0.038199697
-TRACE-MoE,Wearing_Hat,MTH,0.028477475
-TRACE-MoE,Wearing_Hat,TOP,0.8904936
-w/o counterfactual losses,Arched_Eyebrows,global,0.15546034
-w/o counterfactual losses,Arched_Eyebrows,EYE,0.6779825
-w/o counterfactual losses,Arched_Eyebrows,MTH,0.06678825
-w/o counterfactual losses,Arched_Eyebrows,TOP,0.09976881
-w/o counterfactual losses,Bags_Under_Eyes,global,0.16021788
-w/o counterfactual losses,Bags_Under_Eyes,EYE,0.55038786
-w/o counterfactual losses,Bags_Under_Eyes,MTH,0.1486314
-w/o counterfactual losses,Bags_Under_Eyes,TOP,0.14076339
-w/o counterfactual losses,Bushy_Eyebrows,global,0.16142948
-w/o counterfactual losses,Bushy_Eyebrows,EYE,0.682954
-w/o counterfactual losses,Bushy_Eyebrows,MTH,0.05360173
-w/o counterfactual losses,Bushy_Eyebrows,TOP,0.10201476
-w/o counterfactual losses,Eyeglasses,global,0.13463409
-w/o counterfactual losses,Eyeglasses,EYE,0.7355075
-w/o counterfactual losses,Eyeglasses,MTH,0.07202941
-w/o counterfactual losses,Eyeglasses,TOP,0.05782911
-w/o counterfactual losses,Narrow_Eyes,global,0.1338162
-w/o counterfactual losses,Narrow_Eyes,EYE,0.7462154
-w/o counterfactual losses,Narrow_Eyes,MTH,0.06093746
-w/o counterfactual losses,Narrow_Eyes,TOP,0.059030622
-w/o counterfactual losses,5_o_Clock_Shadow,global,0.2037582
-w/o counterfactual losses,5_o_Clock_Shadow,EYE,0.10825082
-w/o counterfactual losses,5_o_Clock_Shadow,MTH,0.58845264
-w/o counterfactual losses,5_o_Clock_Shadow,TOP,0.09953857
-w/o counterfactual losses,Big_Lips,global,0.26323554
-w/o counterfactual losses,Big_Lips,EYE,0.2210633
-w/o counterfactual losses,Big_Lips,MTH,0.35815904
-w/o counterfactual losses,Big_Lips,TOP,0.15754251
-w/o counterfactual losses,Double_Chin,global,0.27940375
-w/o counterfactual losses,Double_Chin,EYE,0.23658518
-w/o counterfactual losses,Double_Chin,MTH,0.39113283
-w/o counterfactual losses,Double_Chin,TOP,0.09287837
-w/o counterfactual losses,Goatee,global,0.27677724
-w/o counterfactual losses,Goatee,EYE,0.1477776
-w/o counterfactual losses,Goatee,MTH,0.53977054
-w/o counterfactual losses,Goatee,TOP,0.035674475
-w/o counterfactual losses,Mouth_Slightly_Open,global,0.16905028
-w/o counterfactual losses,Mouth_Slightly_Open,EYE,0.10437002
-w/o counterfactual losses,Mouth_Slightly_Open,MTH,0.6220868
-w/o counterfactual losses,Mouth_Slightly_Open,TOP,0.1044926
-w/o counterfactual losses,Mustache,global,0.12249526
-w/o counterfactual losses,Mustache,EYE,0.111903965
-w/o counterfactual losses,Mustache,MTH,0.6247538
-w/o counterfactual losses,Mustache,TOP,0.14084683
-w/o counterfactual losses,No_Beard,global,0.2917644
-w/o counterfactual losses,No_Beard,EYE,0.113173954
-w/o counterfactual losses,No_Beard,MTH,0.4314313
-w/o counterfactual losses,No_Beard,TOP,0.16363022
-w/o counterfactual losses,Smiling,global,0.15824203
-w/o counterfactual losses,Smiling,EYE,0.14382714
-w/o counterfactual losses,Smiling,MTH,0.5739459
-w/o counterfactual losses,Smiling,TOP,0.12398494
-w/o counterfactual losses,Wearing_Lipstick,global,0.29198232
-w/o counterfactual losses,Wearing_Lipstick,EYE,0.1903345
-w/o counterfactual losses,Wearing_Lipstick,MTH,0.358953
-w/o counterfactual losses,Wearing_Lipstick,TOP,0.15873025
-w/o counterfactual losses,Bald,global,0.07725652
-w/o counterfactual losses,Bald,EYE,0.05116527
-w/o counterfactual losses,Bald,MTH,0.030541228
-w/o counterfactual losses,Bald,TOP,0.8410368
-w/o counterfactual losses,Bangs,global,0.16242564
-w/o counterfactual losses,Bangs,EYE,0.1774112
-w/o counterfactual losses,Bangs,MTH,0.09296148
-w/o counterfactual losses,Bangs,TOP,0.5672016
-w/o counterfactual losses,Black_Hair,global,0.1768419
-w/o counterfactual losses,Black_Hair,EYE,0.18166828
-w/o counterfactual losses,Black_Hair,MTH,0.13492711
-w/o counterfactual losses,Black_Hair,TOP,0.50656265
-w/o counterfactual losses,Blond_Hair,global,0.15781635
-w/o counterfactual losses,Blond_Hair,EYE,0.1952932
-w/o counterfactual losses,Blond_Hair,MTH,0.15940285
-w/o counterfactual losses,Blond_Hair,TOP,0.48748758
-w/o counterfactual losses,Brown_Hair,global,0.21378332
-w/o counterfactual losses,Brown_Hair,EYE,0.17219953
-w/o counterfactual losses,Brown_Hair,MTH,0.1395103
-w/o counterfactual losses,Brown_Hair,TOP,0.4745067
-w/o counterfactual losses,Gray_Hair,global,0.13539626
-w/o counterfactual losses,Gray_Hair,EYE,0.13897611
-w/o counterfactual losses,Gray_Hair,MTH,0.11878252
-w/o counterfactual losses,Gray_Hair,TOP,0.60684496
-w/o counterfactual losses,Receding_Hairline,global,0.10431845
-w/o counterfactual losses,Receding_Hairline,EYE,0.08093367
-w/o counterfactual losses,Receding_Hairline,MTH,0.053753417
-w/o counterfactual losses,Receding_Hairline,TOP,0.76099443
-w/o counterfactual losses,Straight_Hair,global,0.22622915
-w/o counterfactual losses,Straight_Hair,EYE,0.17879857
-w/o counterfactual losses,Straight_Hair,MTH,0.12387085
-w/o counterfactual losses,Straight_Hair,TOP,0.4711018
-w/o counterfactual losses,Wavy_Hair,global,0.27107787
-w/o counterfactual losses,Wavy_Hair,EYE,0.23868431
-w/o counterfactual losses,Wavy_Hair,MTH,0.20203108
-w/o counterfactual losses,Wavy_Hair,TOP,0.28820634
-w/o counterfactual losses,Wearing_Hat,global,0.08590942
-w/o counterfactual losses,Wearing_Hat,EYE,0.094518565
-w/o counterfactual losses,Wearing_Hat,MTH,0.024014885
-w/o counterfactual losses,Wearing_Hat,TOP,0.7955573
-w/o relevance prior $R^0$,Arched_Eyebrows,global,0.21528101
-w/o relevance prior $R^0$,Arched_Eyebrows,EYE,0.6204252
-w/o relevance prior $R^0$,Arched_Eyebrows,MTH,0.08638235
-w/o relevance prior $R^0$,Arched_Eyebrows,TOP,0.077911355
-w/o relevance prior $R^0$,Bags_Under_Eyes,global,0.20746017
-w/o relevance prior $R^0$,Bags_Under_Eyes,EYE,0.47752
-w/o relevance prior $R^0$,Bags_Under_Eyes,MTH,0.16290028
-w/o relevance prior $R^0$,Bags_Under_Eyes,TOP,0.15211947
-w/o relevance prior $R^0$,Bushy_Eyebrows,global,0.19117554
-w/o relevance prior $R^0$,Bushy_Eyebrows,EYE,0.64076716
-w/o relevance prior $R^0$,Bushy_Eyebrows,MTH,0.06717797
-w/o relevance prior $R^0$,Bushy_Eyebrows,TOP,0.10087929
-w/o relevance prior $R^0$,Eyeglasses,global,0.21239658
-w/o relevance prior $R^0$,Eyeglasses,EYE,0.47453785
-w/o relevance prior $R^0$,Eyeglasses,MTH,0.09062308
-w/o relevance prior $R^0$,Eyeglasses,TOP,0.22244243
-w/o relevance prior $R^0$,Narrow_Eyes,global,0.23182814
-w/o relevance prior $R^0$,Narrow_Eyes,EYE,0.594672
-w/o relevance prior $R^0$,Narrow_Eyes,MTH,0.09236724
-w/o relevance prior $R^0$,Narrow_Eyes,TOP,0.08113267
-w/o relevance prior $R^0$,5_o_Clock_Shadow,global,0.19921647
-w/o relevance prior $R^0$,5_o_Clock_Shadow,EYE,0.12788993
-w/o relevance prior $R^0$,5_o_Clock_Shadow,MTH,0.6055077
-w/o relevance prior $R^0$,5_o_Clock_Shadow,TOP,0.0673856
-w/o relevance prior $R^0$,Big_Lips,global,0.31044984
-w/o relevance prior $R^0$,Big_Lips,EYE,0.18206556
-w/o relevance prior $R^0$,Big_Lips,MTH,0.3476108
-w/o relevance prior $R^0$,Big_Lips,TOP,0.15987413
-w/o relevance prior $R^0$,Double_Chin,global,0.26026154
-w/o relevance prior $R^0$,Double_Chin,EYE,0.26976818
-w/o relevance prior $R^0$,Double_Chin,MTH,0.37967098
-w/o relevance prior $R^0$,Double_Chin,TOP,0.09029936
-w/o relevance prior $R^0$,Goatee,global,0.251627
-w/o relevance prior $R^0$,Goatee,EYE,0.19294776
-w/o relevance prior $R^0$,Goatee,MTH,0.4962137
-w/o relevance prior $R^0$,Goatee,TOP,0.059211772
-w/o relevance prior $R^0$,Mouth_Slightly_Open,global,0.15259059
-w/o relevance prior $R^0$,Mouth_Slightly_Open,EYE,0.08377125
-w/o relevance prior $R^0$,Mouth_Slightly_Open,MTH,0.690613
-w/o relevance prior $R^0$,Mouth_Slightly_Open,TOP,0.073025286
-w/o relevance prior $R^0$,Mustache,global,0.16203277
-w/o relevance prior $R^0$,Mustache,EYE,0.08187293
-w/o relevance prior $R^0$,Mustache,MTH,0.59339625
-w/o relevance prior $R^0$,Mustache,TOP,0.16269775
-w/o relevance prior $R^0$,No_Beard,global,0.23236795
-w/o relevance prior $R^0$,No_Beard,EYE,0.13617654
-w/o relevance prior $R^0$,No_Beard,MTH,0.33785924
-w/o relevance prior $R^0$,No_Beard,TOP,0.29359636
-w/o relevance prior $R^0$,Smiling,global,0.18377614
-w/o relevance prior $R^0$,Smiling,EYE,0.07430627
-w/o relevance prior $R^0$,Smiling,MTH,0.67989826
-w/o relevance prior $R^0$,Smiling,TOP,0.062018808
-w/o relevance prior $R^0$,Wearing_Lipstick,global,0.26284453
-w/o relevance prior $R^0$,Wearing_Lipstick,EYE,0.19544046
-w/o relevance prior $R^0$,Wearing_Lipstick,MTH,0.471616
-w/o relevance prior $R^0$,Wearing_Lipstick,TOP,0.070099264
-w/o relevance prior $R^0$,Bald,global,0.13238297
-w/o relevance prior $R^0$,Bald,EYE,0.06240223
-w/o relevance prior $R^0$,Bald,MTH,0.04012327
-w/o relevance prior $R^0$,Bald,TOP,0.7650917
-w/o relevance prior $R^0$,Bangs,global,0.15722972
-w/o relevance prior $R^0$,Bangs,EYE,0.32570353
-w/o relevance prior $R^0$,Bangs,MTH,0.07387817
-w/o relevance prior $R^0$,Bangs,TOP,0.44318894
-w/o relevance prior $R^0$,Black_Hair,global,0.17961465
-w/o relevance prior $R^0$,Black_Hair,EYE,0.25168714
-w/o relevance prior $R^0$,Black_Hair,MTH,0.10655285
-w/o relevance prior $R^0$,Black_Hair,TOP,0.46214545
-w/o relevance prior $R^0$,Blond_Hair,global,0.20076187
-w/o relevance prior $R^0$,Blond_Hair,EYE,0.30358338
-w/o relevance prior $R^0$,Blond_Hair,MTH,0.10228493
-w/o relevance prior $R^0$,Blond_Hair,TOP,0.3933698
-w/o relevance prior $R^0$,Brown_Hair,global,0.2128505
-w/o relevance prior $R^0$,Brown_Hair,EYE,0.22459179
-w/o relevance prior $R^0$,Brown_Hair,MTH,0.12969767
-w/o relevance prior $R^0$,Brown_Hair,TOP,0.43286005
-w/o relevance prior $R^0$,Gray_Hair,global,0.19669627
-w/o relevance prior $R^0$,Gray_Hair,EYE,0.09493632
-w/o relevance prior $R^0$,Gray_Hair,MTH,0.15037471
-w/o relevance prior $R^0$,Gray_Hair,TOP,0.55799264
-w/o relevance prior $R^0$,Receding_Hairline,global,0.09749976
-w/o relevance prior $R^0$,Receding_Hairline,EYE,0.054005772
-w/o relevance prior $R^0$,Receding_Hairline,MTH,0.050142635
-w/o relevance prior $R^0$,Receding_Hairline,TOP,0.79835254
-w/o relevance prior $R^0$,Straight_Hair,global,0.22283898
-w/o relevance prior $R^0$,Straight_Hair,EYE,0.21538533
-w/o relevance prior $R^0$,Straight_Hair,MTH,0.11468699
-w/o relevance prior $R^0$,Straight_Hair,TOP,0.44708857
-w/o relevance prior $R^0$,Wavy_Hair,global,0.31229147
-w/o relevance prior $R^0$,Wavy_Hair,EYE,0.23116206
-w/o relevance prior $R^0$,Wavy_Hair,MTH,0.14672557
-w/o relevance prior $R^0$,Wavy_Hair,TOP,0.30982134
-w/o relevance prior $R^0$,Wearing_Hat,global,0.12840776
-w/o relevance prior $R^0$,Wearing_Hat,EYE,0.09120521
-w/o relevance prior $R^0$,Wearing_Hat,MTH,0.045037825
-w/o relevance prior $R^0$,Wearing_Hat,TOP,0.73534924
+TRACE-MoE,Arched_Eyebrows,global,0.15126404
+TRACE-MoE,Arched_Eyebrows,EYE,0.69435966
+TRACE-MoE,Arched_Eyebrows,MTH,0.07486327
+TRACE-MoE,Arched_Eyebrows,TOP,0.07951277
+TRACE-MoE,Bags_Under_Eyes,global,0.16840065
+TRACE-MoE,Bags_Under_Eyes,EYE,0.5828319
+TRACE-MoE,Bags_Under_Eyes,MTH,0.10173164
+TRACE-MoE,Bags_Under_Eyes,TOP,0.14703579
+TRACE-MoE,Bushy_Eyebrows,global,0.14533341
+TRACE-MoE,Bushy_Eyebrows,EYE,0.70257026
+TRACE-MoE,Bushy_Eyebrows,MTH,0.07111368
+TRACE-MoE,Bushy_Eyebrows,TOP,0.08098233
+TRACE-MoE,Eyeglasses,global,0.08506135
+TRACE-MoE,Eyeglasses,EYE,0.8275507
+TRACE-MoE,Eyeglasses,MTH,0.041535866
+TRACE-MoE,Eyeglasses,TOP,0.045852087
+TRACE-MoE,Narrow_Eyes,global,0.15714827
+TRACE-MoE,Narrow_Eyes,EYE,0.7128314
+TRACE-MoE,Narrow_Eyes,MTH,0.06819817
+TRACE-MoE,Narrow_Eyes,TOP,0.061822057
+TRACE-MoE,5_o_Clock_Shadow,global,0.16704412
+TRACE-MoE,5_o_Clock_Shadow,EYE,0.097183004
+TRACE-MoE,5_o_Clock_Shadow,MTH,0.65995777
+TRACE-MoE,5_o_Clock_Shadow,TOP,0.07581489
+TRACE-MoE,Big_Lips,global,0.27435312
+TRACE-MoE,Big_Lips,EYE,0.19454613
+TRACE-MoE,Big_Lips,MTH,0.3836341
+TRACE-MoE,Big_Lips,TOP,0.14746644
+TRACE-MoE,Double_Chin,global,0.2932567
+TRACE-MoE,Double_Chin,EYE,0.24711892
+TRACE-MoE,Double_Chin,MTH,0.3872159
+TRACE-MoE,Double_Chin,TOP,0.072408415
+TRACE-MoE,Goatee,global,0.2301455
+TRACE-MoE,Goatee,EYE,0.125388
+TRACE-MoE,Goatee,MTH,0.5841837
+TRACE-MoE,Goatee,TOP,0.060283136
+TRACE-MoE,Mouth_Slightly_Open,global,0.096822456
+TRACE-MoE,Mouth_Slightly_Open,EYE,0.059501577
+TRACE-MoE,Mouth_Slightly_Open,MTH,0.78657943
+TRACE-MoE,Mouth_Slightly_Open,TOP,0.05709694
+TRACE-MoE,Mustache,global,0.13947368
+TRACE-MoE,Mustache,EYE,0.081810765
+TRACE-MoE,Mustache,MTH,0.64817905
+TRACE-MoE,Mustache,TOP,0.13053653
+TRACE-MoE,No_Beard,global,0.20773938
+TRACE-MoE,No_Beard,EYE,0.20179081
+TRACE-MoE,No_Beard,MTH,0.34559882
+TRACE-MoE,No_Beard,TOP,0.24487114
+TRACE-MoE,Smiling,global,0.12171271
+TRACE-MoE,Smiling,EYE,0.064813904
+TRACE-MoE,Smiling,MTH,0.753802
+TRACE-MoE,Smiling,TOP,0.05967145
+TRACE-MoE,Wearing_Lipstick,global,0.21734233
+TRACE-MoE,Wearing_Lipstick,EYE,0.1958023
+TRACE-MoE,Wearing_Lipstick,MTH,0.510434
+TRACE-MoE,Wearing_Lipstick,TOP,0.076421164
+TRACE-MoE,Bald,global,0.07696607
+TRACE-MoE,Bald,EYE,0.055565428
+TRACE-MoE,Bald,MTH,0.039502513
+TRACE-MoE,Bald,TOP,0.8279661
+TRACE-MoE,Bangs,global,0.10184059
+TRACE-MoE,Bangs,EYE,0.104404405
+TRACE-MoE,Bangs,MTH,0.060961813
+TRACE-MoE,Bangs,TOP,0.73279274
+TRACE-MoE,Black_Hair,global,0.14795871
+TRACE-MoE,Black_Hair,EYE,0.15404937
+TRACE-MoE,Black_Hair,MTH,0.10343478
+TRACE-MoE,Black_Hair,TOP,0.594557
+TRACE-MoE,Blond_Hair,global,0.13757028
+TRACE-MoE,Blond_Hair,EYE,0.1873103
+TRACE-MoE,Blond_Hair,MTH,0.11717693
+TRACE-MoE,Blond_Hair,TOP,0.5579425
+TRACE-MoE,Brown_Hair,global,0.18637097
+TRACE-MoE,Brown_Hair,EYE,0.17762455
+TRACE-MoE,Brown_Hair,MTH,0.11992222
+TRACE-MoE,Brown_Hair,TOP,0.5160823
+TRACE-MoE,Gray_Hair,global,0.13242689
+TRACE-MoE,Gray_Hair,EYE,0.0933152
+TRACE-MoE,Gray_Hair,MTH,0.09557648
+TRACE-MoE,Gray_Hair,TOP,0.6786815
+TRACE-MoE,Receding_Hairline,global,0.085052155
+TRACE-MoE,Receding_Hairline,EYE,0.057511248
+TRACE-MoE,Receding_Hairline,MTH,0.056351118
+TRACE-MoE,Receding_Hairline,TOP,0.80108535
+TRACE-MoE,Straight_Hair,global,0.18861334
+TRACE-MoE,Straight_Hair,EYE,0.19325043
+TRACE-MoE,Straight_Hair,MTH,0.12389107
+TRACE-MoE,Straight_Hair,TOP,0.4942451
+TRACE-MoE,Wavy_Hair,global,0.2533086
+TRACE-MoE,Wavy_Hair,EYE,0.23270401
+TRACE-MoE,Wavy_Hair,MTH,0.15989538
+TRACE-MoE,Wavy_Hair,TOP,0.3540923
+TRACE-MoE,Wearing_Hat,global,0.04638502
+TRACE-MoE,Wearing_Hat,EYE,0.036469586
+TRACE-MoE,Wearing_Hat,MTH,0.028513
+TRACE-MoE,Wearing_Hat,TOP,0.8886324
+w/o counterfactual losses,Arched_Eyebrows,global,0.15722927
+w/o counterfactual losses,Arched_Eyebrows,EYE,0.674676
+w/o counterfactual losses,Arched_Eyebrows,MTH,0.06699772
+w/o counterfactual losses,Arched_Eyebrows,TOP,0.10109739
+w/o counterfactual losses,Bags_Under_Eyes,global,0.16904509
+w/o counterfactual losses,Bags_Under_Eyes,EYE,0.5492146
+w/o counterfactual losses,Bags_Under_Eyes,MTH,0.13877335
+w/o counterfactual losses,Bags_Under_Eyes,TOP,0.14296731
+w/o counterfactual losses,Bushy_Eyebrows,global,0.16547455
+w/o counterfactual losses,Bushy_Eyebrows,EYE,0.6735183
+w/o counterfactual losses,Bushy_Eyebrows,MTH,0.056519937
+w/o counterfactual losses,Bushy_Eyebrows,TOP,0.10448712
+w/o counterfactual losses,Eyeglasses,global,0.13457327
+w/o counterfactual losses,Eyeglasses,EYE,0.7367288
+w/o counterfactual losses,Eyeglasses,MTH,0.070968196
+w/o counterfactual losses,Eyeglasses,TOP,0.057729878
+w/o counterfactual losses,Narrow_Eyes,global,0.15392031
+w/o counterfactual losses,Narrow_Eyes,EYE,0.72170424
+w/o counterfactual losses,Narrow_Eyes,MTH,0.06312655
+w/o counterfactual losses,Narrow_Eyes,TOP,0.06124881
+w/o counterfactual losses,5_o_Clock_Shadow,global,0.20376508
+w/o counterfactual losses,5_o_Clock_Shadow,EYE,0.1121546
+w/o counterfactual losses,5_o_Clock_Shadow,MTH,0.5797328
+w/o counterfactual losses,5_o_Clock_Shadow,TOP,0.10434799
+w/o counterfactual losses,Big_Lips,global,0.25603253
+w/o counterfactual losses,Big_Lips,EYE,0.2273403
+w/o counterfactual losses,Big_Lips,MTH,0.3648553
+w/o counterfactual losses,Big_Lips,TOP,0.15177205
+w/o counterfactual losses,Double_Chin,global,0.2835638
+w/o counterfactual losses,Double_Chin,EYE,0.25055513
+w/o counterfactual losses,Double_Chin,MTH,0.37403867
+w/o counterfactual losses,Double_Chin,TOP,0.09184252
+w/o counterfactual losses,Goatee,global,0.26495636
+w/o counterfactual losses,Goatee,EYE,0.15283124
+w/o counterfactual losses,Goatee,MTH,0.5378194
+w/o counterfactual losses,Goatee,TOP,0.044392858
+w/o counterfactual losses,Mouth_Slightly_Open,global,0.17821708
+w/o counterfactual losses,Mouth_Slightly_Open,EYE,0.11223338
+w/o counterfactual losses,Mouth_Slightly_Open,MTH,0.6001414
+w/o counterfactual losses,Mouth_Slightly_Open,TOP,0.10940757
+w/o counterfactual losses,Mustache,global,0.13928625
+w/o counterfactual losses,Mustache,EYE,0.10156796
+w/o counterfactual losses,Mustache,MTH,0.61658883
+w/o counterfactual losses,Mustache,TOP,0.14255694
+w/o counterfactual losses,No_Beard,global,0.2675562
+w/o counterfactual losses,No_Beard,EYE,0.1340655
+w/o counterfactual losses,No_Beard,MTH,0.44586873
+w/o counterfactual losses,No_Beard,TOP,0.15250933
+w/o counterfactual losses,Smiling,global,0.1622322
+w/o counterfactual losses,Smiling,EYE,0.14570843
+w/o counterfactual losses,Smiling,MTH,0.56120044
+w/o counterfactual losses,Smiling,TOP,0.13085866
+w/o counterfactual losses,Wearing_Lipstick,global,0.2759528
+w/o counterfactual losses,Wearing_Lipstick,EYE,0.19056079
+w/o counterfactual losses,Wearing_Lipstick,MTH,0.37331215
+w/o counterfactual losses,Wearing_Lipstick,TOP,0.1601744
+w/o counterfactual losses,Bald,global,0.08428332
+w/o counterfactual losses,Bald,EYE,0.0471225
+w/o counterfactual losses,Bald,MTH,0.032041006
+w/o counterfactual losses,Bald,TOP,0.836553
+w/o counterfactual losses,Bangs,global,0.16442257
+w/o counterfactual losses,Bangs,EYE,0.16452563
+w/o counterfactual losses,Bangs,MTH,0.09644303
+w/o counterfactual losses,Bangs,TOP,0.57460856
+w/o counterfactual losses,Black_Hair,global,0.18549506
+w/o counterfactual losses,Black_Hair,EYE,0.17971206
+w/o counterfactual losses,Black_Hair,MTH,0.14113523
+w/o counterfactual losses,Black_Hair,TOP,0.4936579
+w/o counterfactual losses,Blond_Hair,global,0.17148232
+w/o counterfactual losses,Blond_Hair,EYE,0.19485381
+w/o counterfactual losses,Blond_Hair,MTH,0.15665784
+w/o counterfactual losses,Blond_Hair,TOP,0.47700587
+w/o counterfactual losses,Brown_Hair,global,0.21279177
+w/o counterfactual losses,Brown_Hair,EYE,0.1767649
+w/o counterfactual losses,Brown_Hair,MTH,0.14483398
+w/o counterfactual losses,Brown_Hair,TOP,0.465609
+w/o counterfactual losses,Gray_Hair,global,0.13781616
+w/o counterfactual losses,Gray_Hair,EYE,0.13365476
+w/o counterfactual losses,Gray_Hair,MTH,0.12306283
+w/o counterfactual losses,Gray_Hair,TOP,0.6054661
+w/o counterfactual losses,Receding_Hairline,global,0.11449112
+w/o counterfactual losses,Receding_Hairline,EYE,0.08184649
+w/o counterfactual losses,Receding_Hairline,MTH,0.052024137
+w/o counterfactual losses,Receding_Hairline,TOP,0.75163835
+w/o counterfactual losses,Straight_Hair,global,0.23130059
+w/o counterfactual losses,Straight_Hair,EYE,0.17993112
+w/o counterfactual losses,Straight_Hair,MTH,0.12357501
+w/o counterfactual losses,Straight_Hair,TOP,0.46519336
+w/o counterfactual losses,Wavy_Hair,global,0.27536482
+w/o counterfactual losses,Wavy_Hair,EYE,0.23662353
+w/o counterfactual losses,Wavy_Hair,MTH,0.19149372
+w/o counterfactual losses,Wavy_Hair,TOP,0.29651767
+w/o counterfactual losses,Wearing_Hat,global,0.08059352
+w/o counterfactual losses,Wearing_Hat,EYE,0.08394732
+w/o counterfactual losses,Wearing_Hat,MTH,0.022781054
+w/o counterfactual losses,Wearing_Hat,TOP,0.8126782
+w/o relevance prior $R^0$,Arched_Eyebrows,global,0.19820638
+w/o relevance prior $R^0$,Arched_Eyebrows,EYE,0.63603836
+w/o relevance prior $R^0$,Arched_Eyebrows,MTH,0.08326594
+w/o relevance prior $R^0$,Arched_Eyebrows,TOP,0.082489215
+w/o relevance prior $R^0$,Bags_Under_Eyes,global,0.2027982
+w/o relevance prior $R^0$,Bags_Under_Eyes,EYE,0.4520073
+w/o relevance prior $R^0$,Bags_Under_Eyes,MTH,0.1794557
+w/o relevance prior $R^0$,Bags_Under_Eyes,TOP,0.16573885
+w/o relevance prior $R^0$,Bushy_Eyebrows,global,0.18171012
+w/o relevance prior $R^0$,Bushy_Eyebrows,EYE,0.6511519
+w/o relevance prior $R^0$,Bushy_Eyebrows,MTH,0.06964396
+w/o relevance prior $R^0$,Bushy_Eyebrows,TOP,0.09749403
+w/o relevance prior $R^0$,Eyeglasses,global,0.20288035
+w/o relevance prior $R^0$,Eyeglasses,EYE,0.503343
+w/o relevance prior $R^0$,Eyeglasses,MTH,0.086779386
+w/o relevance prior $R^0$,Eyeglasses,TOP,0.2069973
+w/o relevance prior $R^0$,Narrow_Eyes,global,0.22968444
+w/o relevance prior $R^0$,Narrow_Eyes,EYE,0.5913607
+w/o relevance prior $R^0$,Narrow_Eyes,MTH,0.09093225
+w/o relevance prior $R^0$,Narrow_Eyes,TOP,0.08802275
+w/o relevance prior $R^0$,5_o_Clock_Shadow,global,0.19780685
+w/o relevance prior $R^0$,5_o_Clock_Shadow,EYE,0.11825144
+w/o relevance prior $R^0$,5_o_Clock_Shadow,MTH,0.6137894
+w/o relevance prior $R^0$,5_o_Clock_Shadow,TOP,0.07015201
+w/o relevance prior $R^0$,Big_Lips,global,0.3163464
+w/o relevance prior $R^0$,Big_Lips,EYE,0.1918554
+w/o relevance prior $R^0$,Big_Lips,MTH,0.35133362
+w/o relevance prior $R^0$,Big_Lips,TOP,0.14046493
+w/o relevance prior $R^0$,Double_Chin,global,0.30222195
+w/o relevance prior $R^0$,Double_Chin,EYE,0.27150267
+w/o relevance prior $R^0$,Double_Chin,MTH,0.3443331
+w/o relevance prior $R^0$,Double_Chin,TOP,0.081942216
+w/o relevance prior $R^0$,Goatee,global,0.2601154
+w/o relevance prior $R^0$,Goatee,EYE,0.16422552
+w/o relevance prior $R^0$,Goatee,MTH,0.5155068
+w/o relevance prior $R^0$,Goatee,TOP,0.06015251
+w/o relevance prior $R^0$,Mouth_Slightly_Open,global,0.13829592
+w/o relevance prior $R^0$,Mouth_Slightly_Open,EYE,0.07710163
+w/o relevance prior $R^0$,Mouth_Slightly_Open,MTH,0.71906435
+w/o relevance prior $R^0$,Mouth_Slightly_Open,TOP,0.06553819
+w/o relevance prior $R^0$,Mustache,global,0.14378682
+w/o relevance prior $R^0$,Mustache,EYE,0.087886944
+w/o relevance prior $R^0$,Mustache,MTH,0.6098665
+w/o relevance prior $R^0$,Mustache,TOP,0.15845971
+w/o relevance prior $R^0$,No_Beard,global,0.26041
+w/o relevance prior $R^0$,No_Beard,EYE,0.14093974
+w/o relevance prior $R^0$,No_Beard,MTH,0.3307189
+w/o relevance prior $R^0$,No_Beard,TOP,0.26793113
+w/o relevance prior $R^0$,Smiling,global,0.18116008
+w/o relevance prior $R^0$,Smiling,EYE,0.0735296
+w/o relevance prior $R^0$,Smiling,MTH,0.68469965
+w/o relevance prior $R^0$,Smiling,TOP,0.060610514
+w/o relevance prior $R^0$,Wearing_Lipstick,global,0.24611583
+w/o relevance prior $R^0$,Wearing_Lipstick,EYE,0.17454201
+w/o relevance prior $R^0$,Wearing_Lipstick,MTH,0.5106676
+w/o relevance prior $R^0$,Wearing_Lipstick,TOP,0.06867465
+w/o relevance prior $R^0$,Bald,global,0.14704344
+w/o relevance prior $R^0$,Bald,EYE,0.06408264
+w/o relevance prior $R^0$,Bald,MTH,0.041945957
+w/o relevance prior $R^0$,Bald,TOP,0.7469281
+w/o relevance prior $R^0$,Bangs,global,0.15349528
+w/o relevance prior $R^0$,Bangs,EYE,0.31033263
+w/o relevance prior $R^0$,Bangs,MTH,0.071376055
+w/o relevance prior $R^0$,Bangs,TOP,0.46479648
+w/o relevance prior $R^0$,Black_Hair,global,0.17557892
+w/o relevance prior $R^0$,Black_Hair,EYE,0.24554333
+w/o relevance prior $R^0$,Black_Hair,MTH,0.108102106
+w/o relevance prior $R^0$,Black_Hair,TOP,0.47077546
+w/o relevance prior $R^0$,Blond_Hair,global,0.17614032
+w/o relevance prior $R^0$,Blond_Hair,EYE,0.2703635
+w/o relevance prior $R^0$,Blond_Hair,MTH,0.13052307
+w/o relevance prior $R^0$,Blond_Hair,TOP,0.42297333
+w/o relevance prior $R^0$,Brown_Hair,global,0.2132341
+w/o relevance prior $R^0$,Brown_Hair,EYE,0.22714245
+w/o relevance prior $R^0$,Brown_Hair,MTH,0.12734592
+w/o relevance prior $R^0$,Brown_Hair,TOP,0.4322776
+w/o relevance prior $R^0$,Gray_Hair,global,0.17433302
+w/o relevance prior $R^0$,Gray_Hair,EYE,0.122875735
+w/o relevance prior $R^0$,Gray_Hair,MTH,0.11610614
+w/o relevance prior $R^0$,Gray_Hair,TOP,0.5866851
+w/o relevance prior $R^0$,Receding_Hairline,global,0.09457673
+w/o relevance prior $R^0$,Receding_Hairline,EYE,0.0602215
+w/o relevance prior $R^0$,Receding_Hairline,MTH,0.05010274
+w/o relevance prior $R^0$,Receding_Hairline,TOP,0.79509974
+w/o relevance prior $R^0$,Straight_Hair,global,0.22362669
+w/o relevance prior $R^0$,Straight_Hair,EYE,0.2218533
+w/o relevance prior $R^0$,Straight_Hair,MTH,0.116503775
+w/o relevance prior $R^0$,Straight_Hair,TOP,0.43801624
+w/o relevance prior $R^0$,Wavy_Hair,global,0.29920924
+w/o relevance prior $R^0$,Wavy_Hair,EYE,0.24774833
+w/o relevance prior $R^0$,Wavy_Hair,MTH,0.14416
+w/o relevance prior $R^0$,Wavy_Hair,TOP,0.30888268
+w/o relevance prior $R^0$,Wearing_Hat,global,0.11355716
+w/o relevance prior $R^0$,Wearing_Hat,EYE,0.11707298
+w/o relevance prior $R^0$,Wearing_Hat,MTH,0.04318856
+w/o relevance prior $R^0$,Wearing_Hat,TOP,0.7261813

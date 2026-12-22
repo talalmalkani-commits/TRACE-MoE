@@ -20,6 +20,20 @@
    "holm_sig": 8,
    "bh_sig": 11,
    "holm_sig_low": 5
+  },
+  {
+   "seed": 2024,
+   "outside_bb_range": 14,
+   "holm_sig": 8,
+   "bh_sig": 8,
+   "holm_sig_low": 5
+  },
+  {
+   "seed": 31337,
+   "outside_bb_range": 13,
+   "holm_sig": 7,
+   "bh_sig": 10,
+   "holm_sig_low": 5
   }
  ],
  "holm_sig_all_seeds": 6,
