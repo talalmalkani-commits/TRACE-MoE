@@ -1980,6 +1980,7 @@ def run_job(job):
     cfg.BACKBONE = {"densenet": "densenet121.tv_in1k", "vit": "vit_small_patch16_224.augreg_in21k_ft_in1k"}.get(
         job.get("backbone"), "convnext_tiny.fb_in22k_ft_in1k")
     cfg.SPATIAL, cfg.PRIOR_VARIANT = job.get("spatial", "default"), job.get("prior", "default")
+    cfg.RRR_LAMBDA = float(job.get("rrr_lambda", 1.0))
     cfg.EXTERNAL = job.get("external_set", cfg.EXTERNAL) if job.get("external") else cfg.EXTERNAL
     df, labels, R0, dsets = setup_data(cfg)
     seed = job["seed"]; run_dir = Path(cfg.OUT) / f"{job['tag']}_seed{seed}"; run_dir.mkdir(parents=True, exist_ok=True)
@@ -2073,6 +2074,8 @@ def driver():
         env["TRACE_EXTERNAL"] = "vindr"
     env["TRACE_DEADLINE"] = str(time.time() + float(os.environ.get("CLAIM_HOURS", "8.5")) * 3600)
     for dset in (["vindr"] if RUN_SET == "A" else ["iu"]):
+        if RUN_SET == "C":
+            CFG.EXTERNAL = None
         r = subprocess.run([sys.executable, "/kaggle/working/trace_run.py", "prep"], capture_output=True, text=True,
                            env=dict(env, TRACE_DATASET=dset))
         print(dset, r.stdout[-6000:], r.stderr[-3000:], "prep min", round((time.time() - t0) / 60, 1), flush=True)
@@ -2098,6 +2101,11 @@ def driver():
             plan += [VP(s)] + comp(VC, s) + [VN(s), VC("densenet", s, kinds=["baseline"], backbone="densenet"),
                      VC("vit", s, kinds=["baseline"], backbone="vit"), VC("plain_moe", s, kinds=["plain_moe"])]
         plan += [VP(2024), VN(2024), VP(31337), VN(31337)]
+    elif RUN_SET == "C":   # IU-CXR: RRR weight chosen on validation (0.1, 0.01) and the third seed of three variants
+        plan = [IC("spatial_shift", 123, kinds=["trace"], spatial="shift"), IC("spatial_uniform", 123, kinds=["trace"], spatial="uniform"),
+                IC("fixed_partition", 123, kinds=["trace"], ablate=["no_anat"])]
+        for lam, tg in [(0.1, "rrr_l0.1"), (0.01, "rrr_l0.01")]:
+            plan += [IC(tg, s, kinds=["rrr"], rrr_lambda=lam) for s in [42, 7, 123]]
     else:                  # IU-CXR: comparators, prior variants, fixed partition, external VinDr (3 seeds)
         plan = []
         for s in [42, 7, 123]:
