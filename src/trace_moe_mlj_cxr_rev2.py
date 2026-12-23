@@ -637,18 +637,24 @@ def allowed_masks(R0, S, device):
 
 def rrr_losses(model, x, y, m, meta, cfg, epoch):
     """Right for the right reasons (Ross et al. 2017) with anatomical masks: penalise the share of input-gradient energy
-    of the log-likelihood of one random label per batch that falls outside that label's allowed regions."""
-    xa = gpu_aug(x).detach().requires_grad_(True)
+    of the log-likelihood of one random label per batch that falls outside that label's allowed regions.
+    The classification loss uses the whole batch in mixed precision; the gradient penalty (double backward) is computed in
+    float32 on the first 12 images of the batch, because in float16 the second-order gradients overflowed and the
+    gradient scaler then skipped every optimiser step (first IU run of this comparator, AUROC 0.57-0.73, not reported)."""
+    xa = gpu_aug(x)
     o = model(xa, meta); z = o["logits"].float()
     l = masked_bce(z, y, m); parts = {"cls": float(l)}
     if epoch >= cfg.CF_START_EPOCH:
-        c = int(torch.randint(0, z.size(1), (1,)))
-        ll = -(F.binary_cross_entropy_with_logits(z[:, c], y[:, c], reduction="none") * m[:, c]).sum()
-        g, = torch.autograd.grad(ll * 256.0, xa, create_graph=True)
-        g = g.float() / 256.0
-        A = allowed_masks(model._R0, x.size(-1), x.device)[c]
-        out_e = ((g * (1 - A)) ** 2).sum((1, 2, 3)); tot = (g ** 2).sum((1, 2, 3)).detach().clamp_min(1e-12)
-        pen = (out_e / tot).mean(); l = l + cfg.RRR_LAMBDA * pen; parts["rrr"] = float(pen)
+        n = min(12, x.size(0)); xs = xa[:n].detach().float().requires_grad_(True)
+        with torch.autocast(DEVICE.type, enabled=False):
+            zs = model(xs, meta[:n])["logits"].float()
+            c = int(torch.randint(0, zs.size(1), (1,)))
+            ll = -(F.binary_cross_entropy_with_logits(zs[:, c], y[:n, c], reduction="none") * m[:n, c]).sum()
+            g, = torch.autograd.grad(ll, xs, create_graph=True)
+            A = allowed_masks(model._R0, x.size(-1), x.device)[c]
+            out_e = ((g * (1 - A)) ** 2).sum((1, 2, 3)); tot = (g ** 2).sum((1, 2, 3)).detach().clamp_min(1e-20)
+            pen = (out_e / tot).mean()
+        l = l + cfg.RRR_LAMBDA * pen; parts["rrr"] = float(pen)
     return l, parts
 
 def plain_moe_losses(model, x, y, m, meta, cfg, epoch):
@@ -2101,6 +2107,8 @@ def driver():
             plan += [VP(s)] + comp(VC, s) + [VN(s), VC("densenet", s, kinds=["baseline"], backbone="densenet"),
                      VC("vit", s, kinds=["baseline"], backbone="vit"), VC("plain_moe", s, kinds=["plain_moe"])]
         plan += [VP(2024), VN(2024), VP(31337), VN(31337)]
+    elif RUN_SET == "D":   # IU-CXR: RRR with the float32 gradient penalty
+        plan = [IC("rrr_fp32", s, kinds=["rrr"]) for s in [42, 7, 123]]
     elif RUN_SET == "C":   # IU-CXR: RRR weight chosen on validation (0.1, 0.01) and the third seed of three variants
         plan = [IC("spatial_shift", 123, kinds=["trace"], spatial="shift"), IC("spatial_uniform", 123, kinds=["trace"], spatial="uniform"),
                 IC("fixed_partition", 123, kinds=["trace"], ablate=["no_anat"])]
