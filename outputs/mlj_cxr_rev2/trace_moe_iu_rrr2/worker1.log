@@ -1,0 +1,468 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[scan] /kaggle/input/datasets/raddar/chest-xrays-indiana-university
+  file types: {'.png': 7470, '.csv': 2}
+[IU] frontal 3818/7466 images; matched to files: 3818
+[IU] positives per label: {'Atelectasis': 308, 'Cardiomegaly': 331, 'Pleural Effusion': 144, 'Lung Opacity': 526, 'Consolidation': 28, 'Edema': 93, 'Pneumonia': 39, 'Pneumothorax': 28, 'Nodule': 106, 'Mass': 17, 'Calcified Granuloma': 409, 'Emphysema': 110, 'Fracture': 88, 'Hernia': 48, 'Support Devices': 490}
+[IU] labels kept (>= 40 positives): ['Atelectasis', 'Cardiomegaly', 'Pleural Effusion', 'Lung Opacity', 'Edema', 'Nodule', 'Calcified Granuloma', 'Emphysema', 'Fracture', 'Hernia', 'Support Devices']
+{'train': 2295, 'test': 758, 'calib': 463, 'val': 302}
+rrr {"epoch": 0, "val_macro_auroc": 0.5829, "sec": 27.8497, "cls": 0.4372}
+rrr {"epoch": 1, "val_macro_auroc": 0.6562, "sec": 178.2013, "cls": 0.2175, "rrr": 0.1923}
+rrr {"epoch": 2, "val_macro_auroc": 0.7342, "sec": 174.5338, "cls": 0.2048, "rrr": 0.1451}
+rrr {"epoch": 3, "val_macro_auroc": 0.7576, "sec": 175.0918, "cls": 0.1941, "rrr": 0.1317}
+rrr {"epoch": 4, "val_macro_auroc": 0.7696, "sec": 175.1255, "cls": 0.1849, "rrr": 0.0727}
+rrr {"epoch": 5, "val_macro_auroc": 0.7629, "sec": 175.3157, "cls": 0.1813, "rrr": 0.0613}
+rrr {"epoch": 6, "val_macro_auroc": 0.774, "sec": 175.3355, "cls": 0.175, "rrr": 0.0579}
+rrr {"epoch": 7, "val_macro_auroc": 0.781, "sec": 175.249, "cls": 0.1702, "rrr": 0.0341}
+rrr {"epoch": 8, "val_macro_auroc": 0.7814, "sec": 175.2026, "cls": 0.167, "rrr": 0.0529}
+rrr {"epoch": 9, "val_macro_auroc": 0.7726, "sec": 175.1075, "cls": 0.1595, "rrr": 0.0411}
+rrr {"epoch": 10, "val_macro_auroc": 0.7754, "sec": 175.3471, "cls": 0.1558, "rrr": 0.0387}
+rrr {"epoch": 11, "val_macro_auroc": 0.7773, "sec": 175.0693, "cls": 0.1508, "rrr": 0.0313}
+rrr {"epoch": 12, "val_macro_auroc": 0.7825, "sec": 175.1739, "cls": 0.144, "rrr": 0.0317}
+rrr {"epoch": 13, "val_macro_auroc": 0.782, "sec": 176.0151, "cls": 0.1396, "rrr": 0.0257}
+rrr {"epoch": 14, "val_macro_auroc": 0.77, "sec": 175.2822, "cls": 0.1286, "rrr": 0.0282}
+rrr {"epoch": 15, "val_macro_auroc": 0.7882, "sec": 175.3416, "cls": 0.1168, "rrr": 0.0274}
+rrr {"epoch": 16, "val_macro_auroc": 0.7766, "sec": 175.2734, "cls": 0.108, "rrr": 0.0309}
+rrr {"epoch": 17, "val_macro_auroc": 0.774, "sec": 175.6573, "cls": 0.1011, "rrr": 0.0377}
+rrr {"epoch": 18, "val_macro_auroc": 0.7632, "sec": 176.6756, "cls": 0.0925, "rrr": 0.0289}
+rrr {"epoch": 19, "val_macro_auroc": 0.7753, "sec": 176.1194, "cls": 0.0908, "rrr": 0.0302}
+rrr {"epoch": 20, "val_macro_auroc": 0.7641, "sec": 175.9254, "cls": 0.0797, "rrr": 0.0222}
+rrr {"epoch": 21, "val_macro_auroc": 0.7672, "sec": 175.6971, "cls": 0.0734, "rrr": 0.0207}
+rrr {"epoch": 22, "val_macro_auroc": 0.7701, "sec": 176.1639, "cls": 0.0665, "rrr": 0.0225}
+rrr {"epoch": 23, "val_macro_auroc": 0.7638, "sec": 175.9757, "cls": 0.0602, "rrr": 0.0109}
+early stop
+cost {"device": "Tesla T4", "params_M": 27.830124, "train_peak_mem_MB": 7342.89794921875, "train_sec_per_epoch": 169.4470645984014, "latency_ms_batch1": 9.910551706949871, "latency_ms_per_image_batch1": 9.910551706949871, "infer_peak_mem_MB_batch1": 320.43359375, "latency_ms_batch64": 128.4637451171875, "latency_ms_per_image_batch64": 2.0072460174560547, "infer_peak_mem_MB_batch64": 977.984375, "GFLOPs_forward_per_image": 5.818474752, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 11.993539333343506, "pipeline_mc20_images_per_s_batch1": 83.37640006639413, "pipeline_mc20_ms_batch64": 128.23591232299805, "pipeline_mc20_images_per_s_batch64": 499.0703272717808}
+corruptions {'clean': 0.8089726427791306, 'gauss_noise': 0.7186489529387498, 'blur': 0.7613619774522864, 'low_contrast': 0.803125906763443, 'gamma': 0.8043923640770358, 'downsample': 0.7800187582627878, 'rotation': 0.8111009833003805}
+{
+ "kind": "rrr",
+ "macro_AUROC": 0.8086099537324473,
+ "macro_AUROC_CI": [
+  0.7842710963055401,
+  0.8331836872274616
+ ],
+ "macro_AUPRC": 0.31569646759514797,
+ "macro_F1": 0.3014424789938737,
+ "calibration_raw": {
+  "ECE": 0.032819185073450156,
+  "aECE": 0.02964938138158436,
+  "Brier": 0.049377262592315674,
+  "NLL": 0.19303646683692932
+ },
+ "calibration_scaled": {
+  "ECE": 0.02156510723144438,
+  "aECE": 0.022556110179378835,
+  "Brier": 0.04799296194376927,
+  "NLL": 0.17588722490909275
+ },
+ "ECE_CI": [
+  0.02339616722031037,
+  0.03080326874843148
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.9180185066401417,
+  "min_class_coverage_pos": 0.8,
+  "predict_rate": 0.5454545454545455,
+  "review_rate": 0.45454545454545453,
+  "abstain_rate": 0.0,
+  "auto_accuracy": 0.7054180673605015,
+  "study_level": {
+   "REVIEW": 1.0
+  }
+ },
+ "AURC_MSP": 0.09389245767210824,
+ "EAURC_MSP": 0.08466455117543478,
+ "AURC_evidence": 0.09389245767210824,
+ "EAURC_evidence": 0.08466455117543478,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness rrr 1.3 min
+DONE iu_rrr2_l1.0 7 70.2 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[scan] /kaggle/input/datasets/raddar/chest-xrays-indiana-university
+  file types: {'.png': 7470, '.csv': 2}
+[IU] frontal 3818/7466 images; matched to files: 3818
+[IU] positives per label: {'Atelectasis': 308, 'Cardiomegaly': 331, 'Pleural Effusion': 144, 'Lung Opacity': 526, 'Consolidation': 28, 'Edema': 93, 'Pneumonia': 39, 'Pneumothorax': 28, 'Nodule': 106, 'Mass': 17, 'Calcified Granuloma': 409, 'Emphysema': 110, 'Fracture': 88, 'Hernia': 48, 'Support Devices': 490}
+[IU] labels kept (>= 40 positives): ['Atelectasis', 'Cardiomegaly', 'Pleural Effusion', 'Lung Opacity', 'Edema', 'Nodule', 'Calcified Granuloma', 'Emphysema', 'Fracture', 'Hernia', 'Support Devices']
+{'train': 2295, 'test': 758, 'calib': 463, 'val': 302}
+rrr {"epoch": 0, "val_macro_auroc": 0.6446, "sec": 29.4498, "cls": 0.4714}
+rrr {"epoch": 1, "val_macro_auroc": 0.7264, "sec": 180.5683, "cls": 0.2117, "rrr": 0.1963}
+rrr {"epoch": 2, "val_macro_auroc": 0.7482, "sec": 175.9321, "cls": 0.1952, "rrr": 0.1271}
+rrr {"epoch": 3, "val_macro_auroc": 0.7913, "sec": 176.205, "cls": 0.1833, "rrr": 0.153}
+rrr {"epoch": 4, "val_macro_auroc": 0.7881, "sec": 176.245, "cls": 0.1688, "rrr": 0.1293}
+rrr {"epoch": 5, "val_macro_auroc": 0.7776, "sec": 176.166, "cls": 0.1583, "rrr": 0.1234}
+rrr {"epoch": 6, "val_macro_auroc": 0.7858, "sec": 176.2952, "cls": 0.1476, "rrr": 0.1326}
+rrr {"epoch": 7, "val_macro_auroc": 0.7855, "sec": 175.8755, "cls": 0.137, "rrr": 0.0995}
+rrr {"epoch": 8, "val_macro_auroc": 0.8057, "sec": 175.9605, "cls": 0.123, "rrr": 0.1114}
+rrr {"epoch": 9, "val_macro_auroc": 0.7973, "sec": 176.01, "cls": 0.1063, "rrr": 0.0926}
+rrr {"epoch": 10, "val_macro_auroc": 0.7809, "sec": 176.2798, "cls": 0.0927, "rrr": 0.1049}
+rrr {"epoch": 11, "val_macro_auroc": 0.7815, "sec": 176.1158, "cls": 0.0778, "rrr": 0.0754}
+rrr {"epoch": 12, "val_macro_auroc": 0.7696, "sec": 175.7127, "cls": 0.063, "rrr": 0.1227}
+rrr {"epoch": 13, "val_macro_auroc": 0.7726, "sec": 175.473, "cls": 0.0509, "rrr": 0.1052}
+rrr {"epoch": 14, "val_macro_auroc": 0.7589, "sec": 175.5659, "cls": 0.0423, "rrr": 0.1136}
+rrr {"epoch": 15, "val_macro_auroc": 0.7498, "sec": 175.7262, "cls": 0.0348, "rrr": 0.0821}
+rrr {"epoch": 16, "val_macro_auroc": 0.7603, "sec": 175.3694, "cls": 0.0282, "rrr": 0.0724}
+early stop
+cost {"device": "Tesla T4", "params_M": 27.830124, "train_peak_mem_MB": 7342.89794921875, "train_sec_per_epoch": 167.5853082853205, "latency_ms_batch1": 10.068456331888834, "latency_ms_per_image_batch1": 10.068456331888834, "infer_peak_mem_MB_batch1": 320.43359375, "latency_ms_batch64": 125.74610710144043, "latency_ms_per_image_batch64": 1.9647829234600067, "infer_peak_mem_MB_batch64": 977.984375, "GFLOPs_forward_per_image": 5.818474752, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 12.157297134399414, "pipeline_mc20_images_per_s_batch1": 82.24956049483428, "pipeline_mc20_ms_batch64": 126.50656700134277, "pipeline_mc20_images_per_s_batch64": 505.896488856105}
+corruptions {'clean': 0.7980273459244905, 'gauss_noise': 0.738065182552711, 'blur': 0.7683119521197667, 'low_contrast': 0.7896038134285277, 'gamma': 0.8074114348488279, 'downsample': 0.7836052645280265, 'rotation': 0.7942978913346571}
+{
+ "kind": "rrr",
+ "macro_AUROC": 0.7989762548647353,
+ "macro_AUROC_CI": [
+  0.7765097811695605,
+  0.8255065588790341
+ ],
+ "macro_AUPRC": 0.2964124812163705,
+ "macro_F1": 0.2666399620302038,
+ "calibration_raw": {
+  "ECE": 0.03232808982570088,
+  "aECE": 0.030628811455835417,
+  "Brier": 0.050780609250068665,
+  "NLL": 0.19435682892799377
+ },
+ "calibration_scaled": {
+  "ECE": 0.023829336598341952,
+  "aECE": 0.02562003856982338,
+  "Brier": 0.04986443223101364,
+  "NLL": 0.18101881571375325
+ },
+ "ECE_CI": [
+  0.025595583113474017,
+  0.0337237475917231
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.8845004488698407,
+  "min_class_coverage_pos": 0.6875,
+  "predict_rate": 0.5548093067881986,
+  "review_rate": 0.4451906932118014,
+  "abstain_rate": 0.0,
+  "auto_accuracy": 0.7458079035459785,
+  "study_level": {
+   "REVIEW": 1.0
+  }
+ },
+ "AURC_MSP": 0.16161842465623943,
+ "EAURC_MSP": 0.14228692520311165,
+ "AURC_evidence": 0.16161842465623943,
+ "EAURC_evidence": 0.14228692520311165,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness rrr 1.4 min
+DONE iu_rrr2_l0.1 42 49.9 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[scan] /kaggle/input/datasets/raddar/chest-xrays-indiana-university
+  file types: {'.png': 7470, '.csv': 2}
+[IU] frontal 3818/7466 images; matched to files: 3818
+[IU] positives per label: {'Atelectasis': 308, 'Cardiomegaly': 331, 'Pleural Effusion': 144, 'Lung Opacity': 526, 'Consolidation': 28, 'Edema': 93, 'Pneumonia': 39, 'Pneumothorax': 28, 'Nodule': 106, 'Mass': 17, 'Calcified Granuloma': 409, 'Emphysema': 110, 'Fracture': 88, 'Hernia': 48, 'Support Devices': 490}
+[IU] labels kept (>= 40 positives): ['Atelectasis', 'Cardiomegaly', 'Pleural Effusion', 'Lung Opacity', 'Edema', 'Nodule', 'Calcified Granuloma', 'Emphysema', 'Fracture', 'Hernia', 'Support Devices']
+{'train': 2295, 'test': 758, 'calib': 463, 'val': 302}
+rrr {"epoch": 0, "val_macro_auroc": 0.5822, "sec": 30.1306, "cls": 0.4372}
+rrr {"epoch": 1, "val_macro_auroc": 0.7499, "sec": 181.2515, "cls": 0.2116, "rrr": 0.2052}
+rrr {"epoch": 2, "val_macro_auroc": 0.7585, "sec": 175.8214, "cls": 0.1923, "rrr": 0.1645}
+rrr {"epoch": 3, "val_macro_auroc": 0.7741, "sec": 175.9746, "cls": 0.1824, "rrr": 0.1717}
+rrr {"epoch": 4, "val_macro_auroc": 0.7941, "sec": 175.8399, "cls": 0.1697, "rrr": 0.1301}
+rrr {"epoch": 5, "val_macro_auroc": 0.7898, "sec": 176.072, "cls": 0.1617, "rrr": 0.1189}
+rrr {"epoch": 6, "val_macro_auroc": 0.7865, "sec": 175.911, "cls": 0.1495, "rrr": 0.1302}
+rrr {"epoch": 7, "val_macro_auroc": 0.7874, "sec": 175.5908, "cls": 0.1404, "rrr": 0.0879}
+rrr {"epoch": 8, "val_macro_auroc": 0.7804, "sec": 175.6006, "cls": 0.1288, "rrr": 0.1408}
+rrr {"epoch": 9, "val_macro_auroc": 0.7771, "sec": 175.3671, "cls": 0.1131, "rrr": 0.1318}
+rrr {"epoch": 10, "val_macro_auroc": 0.7727, "sec": 175.6658, "cls": 0.1027, "rrr": 0.1335}
+rrr {"epoch": 11, "val_macro_auroc": 0.7776, "sec": 175.6741, "cls": 0.0886, "rrr": 0.1114}
+rrr {"epoch": 12, "val_macro_auroc": 0.7801, "sec": 175.4534, "cls": 0.0748, "rrr": 0.1056}
+early stop
+cost {"device": "Tesla T4", "params_M": 27.830124, "train_peak_mem_MB": 7342.89794921875, "train_sec_per_epoch": 164.95021722866937, "latency_ms_batch1": 9.495210647583008, "latency_ms_per_image_batch1": 9.495210647583008, "infer_peak_mem_MB_batch1": 320.43359375, "latency_ms_batch64": 125.4659652709961, "latency_ms_per_image_batch64": 1.960405707359314, "infer_peak_mem_MB_batch64": 977.984375, "GFLOPs_forward_per_image": 5.818474752, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 12.354910373687744, "pipeline_mc20_images_per_s_batch1": 80.93791639530116, "pipeline_mc20_ms_batch64": 126.27115249633789, "pipeline_mc20_images_per_s_batch64": 506.837926558991}
+corruptions {'clean': 0.7864971991122041, 'gauss_noise': 0.764847771856322, 'blur': 0.75994154190624, 'low_contrast': 0.7835707770757122, 'gamma': 0.7901107388503998, 'downsample': 0.7789077398288741, 'rotation': 0.7839228921594362}
+{
+ "kind": "rrr",
+ "macro_AUROC": 0.7858416841780091,
+ "macro_AUROC_CI": [
+  0.7614466174621413,
+  0.8125238742215286
+ ],
+ "macro_AUPRC": 0.280952744260676,
+ "macro_F1": 0.2828669185524309,
+ "calibration_raw": {
+  "ECE": 0.023467913420172126,
+  "aECE": 0.02532689748054898,
+  "Brier": 0.0495138056576252,
+  "NLL": 0.1860196590423584
+ },
+ "calibration_scaled": {
+  "ECE": 0.01937863828654287,
+  "aECE": 0.021911688063473937,
+  "Brier": 0.04891963373183017,
+  "NLL": 0.17993700741270893
+ },
+ "ECE_CI": [
+  0.020209047375685827,
+  0.028888023095416503
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.9018754467533132,
+  "min_class_coverage_pos": 0.8,
+  "predict_rate": 0.5494123290957065,
+  "review_rate": 0.4505876709042936,
+  "abstain_rate": 0.0,
+  "auto_accuracy": 0.7195806278946887,
+  "study_level": {
+   "REVIEW": 0.9986807387862797,
+   "PREDICT": 0.0013192612137203166
+  }
+ },
+ "AURC_MSP": 0.1270247680160802,
+ "EAURC_MSP": 0.11242745280610311,
+ "AURC_evidence": 0.1270247680160802,
+ "EAURC_evidence": 0.11242745280610311,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness rrr 1.3 min
+DONE iu_rrr2_l0.1 7 38.1 min
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[scan] /kaggle/input/datasets/raddar/chest-xrays-indiana-university
+  file types: {'.png': 7470, '.csv': 2}
+[IU] frontal 3818/7466 images; matched to files: 3818
+[IU] positives per label: {'Atelectasis': 308, 'Cardiomegaly': 331, 'Pleural Effusion': 144, 'Lung Opacity': 526, 'Consolidation': 28, 'Edema': 93, 'Pneumonia': 39, 'Pneumothorax': 28, 'Nodule': 106, 'Mass': 17, 'Calcified Granuloma': 409, 'Emphysema': 110, 'Fracture': 88, 'Hernia': 48, 'Support Devices': 490}
+[IU] labels kept (>= 40 positives): ['Atelectasis', 'Cardiomegaly', 'Pleural Effusion', 'Lung Opacity', 'Edema', 'Nodule', 'Calcified Granuloma', 'Emphysema', 'Fracture', 'Hernia', 'Support Devices']
+{'train': 2295, 'test': 758, 'calib': 463, 'val': 302}
+rrr {"epoch": 0, "val_macro_auroc": 0.6449, "sec": 29.2301, "cls": 0.4714}
+rrr {"epoch": 1, "val_macro_auroc": 0.7273, "sec": 179.8997, "cls": 0.2111, "rrr": 0.2401}
+rrr {"epoch": 2, "val_macro_auroc": 0.7556, "sec": 174.9935, "cls": 0.1965, "rrr": 0.2025}
+rrr {"epoch": 3, "val_macro_auroc": 0.7901, "sec": 175.305, "cls": 0.1868, "rrr": 0.2201}
+rrr {"epoch": 4, "val_macro_auroc": 0.7916, "sec": 175.1589, "cls": 0.1726, "rrr": 0.1948}
+rrr {"epoch": 5, "val_macro_auroc": 0.7989, "sec": 175.2089, "cls": 0.1598, "rrr": 0.1944}
+rrr {"epoch": 6, "val_macro_auroc": 0.8114, "sec": 175.1426, "cls": 0.1476, "rrr": 0.2052}
+rrr {"epoch": 7, "val_macro_auroc": 0.8072, "sec": 175.9402, "cls": 0.1345, "rrr": 0.1768}
+rrr {"epoch": 8, "val_macro_auroc": 0.8132, "sec": 175.4378, "cls": 0.1203, "rrr": 0.1933}
+rrr {"epoch": 9, "val_macro_auroc": 0.8184, "sec": 175.2124, "cls": 0.1009, "rrr": 0.1696}
+rrr {"epoch": 10, "val_macro_auroc": 0.8073, "sec": 175.2812, "cls": 0.0876, "rrr": 0.1924}
+rrr {"epoch": 11, "val_macro_auroc": 0.8043, "sec": 175.0843, "cls": 0.0743, "rrr": 0.1447}
+rrr {"epoch": 12, "val_macro_auroc": 0.8127, "sec": 175.211, "cls": 0.0616, "rrr": 0.2195}
+rrr {"epoch": 13, "val_macro_auroc": 0.8143, "sec": 175.1805, "cls": 0.0496, "rrr": 0.1854}
+rrr {"epoch": 14, "val_macro_auroc": 0.8135, "sec": 175.0838, "cls": 0.0388, "rrr": 0.2073}
+rrr {"epoch": 15, "val_macro_auroc": 0.8015, "sec": 174.9207, "cls": 0.033, "rrr": 0.1552}
+rrr {"epoch": 16, "val_macro_auroc": 0.804, "sec": 174.8569, "cls": 0.024, "rrr": 0.1326}
+rrr {"epoch": 17, "val_macro_auroc": 0.8034, "sec": 175.0154, "cls": 0.0211, "rrr": 0.1506}
+early stop
+cost {"device": "Tesla T4", "params_M": 27.830124, "train_peak_mem_MB": 7342.89794921875, "train_sec_per_epoch": 167.3423868285285, "latency_ms_batch1": 9.40103530883789, "latency_ms_per_image_batch1": 9.40103530883789, "infer_peak_mem_MB_batch1": 320.43359375, "latency_ms_batch64": 126.34141445159914, "latency_ms_per_image_batch64": 1.9740846008062365, "infer_peak_mem_MB_batch64": 977.984375, "GFLOPs_forward_per_image": 5.818474752, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 12.088572978973389, "pipeline_mc20_images_per_s_batch1": 82.71842668886005, "pipeline_mc20_ms_batch64": 126.36537551879884, "pipeline_mc20_images_per_s_batch64": 506.46288064601333}
+corruptions {'clean': 0.791346369056615, 'gauss_noise': 0.7288235852992433, 'blur': 0.7556493242074, 'low_contrast': 0.7887825935143098, 'gamma': 0.7920726819869138, 'downsample': 0.7815518382827384, 'rotation': 0.7850809881414867}
+{
+ "kind": "rrr",
+ "macro_AUROC": 0.7911873484240506,
+ "macro_AUROC_CI": [
+  0.7691354815299472,
+  0.8160702955935802
+ ],
+ "macro_AUPRC": 0.3042846556741444,
+ "macro_F1": 0.2857010630810398,
+ "calibration_raw": {
+  "ECE": 0.034826289694124074,
+  "aECE": 0.03464443211071746,
+  "Brier": 0.05204087495803833,
+  "NLL": 0.20106668770313263
+ },
+ "calibration_scaled": {
+  "ECE": 0.029506775145038674,
+  "aECE": 0.03221496247436491,
+  "Brier": 0.051096933545579516,
+  "NLL": 0.18429269320669472
+ },
+ "ECE_CI": [
+  0.029886412113995415,
+  0.03804105418859191
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.9320833052513012,
+  "min_class_coverage_pos": 0.8333333333333334,
+  "predict_rate": 0.5251858958982969,
+  "review_rate": 0.474814104101703,
+  "abstain_rate": 0.0,
+  "auto_accuracy": 0.7153545232644346,
+  "study_level": {
+   "REVIEW": 1.0
+  }
+ },
+ "AURC_MSP": 0.158693562019631,
+ "EAURC_MSP": 0.1421151188926003,
+ "AURC_evidence": 0.158693562019631,
+ "EAURC_evidence": 0.1421151188926003,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness rrr 1.3 min
+DONE iu_rrr2_l0.01 42 52.6 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[scan] /kaggle/input/datasets/raddar/chest-xrays-indiana-university
+  file types: {'.png': 7470, '.csv': 2}
+[IU] frontal 3818/7466 images; matched to files: 3818
+[IU] positives per label: {'Atelectasis': 308, 'Cardiomegaly': 331, 'Pleural Effusion': 144, 'Lung Opacity': 526, 'Consolidation': 28, 'Edema': 93, 'Pneumonia': 39, 'Pneumothorax': 28, 'Nodule': 106, 'Mass': 17, 'Calcified Granuloma': 409, 'Emphysema': 110, 'Fracture': 88, 'Hernia': 48, 'Support Devices': 490}
+[IU] labels kept (>= 40 positives): ['Atelectasis', 'Cardiomegaly', 'Pleural Effusion', 'Lung Opacity', 'Edema', 'Nodule', 'Calcified Granuloma', 'Emphysema', 'Fracture', 'Hernia', 'Support Devices']
+{'train': 2295, 'test': 758, 'calib': 463, 'val': 302}
+rrr {"epoch": 0, "val_macro_auroc": 0.6817, "sec": 29.202, "cls": 0.4194}
+rrr {"epoch": 1, "val_macro_auroc": 0.7261, "sec": 180.0972, "cls": 0.2087, "rrr": 0.2227}
+rrr {"epoch": 2, "val_macro_auroc": 0.7002, "sec": 175.5333, "cls": 0.1929, "rrr": 0.2202}
+rrr {"epoch": 3, "val_macro_auroc": 0.801, "sec": 175.3388, "cls": 0.1828, "rrr": 0.1662}
+rrr {"epoch": 4, "val_macro_auroc": 0.7931, "sec": 175.5655, "cls": 0.1781, "rrr": 0.1721}
+rrr {"epoch": 5, "val_macro_auroc": 0.7945, "sec": 176.25, "cls": 0.1657, "rrr": 0.248}
+rrr {"epoch": 6, "val_macro_auroc": 0.8032, "sec": 176.2989, "cls": 0.1546, "rrr": 0.1649}
+rrr {"epoch": 7, "val_macro_auroc": 0.7988, "sec": 175.75, "cls": 0.1398, "rrr": 0.194}
+rrr {"epoch": 8, "val_macro_auroc": 0.7958, "sec": 175.8029, "cls": 0.1249, "rrr": 0.1564}
+rrr {"epoch": 9, "val_macro_auroc": 0.7982, "sec": 175.7882, "cls": 0.1078, "rrr": 0.1891}
+rrr {"epoch": 10, "val_macro_auroc": 0.7988, "sec": 176.1049, "cls": 0.096, "rrr": 0.1728}
+rrr {"epoch": 11, "val_macro_auroc": 0.794, "sec": 175.5647, "cls": 0.0764, "rrr": 0.1368}
+rrr {"epoch": 12, "val_macro_auroc": 0.7894, "sec": 175.9767, "cls": 0.0645, "rrr": 0.2002}
+rrr {"epoch": 13, "val_macro_auroc": 0.7901, "sec": 175.8747, "cls": 0.051, "rrr": 0.1594}
+rrr {"epoch": 14, "val_macro_auroc": 0.7865, "sec": 176.1014, "cls": 0.0421, "rrr": 0.1822}
+early stop
+cost {"device": "Tesla T4", "params_M": 27.830124, "train_peak_mem_MB": 7333.02294921875, "train_sec_per_epoch": 166.34995503425597, "latency_ms_batch1": 9.988220532735188, "latency_ms_per_image_batch1": 9.988220532735188, "infer_peak_mem_MB_batch1": 320.55859375, "latency_ms_batch64": 128.05659770965576, "latency_ms_per_image_batch64": 2.0008843392133713, "infer_peak_mem_MB_batch64": 975.859375, "GFLOPs_forward_per_image": 5.818474752, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 12.276625633239746, "pipeline_mc20_images_per_s_batch1": 81.4541838859025, "pipeline_mc20_ms_batch64": 128.26261520385742, "pipeline_mc20_images_per_s_batch64": 498.97217872592273}
+corruptions {'clean': 0.7922474475317975, 'gauss_noise': 0.7482822758133857, 'blur': 0.7686015970060456, 'low_contrast': 0.7853651062538218, 'gamma': 0.7954481215543537, 'downsample': 0.7777449501021412, 'rotation': 0.7924741102072622}
+{
+ "kind": "rrr",
+ "macro_AUROC": 0.7888772836258252,
+ "macro_AUROC_CI": [
+  0.7633982791324833,
+  0.8200226079434637
+ ],
+ "macro_AUPRC": 0.28529892023042813,
+ "macro_F1": 0.27427616007585237,
+ "calibration_raw": {
+  "ECE": 0.031953252877094676,
+  "aECE": 0.03329697068856443,
+  "Brier": 0.05093618854880333,
+  "NLL": 0.18793635070323944
+ },
+ "calibration_scaled": {
+  "ECE": 0.022659301010404535,
+  "aECE": 0.027628109246365388,
+  "Brier": 0.05024963335424946,
+  "NLL": 0.1817087603882884
+ },
+ "ECE_CI": [
+  0.024502597801953793,
+  0.03199919969182041
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.9415029705533194,
+  "min_class_coverage_pos": 0.8666666666666667,
+  "predict_rate": 0.4794914847685296,
+  "review_rate": 0.5205085152314705,
+  "abstain_rate": 0.0,
+  "auto_accuracy": 0.6853457971654184,
+  "study_level": {
+   "REVIEW": 1.0
+  }
+ },
+ "AURC_MSP": 0.12362177205962675,
+ "EAURC_MSP": 0.10640074805155998,
+ "AURC_evidence": 0.12362177205962675,
+ "EAURC_evidence": 0.10640074805155998,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness rrr 1.3 min
+DONE iu_rrr2_l0.01 123 43.9 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[scan] /kaggle/input/datasets/raddar/chest-xrays-indiana-university
+  file types: {'.png': 7470, '.csv': 2}
+[IU] frontal 3818/7466 images; matched to files: 3818
+[IU] positives per label: {'Atelectasis': 308, 'Cardiomegaly': 331, 'Pleural Effusion': 144, 'Lung Opacity': 526, 'Consolidation': 28, 'Edema': 93, 'Pneumonia': 39, 'Pneumothorax': 28, 'Nodule': 106, 'Mass': 17, 'Calcified Granuloma': 409, 'Emphysema': 110, 'Fracture': 88, 'Hernia': 48, 'Support Devices': 490}
+[IU] labels kept (>= 40 positives): ['Atelectasis', 'Cardiomegaly', 'Pleural Effusion', 'Lung Opacity', 'Edema', 'Nodule', 'Calcified Granuloma', 'Emphysema', 'Fracture', 'Hernia', 'Support Devices']
+{'train': 2295, 'test': 758, 'calib': 463, 'val': 302}
+rrr {"epoch": 0, "val_macro_auroc": 0.5826, "sec": 29.4137, "cls": 0.4372}
+rrr {"epoch": 1, "val_macro_auroc": 0.7068, "sec": 180.6401, "cls": 0.2127, "rrr": 0.2615}
+rrr {"epoch": 2, "val_macro_auroc": 0.7682, "sec": 175.689, "cls": 0.1956, "rrr": 0.2351}
+rrr {"epoch": 3, "val_macro_auroc": 0.7793, "sec": 175.7874, "cls": 0.1853, "rrr": 0.2507}
+rrr {"epoch": 4, "val_macro_auroc": 0.7753, "sec": 175.7482, "cls": 0.1705, "rrr": 0.2138}
+rrr {"epoch": 5, "val_macro_auroc": 0.7904, "sec": 175.835, "cls": 0.1625, "rrr": 0.2208}
+rrr {"epoch": 6, "val_macro_auroc": 0.7765, "sec": 176.0534, "cls": 0.1493, "rrr": 0.2418}
+rrr {"epoch": 7, "val_macro_auroc": 0.791, "sec": 176.12, "cls": 0.1374, "rrr": 0.1681}
+rrr {"epoch": 8, "val_macro_auroc": 0.7937, "sec": 177.2743, "cls": 0.1225, "rrr": 0.2455}
+rrr {"epoch": 9, "val_macro_auroc": 0.7929, "sec": 176.3589, "cls": 0.1062, "rrr": 0.231}
+rrr {"epoch": 10, "val_macro_auroc": 0.7911, "sec": 176.5377, "cls": 0.0921, "rrr": 0.26}
+rrr {"epoch": 11, "val_macro_auroc": 0.7991, "sec": 176.2365, "cls": 0.0774, "rrr": 0.2113}
+rrr {"epoch": 12, "val_macro_auroc": 0.7975, "sec": 176.0128, "cls": 0.0628, "rrr": 0.1954}
+rrr {"epoch": 13, "val_macro_auroc": 0.7866, "sec": 175.9651, "cls": 0.052, "rrr": 0.1847}
+rrr {"epoch": 14, "val_macro_auroc": 0.7776, "sec": 176.1751, "cls": 0.0431, "rrr": 0.1998}
+rrr {"epoch": 15, "val_macro_auroc": 0.7861, "sec": 175.9867, "cls": 0.036, "rrr": 0.1944}
+rrr {"epoch": 16, "val_macro_auroc": 0.7848, "sec": 176.0015, "cls": 0.0284, "rrr": 0.2239}
+rrr {"epoch": 17, "val_macro_auroc": 0.7831, "sec": 176.2867, "cls": 0.0239, "rrr": 0.2304}
+rrr {"epoch": 18, "val_macro_auroc": 0.7783, "sec": 175.8389, "cls": 0.0188, "rrr": 0.2328}
+rrr {"epoch": 19, "val_macro_auroc": 0.7742, "sec": 176.3254, "cls": 0.0139, "rrr": 0.2643}
+early stop
+cost {"device": "Tesla T4", "params_M": 27.830124, "train_peak_mem_MB": 7342.89794921875, "train_sec_per_epoch": 169.01432286500932, "latency_ms_batch1": 10.470422108968098, "latency_ms_per_image_batch1": 10.470422108968098, "infer_peak_mem_MB_batch1": 320.43359375, "latency_ms_batch64": 125.87192058563232, "latency_ms_per_image_batch64": 1.966748759150505, "infer_peak_mem_MB_batch64": 977.984375, "GFLOPs_forward_per_image": 5.818474752, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 13.268601894378662, "pipeline_mc20_images_per_s_batch1": 75.3616251345325, "pipeline_mc20_ms_batch64": 126.0223388671875, "pipeline_mc20_images_per_s_batch64": 507.83993728134925}
+corruptions {'clean': 0.7768741086407207, 'gauss_noise': 0.7362869377119026, 'blur': 0.7224631746326089, 'low_contrast': 0.7648927979805759, 'gamma': 0.7829524356089393, 'downsample': 0.7498473627803256, 'rotation': 0.7702688742338627}
+{
+ "kind": "rrr",
+ "macro_AUROC": 0.7759198227447996,
+ "macro_AUROC_CI": [
+  0.7504341556669148,
+  0.8065293513208502
+ ],
+ "macro_AUPRC": 0.28340228796286737,
+ "macro_F1": 0.2884035320437,
+ "calibration_raw": {
+  "ECE": 0.044457268917923724,
+  "aECE": 0.04323834993619291,
+  "Brier": 0.055933788418769836,
+  "NLL": 0.22352619469165802
+ },
+ "calibration_scaled": {
+  "ECE": 0.03263404224817859,
+  "aECE": 0.034636297430077345,
+  "Brier": 0.05388512786011805,
+  "NLL": 0.1935740116282913
+ },
+ "ECE_CI": [
+  0.0333993360769097,
+  0.04135997230208499
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.9136695585349623,
+  "min_class_coverage_pos": 0.7333333333333333,
+  "predict_rate": 0.48416886543535625,
+  "review_rate": 0.5158311345646438,
+  "abstain_rate": 0.0,
+  "auto_accuracy": 0.6255057916568535,
+  "study_level": {
+   "REVIEW": 1.0
+  }
+ },
+ "AURC_MSP": 0.1341302751102586,
+ "EAURC_MSP": 0.12156688816216969,
+ "AURC_evidence": 0.1341302751102586,
+ "EAURC_evidence": 0.12156688816216969,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness rrr 1.3 min
+DONE iu_rrr2_l0.001 7 58.8 min
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
