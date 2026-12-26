@@ -25,7 +25,7 @@ import os
 VIN = Path(sys.argv[4]) if len(sys.argv) > 4 else None
 IU_SEEDS, ALPHA = [42, 7, 123, 2024, 31337], 0.1
 CB_SEEDS = [int(v) for v in os.environ.get("CELEBA_SEEDS", "42,7,123,2024,31337").split(",")]
-VIN_SEEDS = [42, 7, 123]
+VIN_SEEDS = [int(v) for v in os.environ.get("VINDR_SEEDS", "42,7,123").split(",")]
 plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 8, "axes.linewidth": 0.6, "axes.edgecolor": "#444444",
                      "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.color": "#333333", "ytick.color": "#333333",
                      "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none", "mathtext.fontset": "stix"})

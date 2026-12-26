@@ -3,12 +3,12 @@ trace-moe-mlj-celeba-rev). Usage: python analysis/mlj_revision_merge.py <cxr_rev
   <cxr_rev_root>/trace_moe_vindr/vindr_{pair,nocf}_seed*/...   VinDr-CXR runs (3 seeds)
   <cxr_rev_root>/trace_moe_iu/analysis_xai_seeds/              IU-CXR perturbation suite on the five retrained seeds
   <celeba_rev_root>/trace_moe/celeba_*_seed{2024,31337}/        extra CelebA seeds (with prior / matched-donor controls)
-Writes results/mlj_revision/{vindr_*,iu_xai_allseeds*,cost_table,mask_controls}.csv"""
-import sys, json, glob, numpy as np, pandas as pd
+Writes results/mlj_revision/ (or $MERGE_OUT; VinDr seeds from $MERGE_SEEDS) {vindr_*,iu_xai_allseeds*,cost_table,mask_controls}.csv"""
+import os, sys, json, glob, numpy as np, pandas as pd
 from pathlib import Path
 from scipy import stats
 from scipy.stats import rankdata
-CX, CB = Path(sys.argv[1]), Path(sys.argv[2]); OUT = Path("results/mlj_revision"); OUT.mkdir(parents=True, exist_ok=True)
+CX, CB = Path(sys.argv[1]), Path(sys.argv[2]); OUT = Path(os.environ.get("MERGE_OUT", "results/mlj_revision")); OUT.mkdir(parents=True, exist_ok=True)
 sig = lambda z: 1 / (1 + np.exp(-z)); rng = np.random.default_rng(0); B = 1000
 
 def auc(y, p):
@@ -33,7 +33,7 @@ def faith(G, D, pos):
                 within=stats.spearmanr(gc.ravel(), dc.ravel())[0], top_agree=float((top == d.argmax(1)).mean())), top, ii
 
 # ======================= VinDr-CXR =======================
-V = CX / "trace_moe_vindr"; seeds = [42, 7, 123]
+V = CX / "trace_moe_vindr"; seeds = [int(x) for x in os.environ.get("MERGE_SEEDS", "42,7,123").split(",")]
 if V.exists():
     info = json.load(open(V / "data_info.json")); labels = info["labels"]
     R = {}

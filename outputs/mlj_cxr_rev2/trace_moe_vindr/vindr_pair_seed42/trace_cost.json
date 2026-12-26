@@ -1,0 +1,18 @@
+{
+ "device": "Tesla T4",
+ "params_M": 29.379083,
+ "train_peak_mem_MB": 7988.85693359375,
+ "train_sec_per_epoch": 163.53038230964117,
+ "latency_ms_batch1": 12.969867388407389,
+ "latency_ms_per_image_batch1": 12.969867388407389,
+ "infer_peak_mem_MB_batch1": 335.01220703125,
+ "latency_ms_batch64": 130.18646240234375,
+ "latency_ms_per_image_batch64": 2.034163475036621,
+ "infer_peak_mem_MB_batch64": 993.06298828125,
+ "GFLOPs_forward_per_image": 5.826951584,
+ "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256",
+ "pipeline_mc20_ms_batch1": 52.169060707092285,
+ "pipeline_mc20_images_per_s_batch1": 19.16837055066911,
+ "pipeline_mc20_ms_batch64": 140.25444984436035,
+ "pipeline_mc20_images_per_s_batch64": 456.3107153918569
+}
