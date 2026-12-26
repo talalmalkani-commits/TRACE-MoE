@@ -640,7 +640,10 @@ def rrr_losses(model, x, y, m, meta, cfg, epoch):
     of the log-likelihood of one random label per batch that falls outside that label's allowed regions.
     The classification loss uses the whole batch in mixed precision; the gradient penalty (double backward) is computed in
     float32 on the first 12 images of the batch, because in float16 the second-order gradients overflowed and the
-    gradient scaler then skipped every optimiser step (first IU run of this comparator, AUROC 0.57-0.73, not reported)."""
+    gradient scaler then skipped every optimiser step (first IU run of this comparator, AUROC 0.57-0.73, not reported).
+    The denominator is not detached: with a detached denominator the penalty could be lowered by shrinking every input
+    gradient, the classifier became constant (validation AUROC 0.50 from the first penalised epoch) and those runs are not
+    reported."""
     xa = gpu_aug(x)
     o = model(xa, meta); z = o["logits"].float()
     l = masked_bce(z, y, m); parts = {"cls": float(l)}
@@ -652,7 +655,7 @@ def rrr_losses(model, x, y, m, meta, cfg, epoch):
             ll = -(F.binary_cross_entropy_with_logits(zs[:, c], y[:n, c], reduction="none") * m[:n, c]).sum()
             g, = torch.autograd.grad(ll, xs, create_graph=True)
             A = allowed_masks(model._R0, x.size(-1), x.device)[c]
-            out_e = ((g * (1 - A)) ** 2).sum((1, 2, 3)); tot = (g ** 2).sum((1, 2, 3)).detach().clamp_min(1e-20)
+            out_e = ((g * (1 - A)) ** 2).sum((1, 2, 3)); tot = (g ** 2).sum((1, 2, 3)).clamp_min(1e-12)   # not detached: a scale-invariant share (v2)
             pen = (out_e / tot).mean()
         l = l + cfg.RRR_LAMBDA * pen; parts["rrr"] = float(pen)
     return l, parts
@@ -2079,7 +2082,7 @@ def driver():
     if RUN_SET == "B":
         env["TRACE_EXTERNAL"] = "vindr"
     env["TRACE_DEADLINE"] = str(time.time() + float(os.environ.get("CLAIM_HOURS", "8.5")) * 3600)
-    for dset in (["vindr"] if RUN_SET == "A" else ["iu"]):
+    for dset in (["vindr"] if RUN_SET in ("A", "E") else ["iu"]):
         if RUN_SET == "C":
             CFG.EXTERNAL = None
         r = subprocess.run([sys.executable, "/kaggle/working/trace_run.py", "prep"], capture_output=True, text=True,
@@ -2107,6 +2110,14 @@ def driver():
             plan += [VP(s)] + comp(VC, s) + [VN(s), VC("densenet", s, kinds=["baseline"], backbone="densenet"),
                      VC("vit", s, kinds=["baseline"], backbone="vit"), VC("plain_moe", s, kinds=["plain_moe"])]
         plan += [VP(2024), VN(2024), VP(31337), VN(31337)]
+    elif RUN_SET == "E":   # VinDr-CXR: missing pair seed + RRR (scale-invariant penalty) weight sweep, 3 seeds
+        plan = [VP(31337)]
+        for lam in [0.1, 0.01, 0.001]:
+            plan += [VC(f"rrr2_l{lam}", s, kinds=["rrr"], rrr_lambda=lam) for s in [42, 7, 123]]
+    elif RUN_SET == "F":   # IU-CXR: RRR (scale-invariant penalty) weight sweep, 3 seeds
+        plan = []
+        for lam in [1.0, 0.1, 0.01, 0.001]:
+            plan += [IC(f"rrr2_l{lam}", s, kinds=["rrr"], rrr_lambda=lam) for s in [42, 7, 123]]
     elif RUN_SET == "D":   # IU-CXR: RRR with the float32 gradient penalty
         plan = [IC("rrr_fp32", s, kinds=["rrr"]) for s in [42, 7, 123]]
     elif RUN_SET == "C":   # IU-CXR: RRR weight chosen on validation (0.1, 0.01) and the third seed of three variants
@@ -2136,7 +2147,7 @@ def driver():
         print(time.strftime("%H:%M"), "done", len([f for f in os.listdir(QDIR) if ".done" in f]), "of", len(plan), flush=True)
     for w in range(len(procs)):
         print(f"--- worker{w} tail ---\n", open(f"/kaggle/working/worker{w}.log").read()[-3000:])
-    for dset in (["vindr"] if RUN_SET == "A" else ["iu"]):
+    for dset in (["vindr"] if RUN_SET in ("A", "E") else ["iu"]):
         subprocess.run([sys.executable, "/kaggle/working/trace_run.py", "report"], env=dict(env, TRACE_DATASET=dset))
     print("FAILED:", glob.glob("/kaggle/working/failed/*"))
 
