@@ -2,7 +2,7 @@
 
 Code, per-run outputs, result tables and figures for the manuscript:
 
-**Trustworthy machine learning for chest X-ray finding classification: counterfactually faithful experts with conformal deferral** (TRACE-MoE)
+**TRACE-MoE: Explainable machine learning for chest X-ray classification**
 Saddam Hussain Khan (King Fahd University of Petroleum and Minerals). Submitted to *Machine Learning* (Springer Nature).
 
 An earlier, medically oriented version (for *Artificial Intelligence in Medicine*) is described in the second half of this file; its runs are in `outputs/trace_moe/` and are reused for IU-CXR.
