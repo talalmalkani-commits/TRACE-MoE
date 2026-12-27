@@ -2,7 +2,7 @@
 
 Code, per-run outputs, result tables and figures for the manuscript:
 
-**TRACE-MoE: Counterfactually faithful expert gating with conformal deferral for multi-label chest X-ray finding classification**
+**TRACE-MoE: Training mixture-of-experts gates to be faithful explanations for chest X-ray finding classification**
 Saddam Hussain Khan (King Fahd University of Petroleum and Minerals). Submitted to *Machine Learning* (Springer Nature).
 
 An earlier, medically oriented version (for *Artificial Intelligence in Medicine*) is described in the second half of this file; its runs are in `outputs/trace_moe/` and are reused for IU-CXR.
