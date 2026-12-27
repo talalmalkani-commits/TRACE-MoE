@@ -1,0 +1,483 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[VinDr] 15000 images; positives (>= 2 of 3 radiologists): {'Aortic enlargement': 2346, 'Atelectasis': 62, 'Calcification': 177, 'Cardiomegaly': 1817, 'Consolidation': 121, 'ILD': 152, 'Infiltration': 245, 'Lung Opacity': 547, 'Nodule/Mass': 405, 'Other lesion': 362, 'Pleural effusion': 634, 'Pleural thickening': 882, 'Pneumothorax': 58, 'Pulmonary fibrosis': 1017}
+[VinDr] kept: ['Aortic enlargement', 'Calcification', 'Cardiomegaly', 'Consolidation', 'ILD', 'Infiltration', 'Lung Opacity', 'Nodule/Mass', 'Other lesion', 'Pleural effusion', 'Pleural thickening', 'Pulmonary fibrosis']
+{'train': 9021, 'test': 2982, 'calib': 1809, 'val': 1188}
+baseline {"epoch": 0, "val_macro_auroc": 0.9104, "sec": 77.3582, "cls": 0.2103}
+baseline {"epoch": 1, "val_macro_auroc": 0.921, "sec": 59.0362, "cls": 0.1112}
+baseline {"epoch": 2, "val_macro_auroc": 0.9439, "sec": 59.3891, "cls": 0.0893}
+baseline {"epoch": 3, "val_macro_auroc": 0.9538, "sec": 59.1942, "cls": 0.0769}
+baseline {"epoch": 4, "val_macro_auroc": 0.9611, "sec": 59.2438, "cls": 0.0684}
+baseline {"epoch": 5, "val_macro_auroc": 0.9577, "sec": 59.1999, "cls": 0.0569}
+baseline {"epoch": 6, "val_macro_auroc": 0.9583, "sec": 59.178, "cls": 0.0467}
+baseline {"epoch": 7, "val_macro_auroc": 0.9617, "sec": 59.1272, "cls": 0.0357}
+baseline {"epoch": 8, "val_macro_auroc": 0.9598, "sec": 59.1174, "cls": 0.026}
+baseline {"epoch": 9, "val_macro_auroc": 0.962, "sec": 59.1602, "cls": 0.0182}
+baseline {"epoch": 10, "val_macro_auroc": 0.9619, "sec": 59.0882, "cls": 0.0131}
+baseline {"epoch": 11, "val_macro_auroc": 0.962, "sec": 59.0407, "cls": 0.0101}
+baseline {"epoch": 12, "val_macro_auroc": 0.9626, "sec": 59.0026, "cls": 0.0082}
+baseline {"epoch": 13, "val_macro_auroc": 0.9627, "sec": 58.9461, "cls": 0.0075}
+baseline {"epoch": 14, "val_macro_auroc": 0.9626, "sec": 58.9609, "cls": 0.0071}
+cost {"device": "Tesla T4", "params_M": 27.830893, "train_peak_mem_MB": 3040.8916015625, "train_sec_per_epoch": 60.33617353439331, "latency_ms_batch1": 10.715635617574055, "latency_ms_per_image_batch1": 10.715635617574055, "infer_peak_mem_MB_batch1": 312.064453125, "latency_ms_batch64": 126.76315307617186, "latency_ms_per_image_batch64": 1.9806742668151853, "infer_peak_mem_MB_batch64": 968.615234375, "GFLOPs_forward_per_image": 5.81847552, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 12.79066801071167, "pipeline_mc20_images_per_s_batch1": 78.17733636650846, "pipeline_mc20_ms_batch64": 127.9153347015381, "pipeline_mc20_images_per_s_batch64": 500.3242284114567}
+corruptions {'clean': 0.9530289783202646, 'gauss_noise': 0.8520783318622526, 'blur': 0.9116346872137204, 'low_contrast': 0.9507938960451107, 'gamma': 0.9482032763367844, 'downsample': 0.9372562818895575, 'rotation': 0.9556472427942547}
+{
+ "kind": "baseline",
+ "macro_AUROC": 0.9525454403985516,
+ "macro_AUROC_CI": [
+  0.9471294504765833,
+  0.9580958342506574
+ ],
+ "macro_AUPRC": 0.5456782126939761,
+ "macro_F1": 0.511350863300619,
+ "calibration_raw": {
+  "ECE": 0.020458024513174102,
+  "aECE": 0.01497601804521096,
+  "Brier": 0.024622922763228416,
+  "NLL": 0.1094026267528534
+ },
+ "calibration_scaled": {
+  "ECE": 0.009767778760980788,
+  "aECE": 0.008347169344694613,
+  "Brier": 0.022835552778812173,
+  "NLL": 0.08286237052856622
+ },
+ "ECE_CI": [
+  0.01041358028735,
+  0.013248237532651837
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.924208382036679,
+  "min_class_coverage_pos": 0.7317073170731707,
+  "predict_rate": 0.8332494969818914,
+  "review_rate": 0.14886541471048514,
+  "abstain_rate": 0.01788508830762352,
+  "auto_accuracy": 0.8310305005211974,
+  "study_level": {
+   "REVIEW": 0.8132126089872569,
+   "ABSTAIN": 0.1807511737089202,
+   "PREDICT": 0.006036217303822937
+  }
+ },
+ "AURC_MSP": 0.036843664412681235,
+ "EAURC_MSP": 0.035900485723972524,
+ "AURC_evidence": 0.036843664412681235,
+ "EAURC_evidence": 0.035900485723972524,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness baseline 2.6 min
+trace {"epoch": 0, "val_macro_auroc": 0.9064, "sec": 114.9122, "cls": 0.2018, "exp": 0.2167, "stab": 0.0126, "sh": 0.0565, "prior": 0.0, "part": 0.0014}
+trace {"epoch": 1, "val_macro_auroc": 0.9253, "sec": 166.5882, "cls": 0.119, "exp": 0.1231, "stab": 0.0072, "sh": 0.0047, "prior": 0.0, "part": 0.0074, "nec": 0.0256, "inv": 0.0854}
+trace {"epoch": 2, "val_macro_auroc": 0.9353, "sec": 166.8501, "cls": 0.0978, "exp": 0.1018, "stab": 0.0061, "sh": 0.0035, "prior": 0.0001, "part": 0.0108, "nec": 0.0126, "inv": 0.0693}
+trace {"epoch": 3, "val_macro_auroc": 0.9443, "sec": 166.7661, "cls": 0.089, "exp": 0.0937, "stab": 0.0057, "sh": 0.0029, "prior": 0.0001, "part": 0.0089, "nec": 0.0129, "inv": 0.0695}
+trace {"epoch": 4, "val_macro_auroc": 0.9467, "sec": 166.4212, "cls": 0.0815, "exp": 0.0875, "stab": 0.0054, "sh": 0.0023, "prior": 0.0002, "part": 0.0073, "nec": 0.0089, "inv": 0.0612}
+trace {"epoch": 5, "val_macro_auroc": 0.9527, "sec": 166.2888, "cls": 0.0753, "exp": 0.0809, "stab": 0.0054, "sh": 0.002, "prior": 0.0003, "part": 0.0058, "nec": 0.0093, "inv": 0.0637}
+trace {"epoch": 6, "val_macro_auroc": 0.952, "sec": 166.3833, "cls": 0.069, "exp": 0.0753, "stab": 0.0056, "sh": 0.0019, "prior": 0.0003, "part": 0.0048, "nec": 0.0078, "inv": 0.0603}
+trace {"epoch": 7, "val_macro_auroc": 0.9562, "sec": 166.0719, "cls": 0.0626, "exp": 0.069, "stab": 0.0057, "sh": 0.0017, "prior": 0.0003, "part": 0.0059, "nec": 0.0076, "inv": 0.0662}
+trace {"epoch": 8, "val_macro_auroc": 0.9605, "sec": 165.4876, "cls": 0.0574, "exp": 0.0639, "stab": 0.0058, "sh": 0.0015, "prior": 0.0003, "part": 0.0047, "nec": 0.0085, "inv": 0.0642}
+trace {"epoch": 9, "val_macro_auroc": 0.9605, "sec": 165.2875, "cls": 0.0518, "exp": 0.0584, "stab": 0.006, "sh": 0.0017, "prior": 0.0003, "part": 0.0047, "nec": 0.0082, "inv": 0.0669}
+trace {"epoch": 10, "val_macro_auroc": 0.9612, "sec": 165.3152, "cls": 0.0467, "exp": 0.0538, "stab": 0.0063, "sh": 0.0017, "prior": 0.0003, "part": 0.0053, "nec": 0.0074, "inv": 0.066}
+trace {"epoch": 11, "val_macro_auroc": 0.9629, "sec": 165.4271, "cls": 0.0427, "exp": 0.0502, "stab": 0.0067, "sh": 0.002, "prior": 0.0003, "part": 0.0055, "nec": 0.0068, "inv": 0.0655}
+trace {"epoch": 12, "val_macro_auroc": 0.9634, "sec": 165.8184, "cls": 0.0398, "exp": 0.0475, "stab": 0.0072, "sh": 0.0021, "prior": 0.0003, "part": 0.0049, "nec": 0.0062, "inv": 0.0671}
+trace {"epoch": 13, "val_macro_auroc": 0.9631, "sec": 166.1834, "cls": 0.0376, "exp": 0.0456, "stab": 0.0069, "sh": 0.0018, "prior": 0.0003, "part": 0.0049, "nec": 0.0062, "inv": 0.0646}
+trace {"epoch": 14, "val_macro_auroc": 0.9632, "sec": 166.26, "cls": 0.0371, "exp": 0.0453, "stab": 0.0072, "sh": 0.0021, "prior": 0.0003, "part": 0.005, "nec": 0.0056, "inv": 0.0657}
+cost {"device": "Tesla T4", "params_M": 29.379083, "train_peak_mem_MB": 7988.85693359375, "train_sec_per_epoch": 162.6707462946574, "latency_ms_batch1": 15.682530403137207, "latency_ms_per_image_batch1": 15.682530403137207, "infer_peak_mem_MB_batch1": 334.63720703125, "latency_ms_batch64": 128.04172039031982, "latency_ms_per_image_batch64": 2.0006518810987473, "infer_peak_mem_MB_batch64": 992.68798828125, "GFLOPs_forward_per_image": 5.826951584, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 58.73812437057495, "pipeline_mc20_images_per_s_batch1": 17.024524456976717, "pipeline_mc20_ms_batch64": 143.3981418609619, "pipeline_mc20_images_per_s_batch64": 446.3010717791428}
+           variant  macro_AUROC  macro_F1
+0             full     0.954979  0.491502
+1          no_anat     0.954672  0.490167
+2          no_asym     0.954603  0.466189
+3           no_rel     0.954403  0.489606
+4          no_stab     0.954966  0.491290
+5   no_rel+no_stab     0.954406  0.488597
+6          no_meta     0.954979  0.491502
+7     uniform_gate     0.954616  0.498302
+8    single_expert     0.950589  0.450159
+9           drop_G     0.952349  0.485733
+10         drop_RL     0.953836  0.490409
+11         drop_LL     0.955137  0.490746
+12         drop_CM     0.954721  0.491783
+corruptions {'clean': 0.9549789543642033, 'gauss_noise': 0.8420754359331287, 'blur': 0.9173711978028484, 'low_contrast': 0.9538738976207054, 'gamma': 0.954181864678679, 'downsample': 0.9415834096751164, 'rotation': 0.9567463100224861}
+{
+ "kind": "trace",
+ "macro_AUROC": 0.9549641112719441,
+ "macro_AUROC_CI": [
+  0.9484518042342784,
+  0.9611045709685818
+ ],
+ "macro_AUPRC": 0.5478409237026548,
+ "macro_F1": 0.4935415029149613,
+ "calibration_raw": {
+  "ECE": 0.010044248865401173,
+  "aECE": 0.009193995746522186,
+  "Brier": 0.022514132782816887,
+  "NLL": 0.08069074898958206
+ },
+ "calibration_scaled": {
+  "ECE": 0.008413038780657894,
+  "aECE": 0.007817228580941327,
+  "Brier": 0.022342370385197746,
+  "NLL": 0.07951161255151258
+ },
+ "ECE_CI": [
+  0.009290574388644078,
+  0.01206449862945992
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.9067764939406723,
+  "min_class_coverage_pos": 0.782608695652174,
+  "predict_rate": 0.8248938072881735,
+  "review_rate": 0.12874469036440866,
+  "abstain_rate": 0.046361502347417836,
+  "auto_accuracy": 0.8426149715191644,
+  "study_level": {
+   "REVIEW": 0.7588866532528504,
+   "ABSTAIN": 0.24077800134138164,
+   "PREDICT": 0.00033534540576794097
+  }
+ },
+ "evidence_adaptive_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.9067764939406723,
+  "min_class_coverage_pos": 0.782608695652174,
+  "predict_rate": 0.8248938072881735,
+  "review_rate": 0.12874469036440866,
+  "abstain_rate": 0.046361502347417836,
+  "auto_accuracy": 0.8426149715191644,
+  "study_level": {
+   "REVIEW": 0.7588866532528504,
+   "ABSTAIN": 0.24077800134138164,
+   "PREDICT": 0.00033534540576794097
+  }
+ },
+ "AURC_MSP": 0.0309279043878828,
+ "EAURC_MSP": 0.030003647554467355,
+ "AURC_evidence": 0.0309279043878828,
+ "EAURC_evidence": 0.030003647554467355,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0,
+ "macro_AUROC_gain_vs_baseline": 0.0024186708733925366,
+ "macro_AUROC_gain_CI": [
+  -0.0030392630902308787,
+  0.006851188052958336
+ ],
+ "n_classes_sig_holm": 1,
+ "faithfulness": {
+  "spearman_gate_vs_logit_drop": 0.8706294993932567,
+  "spearman_p": 0.0,
+  "n_pairs": 1058,
+  "top_region_agreement": 0.8062381852551985,
+  "chance": 0.3333333333333333,
+  "binomial_p": 2.294720585958477e-219
+ }
+}
+                 label  n_units  n_lateral_units  top_eq_box_region  point_hit  enrich_median  laterality_acc  side_auc
+0   Aortic enlargement      517                0              0.263      0.023          2.639             NaN       NaN
+1        Calcification       37               30              0.459      0.216          1.940           0.700     0.497
+2         Cardiomegaly      386                0              0.212      0.565          2.050             NaN       NaN
+3        Consolidation       29               25              0.621      0.586          1.804           0.640     0.708
+4                  ILD       28                3              0.143      0.893          1.632           0.333       NaN
+5         Infiltration       46               27              0.652      0.674          1.750           0.556     0.511
+6         Lung Opacity      102               80              0.539      0.529          1.724           0.562     0.462
+7          Nodule/Mass      110               85              0.609      0.336          1.698           0.600     0.584
+8         Other lesion       76               55              0.605      0.276          1.706           0.655     0.624
+9     Pleural effusion      123               86              0.634      0.268          1.173           0.640     0.561
+10  Pleural thickening      186               80              0.618      0.081          1.278           0.638     0.634
+11  Pulmonary fibrosis      200              126              0.310      0.255          0.832           0.325     0.612
+12                 ALL     1840              597              0.386      0.284          1.950           0.556     0.531
+gate response: n 571 mean drop in lesion-side gate removal -0.0016 sham 0.0033 logit drop 0.909 sham -0.088
+common faithfulness trace 2.6 min
+DONE vindr_pair 31337 68.8 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[VinDr] 15000 images; positives (>= 2 of 3 radiologists): {'Aortic enlargement': 2346, 'Atelectasis': 62, 'Calcification': 177, 'Cardiomegaly': 1817, 'Consolidation': 121, 'ILD': 152, 'Infiltration': 245, 'Lung Opacity': 547, 'Nodule/Mass': 405, 'Other lesion': 362, 'Pleural effusion': 634, 'Pleural thickening': 882, 'Pneumothorax': 58, 'Pulmonary fibrosis': 1017}
+[VinDr] kept: ['Aortic enlargement', 'Calcification', 'Cardiomegaly', 'Consolidation', 'ILD', 'Infiltration', 'Lung Opacity', 'Nodule/Mass', 'Other lesion', 'Pleural effusion', 'Pleural thickening', 'Pulmonary fibrosis']
+{'train': 9021, 'test': 2982, 'calib': 1809, 'val': 1188}
+rrr {"epoch": 0, "val_macro_auroc": 0.894, "sec": 72.7119, "cls": 0.2215}
+rrr {"epoch": 1, "val_macro_auroc": 0.9389, "sec": 704.7551, "cls": 0.104, "rrr": 0.1256}
+rrr {"epoch": 2, "val_macro_auroc": 0.9474, "sec": 702.1374, "cls": 0.0877, "rrr": 0.0705}
+rrr {"epoch": 3, "val_macro_auroc": 0.9542, "sec": 698.4288, "cls": 0.0779, "rrr": 0.0542}
+rrr {"epoch": 4, "val_macro_auroc": 0.9554, "sec": 697.811, "cls": 0.0666, "rrr": 0.0552}
+rrr {"epoch": 5, "val_macro_auroc": 0.9583, "sec": 698.446, "cls": 0.0587, "rrr": 0.0478}
+rrr {"epoch": 6, "val_macro_auroc": 0.957, "sec": 698.5674, "cls": 0.0488, "rrr": 0.0481}
+rrr {"epoch": 7, "val_macro_auroc": 0.9614, "sec": 699.9171, "cls": 0.0396, "rrr": 0.0438}
+rrr {"epoch": 8, "val_macro_auroc": 0.9594, "sec": 698.5518, "cls": 0.0308, "rrr": 0.0421}
+rrr {"epoch": 9, "val_macro_auroc": 0.96, "sec": 699.8884, "cls": 0.0243, "rrr": 0.0475}
+rrr {"epoch": 10, "val_macro_auroc": 0.9599, "sec": 699.7876, "cls": 0.0183, "rrr": 0.0421}
+rrr {"epoch": 11, "val_macro_auroc": 0.9582, "sec": 700.3863, "cls": 0.0144, "rrr": 0.0411}
+early stop
+cost {"device": "Tesla T4", "params_M": 27.830893, "train_peak_mem_MB": 7332.5361328125, "train_sec_per_epoch": 647.6157450675964, "latency_ms_batch1": 10.99240779876709, "latency_ms_per_image_batch1": 10.99240779876709, "infer_peak_mem_MB_batch1": 320.689453125, "latency_ms_batch64": 128.08005809783936, "latency_ms_per_image_batch64": 2.00125090777874, "infer_peak_mem_MB_batch64": 975.615234375, "GFLOPs_forward_per_image": 5.81847552, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 12.481307983398438, "pipeline_mc20_images_per_s_batch1": 80.1183541589663, "pipeline_mc20_ms_batch64": 128.47862243652344, "pipeline_mc20_images_per_s_batch64": 498.1305055727948}
+corruptions {'clean': 0.9543010777152934, 'gauss_noise': 0.8951573914846621, 'blur': 0.9179750067104958, 'low_contrast': 0.9499620158359496, 'gamma': 0.9513457236072869, 'downsample': 0.9363019794873967, 'rotation': 0.9534392352219271}
+{
+ "kind": "rrr",
+ "macro_AUROC": 0.9539773554340005,
+ "macro_AUROC_CI": [
+  0.945666308583915,
+  0.9604765220946763
+ ],
+ "macro_AUPRC": 0.5628286288710624,
+ "macro_F1": 0.53377298532924,
+ "calibration_raw": {
+  "ECE": 0.015898185887280498,
+  "aECE": 0.013559206931908018,
+  "Brier": 0.023264793679118156,
+  "NLL": 0.08825629949569702
+ },
+ "calibration_scaled": {
+  "ECE": 0.010197702923995603,
+  "aECE": 0.009935554830209765,
+  "Brier": 0.022476863538048657,
+  "NLL": 0.08042907356897493
+ },
+ "ECE_CI": [
+  0.010901674310736634,
+  0.013775244669390474
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.9228769675347208,
+  "min_class_coverage_pos": 0.8048780487804879,
+  "predict_rate": 0.8353733512184217,
+  "review_rate": 0.14506483344511514,
+  "abstain_rate": 0.019561815336463225,
+  "auto_accuracy": 0.8328765061782054,
+  "study_level": {
+   "REVIEW": 0.8048289738430584,
+   "ABSTAIN": 0.18443997317236754,
+   "PREDICT": 0.010731052984574111
+  }
+ },
+ "AURC_MSP": 0.02546688720697883,
+ "EAURC_MSP": 0.02466290043692403,
+ "AURC_evidence": 0.02546688720697883,
+ "EAURC_evidence": 0.02466290043692403,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness rrr 2.6 min
+DONE vindr_rrr2_l0.1 7 134.3 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[VinDr] 15000 images; positives (>= 2 of 3 radiologists): {'Aortic enlargement': 2346, 'Atelectasis': 62, 'Calcification': 177, 'Cardiomegaly': 1817, 'Consolidation': 121, 'ILD': 152, 'Infiltration': 245, 'Lung Opacity': 547, 'Nodule/Mass': 405, 'Other lesion': 362, 'Pleural effusion': 634, 'Pleural thickening': 882, 'Pneumothorax': 58, 'Pulmonary fibrosis': 1017}
+[VinDr] kept: ['Aortic enlargement', 'Calcification', 'Cardiomegaly', 'Consolidation', 'ILD', 'Infiltration', 'Lung Opacity', 'Nodule/Mass', 'Other lesion', 'Pleural effusion', 'Pleural thickening', 'Pulmonary fibrosis']
+{'train': 9021, 'test': 2982, 'calib': 1809, 'val': 1188}
+rrr {"epoch": 0, "val_macro_auroc": 0.8922, "sec": 72.9596, "cls": 0.2288}
+rrr {"epoch": 1, "val_macro_auroc": 0.9312, "sec": 706.8803, "cls": 0.1109, "rrr": 0.2287}
+rrr {"epoch": 2, "val_macro_auroc": 0.9465, "sec": 702.795, "cls": 0.0877, "rrr": 0.2103}
+rrr {"epoch": 3, "val_macro_auroc": 0.9497, "sec": 700.9877, "cls": 0.077, "rrr": 0.1626}
+rrr {"epoch": 4, "val_macro_auroc": 0.9566, "sec": 702.9592, "cls": 0.0671, "rrr": 0.1541}
+rrr {"epoch": 5, "val_macro_auroc": 0.9563, "sec": 701.8741, "cls": 0.056, "rrr": 0.1562}
+rrr {"epoch": 6, "val_macro_auroc": 0.9533, "sec": 701.6269, "cls": 0.0457, "rrr": 0.1515}
+rrr {"epoch": 7, "val_macro_auroc": 0.9546, "sec": 704.8642, "cls": 0.0361, "rrr": 0.1569}
+rrr {"epoch": 8, "val_macro_auroc": 0.9577, "sec": 701.7593, "cls": 0.0247, "rrr": 0.1583}
+rrr {"epoch": 9, "val_macro_auroc": 0.9565, "sec": 701.4658, "cls": 0.0179, "rrr": 0.1459}
+rrr {"epoch": 10, "val_macro_auroc": 0.9561, "sec": 701.4615, "cls": 0.0128, "rrr": 0.1493}
+rrr {"epoch": 11, "val_macro_auroc": 0.9551, "sec": 698.6593, "cls": 0.0099, "rrr": 0.1434}
+rrr {"epoch": 12, "val_macro_auroc": 0.9555, "sec": 700.0826, "cls": 0.008, "rrr": 0.128}
+early stop
+cost {"device": "Tesla T4", "params_M": 27.830893, "train_peak_mem_MB": 7332.5361328125, "train_sec_per_epoch": 653.7211833366981, "latency_ms_batch1": 10.651016235351562, "latency_ms_per_image_batch1": 10.651016235351562, "infer_peak_mem_MB_batch1": 320.439453125, "latency_ms_batch64": 127.86359786987306, "latency_ms_per_image_batch64": 1.9978687167167666, "infer_peak_mem_MB_batch64": 976.365234375, "GFLOPs_forward_per_image": 5.81847552, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 12.607347965240479, "pipeline_mc20_images_per_s_batch1": 79.31484804762329, "pipeline_mc20_ms_batch64": 128.79371643066406, "pipeline_mc20_images_per_s_batch64": 496.9127651949329}
+corruptions {'clean': 0.9577908166105655, 'gauss_noise': 0.8512224940401653, 'blur': 0.9169840292105849, 'low_contrast': 0.9552602386306913, 'gamma': 0.9551819269233047, 'downsample': 0.9448382533947429, 'rotation': 0.9565149919478525}
+{
+ "kind": "rrr",
+ "macro_AUROC": 0.9578200003366654,
+ "macro_AUROC_CI": [
+  0.9527302514250765,
+  0.962752813657179
+ ],
+ "macro_AUPRC": 0.568351268001937,
+ "macro_F1": 0.5304581062375219,
+ "calibration_raw": {
+  "ECE": 0.017640900568880163,
+  "aECE": 0.014754241612462209,
+  "Brier": 0.023890241980552673,
+  "NLL": 0.09211606532335281
+ },
+ "calibration_scaled": {
+  "ECE": 0.011015013612509119,
+  "aECE": 0.010283519054003574,
+  "Brier": 0.02285540488856778,
+  "NLL": 0.0809097599921681
+ },
+ "ECE_CI": [
+  0.011937010467124821,
+  0.014232899403951149
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.9482618463288275,
+  "min_class_coverage_pos": 0.8536585365853658,
+  "predict_rate": 0.8327185334227587,
+  "review_rate": 0.15219092331768388,
+  "abstain_rate": 0.015090543259557344,
+  "auto_accuracy": 0.8317094312969217,
+  "study_level": {
+   "REVIEW": 0.8390342052313883,
+   "ABSTAIN": 0.15325285043594902,
+   "PREDICT": 0.0077129443326626424
+  }
+ },
+ "AURC_MSP": 0.021251430288097655,
+ "EAURC_MSP": 0.02049455141551846,
+ "AURC_evidence": 0.021251430288097655,
+ "EAURC_evidence": 0.02049455141551846,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness rrr 2.6 min
+DONE vindr_rrr2_l0.01 42 146.4 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[VinDr] 15000 images; positives (>= 2 of 3 radiologists): {'Aortic enlargement': 2346, 'Atelectasis': 62, 'Calcification': 177, 'Cardiomegaly': 1817, 'Consolidation': 121, 'ILD': 152, 'Infiltration': 245, 'Lung Opacity': 547, 'Nodule/Mass': 405, 'Other lesion': 362, 'Pleural effusion': 634, 'Pleural thickening': 882, 'Pneumothorax': 58, 'Pulmonary fibrosis': 1017}
+[VinDr] kept: ['Aortic enlargement', 'Calcification', 'Cardiomegaly', 'Consolidation', 'ILD', 'Infiltration', 'Lung Opacity', 'Nodule/Mass', 'Other lesion', 'Pleural effusion', 'Pleural thickening', 'Pulmonary fibrosis']
+{'train': 9021, 'test': 2982, 'calib': 1809, 'val': 1188}
+rrr {"epoch": 0, "val_macro_auroc": 0.8978, "sec": 72.4897, "cls": 0.2286}
+rrr {"epoch": 1, "val_macro_auroc": 0.9296, "sec": 704.0545, "cls": 0.1128, "rrr": 0.2591}
+rrr {"epoch": 2, "val_macro_auroc": 0.9434, "sec": 697.9029, "cls": 0.0884, "rrr": 0.2604}
+rrr {"epoch": 3, "val_macro_auroc": 0.9485, "sec": 697.9547, "cls": 0.0769, "rrr": 0.2179}
+rrr {"epoch": 4, "val_macro_auroc": 0.9579, "sec": 697.5995, "cls": 0.0671, "rrr": 0.2243}
+rrr {"epoch": 5, "val_macro_auroc": 0.9547, "sec": 698.2364, "cls": 0.0557, "rrr": 0.2314}
+rrr {"epoch": 6, "val_macro_auroc": 0.9583, "sec": 698.4712, "cls": 0.0446, "rrr": 0.2276}
+rrr {"epoch": 7, "val_macro_auroc": 0.955, "sec": 699.1556, "cls": 0.0335, "rrr": 0.2364}
+rrr {"epoch": 8, "val_macro_auroc": 0.9576, "sec": 698.5886, "cls": 0.0238, "rrr": 0.2424}
+rrr {"epoch": 9, "val_macro_auroc": 0.9578, "sec": 698.2353, "cls": 0.0165, "rrr": 0.2343}
+rrr {"epoch": 10, "val_macro_auroc": 0.9562, "sec": 698.7819, "cls": 0.0119, "rrr": 0.2345}
+early stop
+cost {"device": "Tesla T4", "params_M": 27.830893, "train_peak_mem_MB": 7332.5361328125, "train_sec_per_epoch": 641.9518439553001, "latency_ms_batch1": 9.694759051005047, "latency_ms_per_image_batch1": 9.694759051005047, "infer_peak_mem_MB_batch1": 322.064453125, "latency_ms_batch64": 127.76851654052734, "latency_ms_per_image_batch64": 1.9963830709457397, "infer_peak_mem_MB_batch64": 979.365234375, "GFLOPs_forward_per_image": 5.81847552, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 13.515472412109375, "pipeline_mc20_images_per_s_batch1": 73.98764315985835, "pipeline_mc20_ms_batch64": 128.68833541870117, "pipeline_mc20_images_per_s_batch64": 497.3185693938258}
+corruptions {'clean': 0.955383460606802, 'gauss_noise': 0.8790904509878527, 'blur': 0.9206575259053881, 'low_contrast': 0.9544503403358848, 'gamma': 0.9536679338325663, 'downsample': 0.9389127958079192, 'rotation': 0.9536189872870459}
+{
+ "kind": "rrr",
+ "macro_AUROC": 0.9553529622144548,
+ "macro_AUROC_CI": [
+  0.9501775109849854,
+  0.9606050070076322
+ ],
+ "macro_AUPRC": 0.5439427802496848,
+ "macro_F1": 0.5067193901777772,
+ "calibration_raw": {
+  "ECE": 0.01624871249090855,
+  "aECE": 0.013950197868798983,
+  "Brier": 0.024260396137833595,
+  "NLL": 0.09021682292222977
+ },
+ "calibration_scaled": {
+  "ECE": 0.011139264274602627,
+  "aECE": 0.009671452006494559,
+  "Brier": 0.023442769034872246,
+  "NLL": 0.0827601742872228
+ },
+ "ECE_CI": [
+  0.011477889550999107,
+  0.014438824816083488
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.9472000934706881,
+  "min_class_coverage_pos": 0.8455284552845529,
+  "predict_rate": 0.8317963335568969,
+  "review_rate": 0.15453834115805945,
+  "abstain_rate": 0.013665325285043597,
+  "auto_accuracy": 0.8264513119303959,
+  "study_level": {
+   "REVIEW": 0.852112676056338,
+   "ABSTAIN": 0.14050972501676728,
+   "PREDICT": 0.007377598926894702
+  }
+ },
+ "AURC_MSP": 0.022038380159131312,
+ "EAURC_MSP": 0.021234925485456222,
+ "AURC_evidence": 0.022038380159131312,
+ "EAURC_evidence": 0.021234925485456222,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness rrr 2.6 min
+DONE vindr_rrr2_l0.001 42 122.3 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+[VinDr] 15000 images; positives (>= 2 of 3 radiologists): {'Aortic enlargement': 2346, 'Atelectasis': 62, 'Calcification': 177, 'Cardiomegaly': 1817, 'Consolidation': 121, 'ILD': 152, 'Infiltration': 245, 'Lung Opacity': 547, 'Nodule/Mass': 405, 'Other lesion': 362, 'Pleural effusion': 634, 'Pleural thickening': 882, 'Pneumothorax': 58, 'Pulmonary fibrosis': 1017}
+[VinDr] kept: ['Aortic enlargement', 'Calcification', 'Cardiomegaly', 'Consolidation', 'ILD', 'Infiltration', 'Lung Opacity', 'Nodule/Mass', 'Other lesion', 'Pleural effusion', 'Pleural thickening', 'Pulmonary fibrosis']
+{'train': 9021, 'test': 2982, 'calib': 1809, 'val': 1188}
+rrr {"epoch": 0, "val_macro_auroc": 0.9083, "sec": 72.4896, "cls": 0.222}
+rrr {"epoch": 1, "val_macro_auroc": 0.9283, "sec": 705.8185, "cls": 0.1103, "rrr": 0.2518}
+rrr {"epoch": 2, "val_macro_auroc": 0.939, "sec": 698.3274, "cls": 0.0877, "rrr": 0.2277}
+rrr {"epoch": 3, "val_macro_auroc": 0.9509, "sec": 699.0077, "cls": 0.0754, "rrr": 0.2213}
+rrr {"epoch": 4, "val_macro_auroc": 0.9545, "sec": 699.6128, "cls": 0.0652, "rrr": 0.2087}
+rrr {"epoch": 5, "val_macro_auroc": 0.955, "sec": 701.1869, "cls": 0.0557, "rrr": 0.2404}
+rrr {"epoch": 6, "val_macro_auroc": 0.9564, "sec": 700.198, "cls": 0.0462, "rrr": 0.2138}
+rrr {"epoch": 7, "val_macro_auroc": 0.9571, "sec": 701.1279, "cls": 0.0339, "rrr": 0.2168}
+rrr {"epoch": 8, "val_macro_auroc": 0.9545, "sec": 701.0204, "cls": 0.0258, "rrr": 0.2161}
+rrr {"epoch": 9, "val_macro_auroc": 0.9533, "sec": 700.1998, "cls": 0.018, "rrr": 0.2306}
+rrr {"epoch": 10, "val_macro_auroc": 0.9558, "sec": 699.3303, "cls": 0.0128, "rrr": 0.235}
+rrr {"epoch": 11, "val_macro_auroc": 0.9555, "sec": 699.5958, "cls": 0.0099, "rrr": 0.2195}
+early stop
+cost {"device": "Tesla T4", "params_M": 27.830893, "train_peak_mem_MB": 7332.5361328125, "train_sec_per_epoch": 648.1595906217893, "latency_ms_batch1": 10.701370239257812, "latency_ms_per_image_batch1": 10.701370239257812, "infer_peak_mem_MB_batch1": 318.564453125, "latency_ms_batch64": 127.72319316864014, "latency_ms_per_image_batch64": 1.9956748932600021, "infer_peak_mem_MB_batch64": 976.615234375, "GFLOPs_forward_per_image": 5.81847552, "GFLOPs_note": "torch.utils.flop_counter total / 2 (MACs), single forward pass, fp32, 256x256", "pipeline_mc20_ms_batch1": 12.739241123199463, "pipeline_mc20_images_per_s_batch1": 78.49217614733153, "pipeline_mc20_ms_batch64": 128.42493057250977, "pipeline_mc20_images_per_s_batch64": 498.3385759646887}
+corruptions {'clean': 0.9505438236717821, 'gauss_noise': 0.8183700953509847, 'blur': 0.8995391215752817, 'low_contrast': 0.9486256614413885, 'gamma': 0.9473795014306249, 'downsample': 0.9256131322775166, 'rotation': 0.9507629819277109}
+{
+ "kind": "rrr",
+ "macro_AUROC": 0.9503716158339403,
+ "macro_AUROC_CI": [
+  0.9433563682730431,
+  0.9566442979574089
+ ],
+ "macro_AUPRC": 0.5507163066581369,
+ "macro_F1": 0.5235188942353738,
+ "calibration_raw": {
+  "ECE": 0.017803313777093474,
+  "aECE": 0.01519761680509898,
+  "Brier": 0.02437618374824524,
+  "NLL": 0.09545088559389114
+ },
+ "calibration_scaled": {
+  "ECE": 0.011424536622045428,
+  "aECE": 0.010888723056140621,
+  "Brier": 0.023314390239086696,
+  "NLL": 0.08376485483800034
+ },
+ "ECE_CI": [
+  0.011819664405366147,
+  0.014777128467044874
+ ],
+ "standard_mondrian_CP": {
+  "lambda": 0.0,
+  "macro_coverage_pos": 0.925950833465631,
+  "min_class_coverage_pos": 0.7804878048780488,
+  "predict_rate": 0.8334730605857369,
+  "review_rate": 0.14936843281913706,
+  "abstain_rate": 0.017158506595126313,
+  "auto_accuracy": 0.8268122001668138,
+  "study_level": {
+   "REVIEW": 0.8252850435949027,
+   "ABSTAIN": 0.16633132126089872,
+   "PREDICT": 0.008383635144198525
+  }
+ },
+ "AURC_MSP": 0.02626310458430689,
+ "EAURC_MSP": 0.025388383434547274,
+ "AURC_evidence": 0.02626310458430689,
+ "EAURC_evidence": 0.025388383434547274,
+ "AURC_gain_CI": [
+  0.0,
+  0.0
+ ],
+ "AURC_gain_p": 1.0
+}
+common faithfulness rrr 2.6 min
+DONE vindr_rrr2_l0.001 123 134.4 min
+device: cuda | amp: True | torch 2.11.0+cu130 | timm 1.0.30
+deadline reached, not claiming more jobs

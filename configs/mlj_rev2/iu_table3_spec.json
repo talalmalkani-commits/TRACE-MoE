@@ -1,0 +1,15 @@
+{
+ "reference": "TRACE-MoE",
+ "models": {
+  "TRACE-MoE": "outputs/trace_moe/pair_seed*/trace",
+  "w/o CF": "outputs/trace_moe/trace_nocf_seed*/trace",
+  "ConvNeXt-T baseline": "outputs/trace_moe/pair_seed*/baseline",
+  "ViT-S/16": "outputs/trace_moe/vit_seed*/baseline",
+  "DenseNet-121": "outputs/trace_moe/densenet_seed*/baseline",
+  "Plain MoE": "outputs/trace_moe/plain_moe_seed*/plain_moe",
+  "Region-supervised routing": "outputs/mlj_cxr_rev2/trace_moe_iu/iu_gatesup_seed*/trace",
+  "Sparse routing": "outputs/mlj_cxr_rev2/trace_moe_iu/iu_routeent_seed*/trace",
+  "RRR": "outputs/mlj_cxr_rev2/trace_moe_iu_rrr2/iu_rrr2_l0.001_seed*/rrr",
+  "RRR, λ = 1": "outputs/mlj_cxr_rev2/trace_moe_iu_rrr2/iu_rrr2_l1.0_seed*/rrr"
+ }
+}

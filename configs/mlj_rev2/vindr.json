@@ -1,3 +1,0 @@
-{"reference": "TRACE-MoE", "models": {"TRACE-MoE": "/tmp/rev2/out_vindr/trace_moe_vindr/vindr_pair_seed*/trace", "w/o CF": "/tmp/rev2/out_vindr/trace_moe_vindr/vindr_nocf_seed*/trace",
-"ConvNeXt-T baseline": "/tmp/rev2/out_vindr/trace_moe_vindr/vindr_pair_seed*/baseline", "ViT-S/16": "/tmp/rev2/out_vindr/trace_moe_vindr/vindr_vit_seed*/baseline", "DenseNet-121": "/tmp/rev2/out_vindr/trace_moe_vindr/vindr_densenet_seed*/baseline",
-"Plain MoE": "/tmp/rev2/out_vindr/trace_moe_vindr/vindr_plain_moe_seed*/plain_moe", "Region-supervised routing": "/tmp/rev2/out_vindr/trace_moe_vindr/vindr_gatesup_seed*/trace", "Sparse routing": "/tmp/rev2/out_vindr/trace_moe_vindr/vindr_routeent_seed*/trace"}}
